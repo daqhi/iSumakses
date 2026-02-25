@@ -1,0 +1,26 @@
+{
+    "name": "@repo/supabase",
+    "version": "0.1.0",
+    "private": true,
+    "exports": {
+        "./client": "./src/client.ts",
+        "./server": "./src/server.ts",
+        "./middleware": "./src/middleware.ts"
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@supabase/ssr": "^0.5.2",
+        "@supabase/supabase-js": "^2.49.1"
+    },
+    "devDependencies": {
+        "@repo/eslint-config": "*",
+        "@repo/typescript-config": "*",
+        "@types/node": "^20",
+        "eslint": "^9",
+        "next": "16.1.6",
+        "typescript": "^5"
+    }
+}

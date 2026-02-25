@@ -32,6 +32,7 @@ export default function Home() {
               Learning
             </a>{" "}
             center.
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Exercitationem non sequi alias ducimus necessitatibus aliquid soluta nesciunt quod, corporis repudiandae veritatis vero ipsam dolor. Praesentium doloremque sapiente assumenda in animi?
           </p>
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
@@ -59,6 +60,23 @@ export default function Home() {
             Documentation
           </a>
         </div>
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis eius maiores officiis iure aliquid rem autem culpa, magnam quos, dolore nesciunt incidunt. Ut maiores expedita natus aliquam, tempore sapiente similique!
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eaque, totam fugiat illum porro necessitatibus ratione itaque sit, sed fuga voluptates, corporis neque iusto corrupti voluptatibus laboriosam enim voluptatum? Aliquid, voluptatum!
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis eius maiores officiis iure aliquid rem autem culpa, magnam quos, dolore nesciunt incidunt. Ut maiores expedita natus aliquam, tempore sapiente similique!
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eaque, totam fugiat illum porro necessitatibus ratione itaque sit, sed fuga voluptates, corporis neque iusto corrupti voluptatibus laboriosam enim voluptatum? Aliquid, voluptatum!
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis eius maiores officiis iure aliquid rem autem culpa, magnam quos, dolore nesciunt incidunt. Ut maiores expedita natus aliquam, tempore sapiente similique!
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eaque, totam fugiat illum porro necessitatibus ratione itaque sit, sed fuga voluptates, corporis neque iusto corrupti voluptatibus laboriosam enim voluptatum? Aliquid, voluptatum!
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis eius maiores officiis iure aliquid rem autem culpa, magnam quos, dolore nesciunt incidunt. Ut maiores expedita natus aliquam, tempore sapiente similique!
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eaque, totam fugiat illum porro necessitatibus ratione itaque sit, sed fuga voluptates, corporis neque iusto corrupti voluptatibus laboriosam enim voluptatum? Aliquid, voluptatum!
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis eius maiores officiis iure aliquid rem autem culpa, magnam quos, dolore nesciunt incidunt. Ut maiores expedita natus aliquam, tempore sapiente similique!
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eaque, totam fugiat illum porro necessitatibus ratione itaque sit, sed fuga voluptates, corporis neque iusto corrupti voluptatibus laboriosam enim voluptatum? Aliquid, voluptatum!
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis eius maiores officiis iure aliquid rem autem culpa, magnam quos, dolore nesciunt incidunt. Ut maiores expedita natus aliquam, tempore sapiente similique!
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eaque, totam fugiat illum porro necessitatibus ratione itaque sit, sed fuga voluptates, corporis neque iusto corrupti voluptatibus laboriosam enim voluptatum? Aliquid, voluptatum!
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis eius maiores officiis iure aliquid rem autem culpa, magnam quos, dolore nesciunt incidunt. Ut maiores expedita natus aliquam, tempore sapiente similique!
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eaque, totam fugiat illum porro necessitatibus ratione itaque sit, sed fuga voluptates, corporis neque iusto corrupti voluptatibus laboriosam enim voluptatum? Aliquid, voluptatum!
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis eius maiores officiis iure aliquid rem autem culpa, magnam quos, dolore nesciunt incidunt. Ut maiores expedita natus aliquam, tempore sapiente similique!
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eaque, totam fugiat illum porro necessitatibus ratione itaque sit, sed fuga voluptates, corporis neque iusto corrupti voluptatibus laboriosam enim voluptatum? Aliquid, voluptatum!
+
       </main>
     </div>
   );
