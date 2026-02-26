@@ -5,9 +5,9 @@ import localFont from "next/font/local";
 
 const axiforma = localFont({
   src: [
-    { path: "./fonts/Axiforma/Axiforma-Regular.ttf", weight: "400", style: "normal" },
-    { path: "./fonts/Axiforma/Axiforma-Medium.ttf", weight: "500", style: "normal" },
-    { path: "./fonts/Axiforma/Axiforma-Bold.ttf", weight: "700", style: "normal" },
+    { path: "../src/fonts/Axiforma/Axiforma-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../src/fonts/Axiforma/Axiforma-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../src/fonts/Axiforma/Axiforma-Bold.ttf", weight: "700", style: "normal" },
   ],
   variable: "--font-axiforma",
 });
