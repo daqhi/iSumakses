@@ -5,8 +5,8 @@ import { faTiktok } from '@fortawesome/free-brands-svg-icons'
 
 export default function Footer() {
     return (
-        <div className="flex flex-col bg-[#00152A] h-80 text-white px-40 py-10">
-            <div className='flex px-20 flex-row justify-between py-10'>
+        <div className="flex flex-col bg-[#00152A] text-white px-40 py-10">
+            <div className='flex px-20 flex-row justify-between'>
                 <div className="w-1/4">
                     <div className="flex flex-row items-center space-x-4">
                         <img src='/branding/LOGO.png' alt="iSumakses Logo" className="h-15 w-auto" />
@@ -17,7 +17,7 @@ export default function Footer() {
 
                 <div className="flex flex-row justify-between ml-50 space-x-10 w-3/4 text-left text-white">
                     <div>
-                        <h3 className="font-bold text-lg">Quick Links</h3>
+                        <h3 className="font-bold text-md">Quick Links</h3>
                         <nav className="text-xs text-gray-300 mt-4">
                             <ul className="space-y-2">
                                 <li><a href='/about'>About Us</a></li>
@@ -28,7 +28,7 @@ export default function Footer() {
                     </div>
             
                     <div>
-                        <h3 className="font-bold text-lg">Contact</h3>
+                        <h3 className="font-bold text-md">Contact</h3>
                         <nav className="text-xs text-gray-300 font-light mt-4 space-y-2">
                             <div className="space-y-2">
                                 <p className="flex items-center space-x-2">
@@ -47,28 +47,25 @@ export default function Footer() {
                         </nav>
                     </div>
                     <div>
-                        <h3 className="font-bold text-lg">Socials</h3>
-                        <nav className="text-xs text-gray-300 font-light mt-4 space-y-2">
-                            <div className="space-y-2">
-                                <p className="flex items-center space-x-2">
-                                    <Facebook className="h-4 w-4" />
-                                    <span>info@isumakses.org</span>
-                                </p>
-                                <p className="flex items-center space-x-2">
-                                    <Instagram className="h-4 w-4" />
-                                    <span>+254 700 123 456</span>
-                                </p>
-                                <p className="flex items-center space-x-2">
-                                    <FontAwesomeIcon icon={faTiktok} className="h-4 w-4" />
-                                    <span>Iligan City, Philippines</span>
-                                </p>
+                        <h3 className="font-bold text-md">Socials</h3>
+                        <nav className="text-xs text-gray-300 font-light mt-4">
+                            <div className="flex flex-row items-center space-x-4 h-8 text-gray-300">
+                                <button>
+                                    <Facebook className="hover:text-blue-500 transition-colors duration-200" />
+                                </button>
+                                <button>
+                                    <Instagram className="hover:text-pink-500 transition-colors duration-200" />
+                                </button>
+                                <button>
+                                    <FontAwesomeIcon icon={faTiktok} className="h-5 w-5 hover:text-red-500 transition-colors duration-200" />
+                                </button>
                             </div>
                         </nav>
                     </div>
                 </div>
             </div>
-            <hr className="bg-gray-100 w-full mx-auto" />
-            <p className="text-center text-gray-300 py-4">© {new Date().getFullYear()} iSumakses. All rights reserved.</p>
+            <hr className="h-px bg-gray-700 border-0 w-full mx-auto my-7" />
+            <p className="text-center text-sm italic text-gray-300">© {new Date().getFullYear()} iSumakses. All rights reserved.</p>
         </div>
     )
 }

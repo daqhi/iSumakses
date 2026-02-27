@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 import "./globals.css";
@@ -14,6 +17,8 @@ export default function Home() {
   );
 }
 
+
+
 function HeroBanner() {
   return (
     <div className="flex flex-row bg-gradient-to-tr from-color2 to-color1 p-20 h-145">
@@ -21,13 +26,13 @@ function HeroBanner() {
         <h1 className="text-[70px] font-bold mb-4 text-white leading-none">
           Empowering Filipino Youth for a Digital Future
         </h1>
-        <p className="text-white w-120 text-lg">
+        <p className="text-white w-120  text-lg py-5">
           Building digitally smart and financially equipped youth
           who practice safe online habits, save their first peso,
           and spark change in their communities.
         </p>
 
-        <div className="flex space-x-4 mt-5">
+        <div className="flex space-x-4 ">
           <button className="bg-white text-color3 font-bold py-3 px-6 rounded-xl mt-6 hover:shadow-lg hover:bg-gray-100 transition duration-300">
             Get Involved
             <ArrowRight className="ml-2 inline h-5" strokeWidth={"2.5px"} />
@@ -47,25 +52,51 @@ function HeroBanner() {
 
 function Stats() {
   const stats = [
-    { label: "Youth Empowered", value: "10,000+" },
-    { label: "Programs Conducted", value: "25" },
-    { label: "Communities Reached", value: "10+" },
-    { label: "Partner Organizations", value: "10" },
+    { label: "Youth Empowered", value: 2400, suffix: "+" },
+    { label: "Programs Conducted", value: 25 },
+    { label: "Communities Reached", value: 10, suffix: "+" },
+    { label: "Partner Organizations", value: 10 },
   ];
   
   return (
     // to fix shadow  
-    <div className="bg-white h-40 shadow-lg"> 
+    <div className="flex flex-col justify-center bg-white h-40 shadow-lg "> 
       <div className="flex justify-center space-x-30 py-5">
         {stats.map((stat, index) => (
-          <div key={index} className="text-center my-4">
-            <div className="text-[70px] font-bold text-color3 leading-none">{stat.value}</div>
-            <div className="text-sm text-gray-600">{stat.label}</div>
+          <div key={index} className="text-center">
+            <div className="text-[50px] font-bold text-color3 leading-none w-40"><CountUp end={stat.value} suffix={stat.suffix} /></div>
+            <div className="text-sm text-gray-600 mt-3">{stat.label}</div>
           </div>
         ))}
       </div>
     </div>
   )
+}
+
+function CountUp({ end, suffix }: { end: number; suffix?: string }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const duration = 1000; // ms
+    const fps = 150;
+    const totalFrames = Math.round((duration / 1000) * fps);
+    let frame = 0;
+
+    const interval = setInterval(() => {
+      frame += 1;
+      const progress = Math.min(frame / totalFrames, 1);
+      const value = Math.round(end * progress);
+      setCount(value);
+
+      if (progress === 1) {
+        clearInterval(interval);
+      }
+    }, 1000 / fps);
+
+    return () => clearInterval(interval);
+  }, [end]);
+
+  return <span>{count.toLocaleString()}{suffix ?? ""}</span>;
 }
 
 // TO FIXX: ui and content
@@ -119,9 +150,20 @@ function Question() {
       <h1 className="text-4xl font-bold text-center">Ready to make a difference?</h1>
       <p className="text-center max-w-2xl mx-auto leading-tight mt-4 text-lg">
         Join us in empowering youth and transforming communities across the Philippines.
-        Step by step, we build a generation that is digitally aware,
-        scam proof, and smart with money.
+        Step by step, we build a generation that is{' '}
+        <span className="font-bold">digitally aware</span>,{' '}
+        <span className="font-bold">scam proof</span>, and{' '}
+        <span className="font-bold">smart with money</span>.
       </p>
+
+      <div className="flex justify-center mt-8 space-x-6">
+        <button className="bg-white/90 text-color1 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300">
+          Join Us
+        </button>
+        <button className="bg-white/90 text-color3 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300">
+          Contact Us
+        </button>
+      </div>
     </div>
   )
 }

@@ -16,10 +16,6 @@ const navItems = {
     '/get-involved': {
         name: 'Get Involved',
     }
-
-    // 'https://vercel.com/templates/next.js/portfolio-starter-kit': {
-    //     name: 'deploy',
-    // },
 }
 
 export function Navbar() {
