@@ -73,32 +73,6 @@ function Stats() {
   )
 }
 
-function CountUp({ end, suffix }: { end: number; suffix?: string }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    const duration = 1000; // ms
-    const fps = 150;
-    const totalFrames = Math.round((duration / 1000) * fps);
-    let frame = 0;
-
-    const interval = setInterval(() => {
-      frame += 1;
-      const progress = Math.min(frame / totalFrames, 1);
-      const value = Math.round(end * progress);
-      setCount(value);
-
-      if (progress === 1) {
-        clearInterval(interval);
-      }
-    }, 1000 / fps);
-
-    return () => clearInterval(interval);
-  }, [end]);
-
-  return <span>{count.toLocaleString()}{suffix ?? ""}</span>;
-}
-
 // TO FIXX: ui and content
 function WhatWeDo() {
   const whatWeDoItems = [
@@ -117,18 +91,20 @@ function WhatWeDo() {
       description: "Initiatives that encourage youth to apply their digital and financial skills to create positive change in their communities.",
       image: "/images/whatwedo1.avif",
     }
-  
   ]
+
+
+  // add animation for the logo and bg 
+
   return (
     <div className="bg-gray-100 pb-10">
-      <h3>TO FIXX</h3>
       <img src='/branding/LOGO.png' alt="iSumakses Logo" className="h-50 w-auto mx-auto" />
       <h2 className="text-4xl font-bold text-center ">What We Do</h2>
       <p className="text-center max-w-2xl mx-auto w-120 text-gray-500"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
 
       <div className="flex justify-center space-x-10 px-20 mt-10">
         {whatWeDoItems.map((item, index) => (
-          <div key={index} className="bg-white p-6 rounded-xl shadow-md">
+          <div key={index} className="bg-white p-6 rounded-2xl shadow-md w-100 items-center flex flex-col">
             <img src={item.image} alt={item.title} className="w-60 h-80 object-cover rounded-2xl" />
             <div>
               <h3 className="text-2xl font-bold mt-4">{item.title}</h3>
@@ -137,8 +113,6 @@ function WhatWeDo() {
           </div>
         ))}
       </div>
-
-      
     </div>
   )
 }
@@ -166,4 +140,33 @@ function Question() {
       </div>
     </div>
   )
+}
+
+
+// for stat animation
+function CountUp({ end, suffix }: { end: number; suffix?: string }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const duration = 1000; // ms
+    const fps = 150;
+    const totalFrames = Math.round((duration / 1000) * fps);
+    let frame = 0;
+
+    const interval = setInterval(() => {
+      frame += 1;
+      const linearProgress = Math.min(frame / totalFrames, 1);
+      const easedProgress = 1 - Math.pow(1 - linearProgress, 12); // stronger ease-out
+      const value = Math.round(end * easedProgress);
+      setCount(value);
+
+      if (linearProgress === 1) {
+        clearInterval(interval);
+      }
+    }, 1000 / fps);
+
+    return () => clearInterval(interval);
+  }, [end]);
+
+  return <span>{count.toLocaleString()}{suffix ?? ""}</span>;
 }

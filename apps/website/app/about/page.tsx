@@ -1,38 +1,13 @@
-import Link from 'next/link'
 
 export default function Overview() {
-    const navItems = [
-        { label: 'Overview', href: '/about/overview' },
-        { label: 'Mission & Vision', href: '/about/mission-vision' },
-        { label: 'History', href: '/about/history' },
-        { label: 'Officers', href: '/about/officers' },
-        { label: 'Partners', href: '/about/partners' },
-    ]
-
     return (
-        <div className="flex flex-col items-center justify-center px-20 py-10">
-            <nav className="flex flex-row bg-gradient-to-r from-color1 to-color2 w-fit space-x-15 px-3 py-2 rounded-full text-white">
-                {navItems.map((item, index) => (
-                    <Link
-                        key={item.href}
-                        href={item.href}
-                        className={`text-lg font-regular rounded-full px-2 ${
-                            index === 0
-                                ? 'bg-white text-color2 px-3'
-                                : 'text-white px-3'
-                        }`}
-                    >
-                        {item.label}
-                    </Link>
-                ))}
-            </nav>
-
+        <div className="flex flex-col items-center justify-center">
             <section className='flex flex-col items-center py-10'>
                 <h3 className="font-bold text-[55px] text-color2">About i-SUMAKSES</h3>
                 <p className="font-medium text-gray-600">Transforming lives through digital literacy and financial education since 2025</p>
             </section>
 
-            <section className='flex flex-row items-center py-10 space-x-10 px-20 text-lg'>
+            <section className='flex flex-row items-start py-10 space-x-10 px-20 text-lg'>
                 <img src='/images/herobannerpic.jpg' alt='About Us Image' className='w-full h-auto rounded-2xl shadow-lg' />
                 <div className="flex flex-col space-y-5">
                     <p>
