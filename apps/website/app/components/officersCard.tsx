@@ -22,11 +22,10 @@ export function OfficersCard({
                     src={src}
                     alt={name}
                     className="w-full h-full object-cover"
-                        onError={(e) => {
-                            // Prevent infinite loop if fallback also fails
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src = fallbackSrc;
-                        }}
+                    onError={(e) => {
+                        if (e.currentTarget.src.endsWith("defaultphoto.jpg")) return;
+                        e.currentTarget.src = fallbackSrc;
+                    }}
                 />
             </div>
 
