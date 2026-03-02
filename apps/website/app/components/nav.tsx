@@ -7,13 +7,13 @@ const navItems = {
     '/about/overview': {
         name: 'About',
     },
-    '/programs': {
+    '/programs/upcoming': {
         name: 'Programs',
     },
     '/contact': {
         name: 'Contact',
     },
-    '/get-involved': {
+    '/get-involved/join-us': {
         name: 'Get Involved',
     }
 }
@@ -30,7 +30,7 @@ export function Navbar() {
 
                     <div className="flex flex-row space-x-4 text-[#424242] items-center">
                         {Object.entries(navItems).map(([path, { name }]) => {
-                            const isGetInvolved = path === '/get-involved'
+                            const isGetInvolved = path === '/get-involved/join-us'
                             const isHome = path === '/'
 
                             return (

@@ -31,6 +31,7 @@
   --color2: #0061FF; 
   --color3: #00A5FF;
   --color4: #FEE28E; 
+  --maingray: #737373;
 }
 
 @theme inline {
@@ -40,6 +41,7 @@
   --color-color2: var(--color2);
   --color-color3: var(--color3);
   --color-color4: var(--color4);
+  --color-maingray: var(--maingray);
   --font-sans: "Axiforma", system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono);

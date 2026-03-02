@@ -1,5 +1,5 @@
-import EyeAnimation from "@/app/components/EyeAnimation";
-import TargetAnimation from "@/app/components/TargetAnimation";
+import EyeAnimation from "@/app/components/icon-animations/EyeAnimation";
+import TargetAnimation from "@/app/components/icon-animations/TargetAnimation";
 
 
 export default function Overview() {
