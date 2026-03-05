@@ -1,7 +1,7 @@
 import React from 'react'
 import { createClient } from '@repo/supabase/server'
 import { redirect } from 'next/navigation'
-import LogoutButton from './LogoutButton'
+import LogoutButton from './components/LogoutButton'
 
 export default async function DashboardPage() {
     const supabase = await createClient();

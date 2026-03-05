@@ -5,9 +5,12 @@ import localFont from "next/font/local";
 
 const axiforma = localFont({
   src: [
-    { path: "./fonts/Axiforma/Axiforma-Regular.ttf", weight: "400", style: "normal" },
-    { path: "./fonts/Axiforma/Axiforma-Medium.ttf", weight: "500", style: "normal" },
-    { path: "./fonts/Axiforma/Axiforma-Bold.ttf", weight: "700", style: "normal" },
+    { path: "../src/fonts/Axiforma/Axiforma-Light.ttf", weight: "300", style: "normal" },
+    { path: "../src/fonts/Axiforma/Axiforma-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../src/fonts/Axiforma/Axiforma-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../src/fonts/Axiforma/Axiforma-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "../src/fonts/Axiforma/Axiforma-Bold.ttf", weight: "700", style: "normal" },
+    { path: "../src/fonts/Axiforma/Axiforma-ExtraBold.ttf", weight: "800", style: "normal" },
   ],
   variable: "--font-axiforma",
 });
@@ -42,7 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${axiforma.variable} antialiased`}
+        className={`${axiforma.className} ${axiforma.variable} antialiased`}
       >
         {children}
       </body>
