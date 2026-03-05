@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-
+import Grainient from "./components/other-animations/Grainient.jsx";
+import CardSwap, { Card } from "./components/other-animations/CardSwap.jsx";
 import "./globals.css";
-
 
 export default function Home() {
   return (
@@ -21,8 +21,34 @@ export default function Home() {
 
 function HeroBanner() {
   return (
-    <div className="flex flex-row bg-gradient-to-tr from-color2 to-color1 p-20 h-145">
-      <div className="w-4/9">
+    <div className="flex flex-row p-20 h-[620px] -mt-10 relative overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        <Grainient
+            color1="#03B54C"
+            color2="#00A5FF"
+            color3="#0061FF"
+            timeSpeed={0.45}
+            colorBalance={1}
+            warpStrength={1}
+            warpFrequency={5}
+            warpSpeed={2}
+            warpAmplitude={50}
+            blendAngle={2}
+            blendSoftness={0.05}
+            rotationAmount={500}
+            noiseScale={2}
+            grainAmount={0.1}
+            grainScale={2}
+            grainAnimated={false}
+            contrast={1}
+            gamma={1}
+            saturation={1}
+            centerX={.2}
+            centerY={0.3}
+            zoom={0.6}
+        />
+      </div>
+      <div className="w-4/9 z-10 flex flex-col justify-center pt-10">
         <h1 className="text-[70px] font-bold mb-4 text-white leading-none">
           Empowering Filipino Youth for a Digital Future
         </h1>
@@ -32,19 +58,52 @@ function HeroBanner() {
           and spark change in their communities.
         </p>
 
-        <div className="flex space-x-4 ">
+        <div className="flex space-x-4">
           <button className="bg-white text-color3 font-bold py-3 px-6 rounded-xl mt-6 hover:shadow-lg hover:bg-gray-100 transition duration-300">
             Get Involved
             <ArrowRight className="ml-2 inline h-5" strokeWidth={"2.5px"} />
           </button>
-          <button className="bg-[#ffffff00] border-2 text-white text-color1 font-bold py-3 px-6 rounded-xl mt-6 hover:bg-[#ffffff33] hover:shadow-md transition duration-300">
+          <button className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl backdrop-blur-md mt-6 hover:bg-[#ffffff33] hover:shadow-md transition duration-300">
             View Programs
           </button>
         </div>
       </div>
 
-      <div className="w-5/9 flex items-center justify-end">
-        <img src="/images/herobannerpic.jpg" alt="Hero Image" className="w-4/5 h-auto rounded-2xl" />
+      <div className="w-5/9 flex items-center justify-end pr-20 z-10 pt-10">
+        <div style={{ height: '330px', position: 'relative' }} >
+          <CardSwap
+            cardDistance={60}
+            verticalDistance={70}
+            delay={5000}
+            pauseOnHover={false}
+            width={600}
+            height={400}
+            onCardClick
+            skewAmount={6}
+            easing="elastic"
+          >
+              {/* @ts-ignore */}
+            <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden">
+              {/* <h3>Card 1</h3>
+              <p>Your content here</p> */}
+              <img src="/images/herobannerpic.jpg" alt="Hero Image" className="w-full h-full" />
+            </Card>
+
+            {/* @ts-ignore */}
+            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
+              {/* <h3>Card 2</h3>
+              <p>Your content here</p> */}
+              <img src="/images/financial-literacy.jpg" alt="Hero Image" className="w-full h-full" />
+            </Card>
+
+            {/* @ts-ignore */}
+            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
+              {/* <h3>Card 3</h3>
+              <p>Your content here</p> */}
+              <img src="/images/whatwedo1.avif" alt="Hero Image" className="w-auto h-auto" />
+            </Card>
+          </CardSwap>
+        </div>
       </div>
     </div>
   )
@@ -97,12 +156,14 @@ function WhatWeDo() {
   // add animation for the logo and bg 
 
   return (
-    <div className="bg-gray-100 pb-10">
-      <img src='/branding/LOGO.png' alt="iSumakses Logo" className="h-50 w-auto mx-auto" />
-      <h2 className="text-4xl font-bold text-center ">What We Do</h2>
-      <p className="text-center max-w-2xl mx-auto w-120 text-gray-500"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
+    <div className="bg-gray-100 pb-10 relative overflow-hidden">
+      <img src='/images/bg-pattern.avif' alt="Background Pattern" className="absolute top-0 right-0 h-90 object-cover opacity-20 -scale-y-100 -scale-x-100 pointer-events-none" />
+      <img src='/images/bg-pattern.avif' alt="Background Pattern" className="absolute top-0 left-0 h-90 object-cover opacity-20 -scale-y-100 pointer-events-none" />
+      <img src='/branding/LOGO.png' alt="iSumakses Logo" className="h-50 w-auto mx-auto relative z-10" />
+      <h2 className="text-4xl font-bold text-center relative z-10">What We Do</h2>
+      <p className="text-center max-w-2xl mx-auto w-120 text-gray-500 relative z-10"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
 
-      <div className="flex justify-center space-x-10 px-20 mt-10">
+      <div className="flex justify-center space-x-10 px-20 mt-10 relative z-10">
         {whatWeDoItems.map((item, index) => (
           <div key={index} className="bg-white p-6 rounded-2xl shadow-md w-100 items-center flex flex-col">
             <img src={item.image} alt={item.title} className="w-60 h-80 object-cover rounded-2xl" />
