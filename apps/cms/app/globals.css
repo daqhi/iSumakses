@@ -27,11 +27,13 @@ body {
 }
 
 /* Ensure default elements use the foreground/background */
-html,
-button,
-input,
-textarea,
-select {
-  color: var(--foreground);
-  background-color: transparent;
+@layer base {
+  html,
+  button,
+  input,
+  textarea,
+  select {
+    color: var(--foreground);
+    background-color: transparent;
+  }
 }
