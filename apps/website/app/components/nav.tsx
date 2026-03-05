@@ -2,40 +2,46 @@ import Link from 'next/link'
 
 const navItems = {
     '/': {
-        name: 'home',
+        name: 'Home',
     },
-    '/about': {
-        name: 'about',
+    '/about/overview': {
+        name: 'About',
     },
-    '/programs': {
-        name: 'programs',
+    '/programs/upcoming': {
+        name: 'Programs',
     },
     '/contact': {
-        name: 'contact',
+        name: 'Contact',
     },
-    '/blog': {
-        name: 'blog',
-    },
-    'https://vercel.com/templates/next.js/portfolio-starter-kit': {
-        name: 'deploy',
-    },
+    '/get-involved/join-us': {
+        name: 'Get Involved',
+    }
 }
 
 export function Navbar() {
     return (
-        <aside className="-ml-[8px] tracking-tight">
-            <div className="lg:sticky lg:top-20">
+        <aside className="sticky top-0 z-50 tracking-tight px-20 py-2 shadow-md bg-white backdrop-blur">
+            <div>
                 <nav
-                    className="flex flex-row items-start relative px-0 pb-0 fade md:overflow-auto scroll-pr-6 md:relative"
+                    className="flex flex-row justify-between relative px-0 pb-0 fade md:overflow-auto scroll-pr-6 md:relative"
                     id="nav"
                 >
-                    <div className="flex flex-row space-x-0 pr-10">
+                    <img src="/branding/LOGO-word.png" alt="iSumakses Logo" className="h-8 w-auto" />
+
+                    <div className="flex flex-row space-x-4 text-[#424242] items-center">
                         {Object.entries(navItems).map(([path, { name }]) => {
+                            const isGetInvolved = path === '/get-involved/join-us'
+                            const isHome = path === '/'
+
                             return (
                                 <Link
                                     key={path}
                                     href={path}
-                                    className="transition-all hover:text-neutral-800 dark:hover:text-neutral-200 flex align-middle relative py-1 px-2 m-1"
+                                    className={`rounded-md transition-all hover:bg-blue-100 flex align-middle relative py-1 px-4 ${
+                                        isGetInvolved ? 'bg-blue-600 text-white rounded-md hover:bg-blue-600'
+                                        : isHome ? 'bg-blue-200 text-black rounded-md hover:bg-blue-200' 
+                                        : ''
+                                    }`}
                                 >
                                     {name}
                                 </Link>

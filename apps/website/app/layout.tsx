@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "./components/nav";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+import Footer from "./components/footer";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -42,7 +38,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: "/favicon.ico",
-    apple: "/logo.svg",
+    apple: "/LOGO.png",
   },
   openGraph: {
     title: "iSumakses | Empowering Youth Digitally & Financially",
@@ -85,7 +81,7 @@ const jsonLd = {
   name: "iSumakses",
   description: "Empowering youth to become digitally smart and financially equipped — from practicing safe online habits to saving their first peso and sparking change in their communities.",
   url: siteUrl,
-  logo: `${siteUrl}/logo.svg`,
+  logo: `${siteUrl}/branding/LOGO.png`,
   sameAs: [],
 };
 
@@ -102,11 +98,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistMono.variable} antialiased`}>
         <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );
