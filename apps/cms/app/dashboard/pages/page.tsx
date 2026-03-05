@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { createClient } from '@repo/supabase/server'
+import { createClient } from '@repo/supabase/client'
 import { listPages } from '@/src/lib/db/pages'
 import type { Page } from '@/src/lib/types'
 import Header from '../components/Header'
@@ -29,7 +29,7 @@ export default async function PagesPage() {
     const { data: pages, error } = await listPages(supabase)
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 mr-4">
             <div className="flex items-center justify-between">
                 <Header title="Pages" description="Manage your website pages here." />
             </div>
