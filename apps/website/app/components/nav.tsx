@@ -25,9 +25,7 @@ export function Navbar() {
     const pathname = usePathname();
 
     return (
-        <aside className="sticky top-0 z-50 tracking-tight px-20 py-2 bg-white/50 backdrop-blur-md relative
-after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px]
-after:bg-white/40 after:blur-sm">
+        <aside className="sticky top-0 z-50 tracking-tight px-20 py-2 bg-white shadow-md relative">
             <nav
                 className="flex flex-row justify-between relative px-0 pb-0 fade md:overflow-auto scroll-pr-6 md:relative"
                 id="nav"
@@ -57,7 +55,7 @@ after:bg-white/40 after:blur-sm">
                                             ? 'bg-blue-700 text-white hover:bg-blue-600' 
                                             : 'bg-blue-600 text-white hover:bg-blue-600'
                                         : isActive 
-                                            ? 'underline text-gray-800 font-bold' 
+                                            ? 'underline text-[#424242] font-bold' 
                                             : ''
                                 }`}
                             >

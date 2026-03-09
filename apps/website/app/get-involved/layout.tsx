@@ -12,12 +12,31 @@ export default function GetInvolvedLayout({
 }) {
     const pathname = usePathname();
 
+    const getInvolved = [
+        {
+            logo: "UserPlus",
+            color: "blue",
+            title: "Become a member",
+            description: "hellloo"
+        }, 
+        {
+            logo: ""
+        }
+    ]
+
     return (
         //TO FIX: add hover animation to the nav links, and make the active link more visually distinct
         <main className="min-h-screen bg-white flex flex-col items-center px-20 py-10">
 
             <h1 className="font-bold text-5xl text-color2">Get Involved</h1>
             <section className="w-full py-10 px-20 flex flex-row items-start justify-between space-x-5">
+                <div className="flex flex-col items-center w-1/4 border border-gray-300 rounded-xl p-4">
+                    <div className="bg-color2/10 p-5 rounded-full ">
+                        <UserPlus className="w-12 h-12 text-color2" />
+                    </div>
+                    <h1 className="text-lg font-semibold pt-2 leading-none text-center pt-6">Become a member</h1>
+                    <p className="pt-2 text-sm text-maingray text-center leading-tight">Join our community and participate in programs designed to develop your skills</p>
+                </div>
                 <div className="flex flex-col items-center w-1/4 border border-gray-300 rounded-xl p-4">
                     <div className="bg-color2/10 p-5 rounded-full ">
                         <UserPlus className="w-12 h-12 text-color2" />

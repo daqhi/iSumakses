@@ -166,8 +166,8 @@ function WhatWeDo() {
       <div className="flex justify-center space-x-10 px-20 mt-10 relative z-10">
         {whatWeDoItems.map((item, index) => (
           <div key={index} className="bg-white p-6 rounded-2xl shadow-md w-100 items-center flex flex-col">
-            <img src={item.image} alt={item.title} className="w-60 h-80 object-cover rounded-2xl" />
-            <div>
+            <img src={item.image} alt={item.title} className="w-60 h-80 object-cover rounded-2xl hover:shadow-lg " />
+            <div className="">
               <h3 className="text-2xl font-bold mt-4">{item.title}</h3>
               <p className="text-gray-600 mt-2">{item.description}</p>
             </div>
