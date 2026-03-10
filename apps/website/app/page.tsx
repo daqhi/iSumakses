@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Smartphone, Handshake, Brain } from "lucide-react";
 import Grainient from "./components/other-animations/Grainient.jsx";
 import CardSwap, { Card } from "./components/other-animations/CardSwap.jsx";
+import TiltedCard from "./components/other-animations/TiltedCard.jsx";
 import "./globals.css";
+
 
 export default function Home() {
   return (
@@ -18,10 +20,32 @@ export default function Home() {
 }
 
 
-
 function HeroBanner() {
+  const [cardSize, setCardSize] = useState({ width: 600, height: 400 });
+
+  useEffect(() => {
+    const updateCardSize = () => {
+      if (window.innerWidth >= 1280) {
+        setCardSize({ width: 620, height: 400 });
+        return;
+      }
+
+      if (window.innerWidth >= 1024) {
+        setCardSize({ width: 560, height: 360 });
+        return;
+      }
+
+      setCardSize({ width: 500, height: 320 });
+    };
+
+    updateCardSize();
+    window.addEventListener("resize", updateCardSize);
+
+    return () => window.removeEventListener("resize", updateCardSize);
+  }, []);
+
   return (
-    <div className="flex flex-row p-20 h-[620px] -mt-10 relative overflow-hidden">
+    <div className="relative flex min-h-[620px] flex-col overflow-hidden px-4 pb-12 sm:px-8 lg:flex-row lg:px-16 xl:px-20">
       <div className="absolute inset-0 z-0">
         <Grainient
             color1="#03B54C"
@@ -48,36 +72,41 @@ function HeroBanner() {
             zoom={0.6}
         />
       </div>
-      <div className="w-4/9 z-10 flex flex-col justify-center pt-10">
-        <h1 className="text-[70px] font-bold mb-4 text-white leading-none">
+      <div className="z-10 flex w-full flex-col justify-center pt-6 lg:w-1/2 lg:pt-10 xl:w-[44%]">
+        <h1 className="mb-4 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl xl:text-[70px] xl:leading-none">
           Empowering Filipino Youth for a Digital Future
         </h1>
-        <p className="text-white w-120  text-lg py-5">
+        <p className="max-w-xl py-5 text-base text-white sm:text-lg">
           Building digitally smart and financially equipped youth
           who practice safe online habits, save their first peso,
           and spark change in their communities.
         </p>
 
-        <div className="flex space-x-4">
-          <button className="bg-white text-color3 font-bold py-3 px-6 rounded-xl mt-6 hover:shadow-lg hover:bg-gray-100 transition duration-300">
+        <div className="flex flex-wrap gap-3 sm:gap-4">
+          <button className="bg-white text-color3 font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:bg-gray-100 transition duration-300">
             Get Involved
             <ArrowRight className="ml-2 inline h-5" strokeWidth={"2.5px"} />
           </button>
-          <button className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl backdrop-blur-md mt-6 hover:bg-[#ffffff33] hover:shadow-md transition duration-300">
+          <button className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl backdrop-blur-md hover:bg-[#ffffff33] hover:shadow-md transition duration-300">
             View Programs
           </button>
         </div>
       </div>
 
-      <div className="w-5/9 flex items-center justify-end pr-20 z-10 pt-10">
-        <div style={{ height: '330px', position: 'relative' }} >
+      <div className="z-10 mt-10 flex w-full items-center justify-center lg:mt-0 lg:w-1/2 lg:justify-end lg:pr-8 xl:w-[56%] xl:pr-20">
+        <div className="relative h-[220px] w-full max-w-md sm:h-[280px] sm:max-w-lg md:h-[340px] md:max-w-[520px] lg:h-[380px] lg:max-w-[560px] xl:h-[420px] xl:max-w-[620px]">
+          <div className="md:hidden h-full w-full overflow-hidden rounded-2xl shadow-xl">
+            <img src="/images/herobannerpic.jpg" alt="Youth workshop session" className="h-full w-full object-cover object-center" />
+          </div>
+
+          <div className="hidden h-full w-full md:block">
           <CardSwap
             cardDistance={60}
             verticalDistance={70}
             delay={5000}
             pauseOnHover={false}
-            width={600}
-            height={400}
+            width={cardSize.width}
+            height={cardSize.height}
             onCardClick
             skewAmount={6}
             easing="elastic"
@@ -86,23 +115,24 @@ function HeroBanner() {
             <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden">
               {/* <h3>Card 1</h3>
               <p>Your content here</p> */}
-              <img src="/images/herobannerpic.jpg" alt="Hero Image" className="w-full h-full" />
+              <img src="/images/herobannerpic.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
             </Card>
 
             {/* @ts-ignore */}
             <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
               {/* <h3>Card 2</h3>
               <p>Your content here</p> */}
-              <img src="/images/financial-literacy.jpg" alt="Hero Image" className="w-full h-full" />
+              <img src="/images/financial-literacy.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
             </Card>
 
             {/* @ts-ignore */}
             <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
               {/* <h3>Card 3</h3>
               <p>Your content here</p> */}
-              <img src="/images/whatwedo1.avif" alt="Hero Image" className="w-auto h-auto" />
+              <img src="/images/whatwedo1.avif" alt="Hero Image" className="h-full w-full object-cover object-center" />
             </Card>
           </CardSwap>
+          </div>
         </div>
       </div>
     </div>
@@ -119,12 +149,12 @@ function Stats() {
   
   return (
     // to fix shadow  
-    <div className="flex flex-col justify-center bg-white h-40 shadow-lg "> 
-      <div className="flex justify-center space-x-30 py-5">
+    <div className="bg-white shadow-lg">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-6 px-4 py-6 sm:px-8 md:grid-cols-4 md:gap-8 md:py-8">
         {stats.map((stat, index) => (
           <div key={index} className="text-center">
-            <div className="text-[50px] font-bold text-color3 leading-none w-40"><CountUp end={stat.value} suffix={stat.suffix} /></div>
-            <div className="text-sm text-gray-600 mt-3">{stat.label}</div>
+            <div className="mx-auto w-full text-3xl font-bold leading-none text-color3 sm:text-4xl md:text-5xl"><CountUp end={stat.value} suffix={stat.suffix} /></div>
+            <div className="mt-2 text-xs text-gray-600 sm:text-sm">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -136,17 +166,20 @@ function Stats() {
 function WhatWeDo() {
   const whatWeDoItems = [
     {
-      title: "Digital Literacy Workshops",
+      logo: "Smartphone",
+      title: "Social Media and Campaigns",
       description: "Interactive sessions that teach youth how to navigate the digital world safely and effectively.",
       image: "/images/whatwedo1.avif",
     },
     {
-      title: "Financial Literacy Programs",
+      logo: "Brain",
+      title: "Workshops and Learning Sessions",
       description: "Educational programs that equip youth with essential financial skills for a secure future.",
-      image: "/images/whatwedo1.avif",
+      image: "/images/herobannerpic.jpg",
     },
     {
-      title: "Community Engagement",
+      logo: "Handshake",
+      title: "School and Community Partnerships",
       description: "Initiatives that encourage youth to apply their digital and financial skills to create positive change in their communities.",
       image: "/images/whatwedo1.avif",
     }
@@ -156,23 +189,47 @@ function WhatWeDo() {
   // add animation for the logo and bg 
 
   return (
-    <div className="bg-gray-100 pb-10 relative overflow-hidden">
-      <img src='/images/bg-pattern.avif' alt="Background Pattern" className="absolute top-0 right-0 h-90 object-cover opacity-20 -scale-y-100 -scale-x-100 pointer-events-none" />
-      <img src='/images/bg-pattern.avif' alt="Background Pattern" className="absolute top-0 left-0 h-90 object-cover opacity-20 -scale-y-100 pointer-events-none" />
-      <img src='/branding/LOGO.png' alt="iSumakses Logo" className="h-50 w-auto mx-auto relative z-10" />
-      <h2 className="text-4xl font-bold text-center relative z-10">What We Do</h2>
-      <p className="text-center max-w-2xl mx-auto w-120 text-gray-500 relative z-10"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
+    <div className="relative overflow-hidden bg-gray-100 pb-12">
+      <img src='/images/bg-img-2.jpg' alt="Background Pattern" className="pointer-events-none absolute right-0 top-0 object-cover opacity-60 sm:h-190 sm:w-screen md:h-140" />
+      {/* <img src='/images/b' alt="Background Pattern" className="pointer-events-none absolute left-0 top-0 h-48 object-cover opacity-20 -scale-y-100 sm:h-72 md:h-90" /> */}
+      <img src='/branding/LOGO.png' alt="iSumakses Logo" className="relative z-10 mx-auto h-28 w-auto sm:h-40 md:h-50" />
+      <h2 className="relative z-10 px-4 text-center text-6xl font-extrabold sm:text-4xl">WHAT WE DO</h2>
+      <p className="relative z-10 mx-auto mt-2 max-w-2xl px-4 text-center text-gray-500"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
 
-      <div className="flex justify-center space-x-10 px-20 mt-10 relative z-10">
-        {whatWeDoItems.map((item, index) => (
-          <div key={index} className="bg-white p-6 rounded-2xl shadow-md w-100 items-center flex flex-col">
-            <img src={item.image} alt={item.title} className="w-60 h-80 object-cover rounded-2xl hover:shadow-lg " />
-            <div className="">
-              <h3 className="text-2xl font-bold mt-4">{item.title}</h3>
-              <p className="text-gray-600 mt-2">{item.description}</p>
+      <div className="relative z-10 mx-auto mt-20 grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-8 lg:grid-cols-3 lg:gap-8">
+        
+        <div>
+          <div className="group flex flex-col items-center rounded-2xl">
+            <div className="-mt-20 border-20 border-white mb-4 h-30 w-30 rounded-full bg-color1 text-white p-3">
+              {/* {item.logo === "Smartphone" && <Smartphone className="text-white h-full w-full" />}
+              {item.logo === "Brain" && <Brain className="text-white h-full w-full" />}
+              {item.logo === "Handshake" && <Handshake className="text-white h-full w-full" />} */}
             </div>
+            <div>
+              <h3 className="-mt-4 mb-8 text-lg font-bold text-color3 leading-none text-center sm:text-2xl">wehh </h3>
+              <p className="text-gray-600"> HELLO </p> 
+            </div>
+
+            <TiltedCard
+              imageSrc="images/whatwedo1.avif"
+              altText="What We Do 1"
+              containerHeight="400px"
+              containerWidth="300px"
+              imageHeight="400px"
+              imageWidth="300px"
+              rotateAmplitude={12}
+              scaleOnHover={1.05}
+              showMobileWarning={false}
+              showTooltip={false}
+              displayOverlayContent
+              overlayContent={
+                <p className="tilted-card-demo-text">
+                  Social Media and Campaigns
+                </p>
+              }
+            />
           </div>
-        ))}
+        </div>
       </div>
     </div>
   )
@@ -181,9 +238,9 @@ function WhatWeDo() {
 
 function Question() {
   return (
-    <div className="py-10 bg-gradient-to-r from-color1 to-color2 text-white">
-      <h1 className="text-4xl font-bold text-center">Ready to make a difference?</h1>
-      <p className="text-center max-w-2xl mx-auto leading-tight mt-4 text-lg">
+    <div className="bg-gradient-to-r from-color1 to-color2 px-4 py-10 text-white sm:px-8">
+      <h1 className="text-center text-3xl font-bold sm:text-4xl">Ready to make a difference?</h1>
+      <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-tight sm:text-lg">
         Join us in empowering youth and transforming communities across the Philippines.
         Step by step, we build a generation that is{' '}
         <span className="font-bold">digitally aware</span>,{' '}
@@ -191,7 +248,7 @@ function Question() {
         <span className="font-bold">smart with money</span>.
       </p>
 
-      <div className="flex justify-center mt-8 space-x-6">
+      <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
         <button className="bg-white/90 text-color1 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300">
           Join Us
         </button>
@@ -202,7 +259,6 @@ function Question() {
     </div>
   )
 }
-
 
 // for stat animation
 function CountUp({ end, suffix }: { end: number; suffix?: string }) {
@@ -231,3 +287,4 @@ function CountUp({ end, suffix }: { end: number; suffix?: string }) {
 
   return <span>{count.toLocaleString()}{suffix ?? ""}</span>;
 }
+
