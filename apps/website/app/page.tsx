@@ -21,7 +21,7 @@ export default function Home() {
 
 
 function HeroBanner() {
-  const [cardSize, setCardSize] = useState({ width: 600, height: 400 });
+  const [cardSize, setCardSize] = useState({ width: 600, height: 380 });
 
   useEffect(() => {
     const updateCardSize = () => {
@@ -45,7 +45,7 @@ function HeroBanner() {
   }, []);
 
   return (
-    <div className="relative flex min-h-[620px] flex-col overflow-hidden px-4 pb-12 sm:px-8 lg:flex-row lg:px-16 xl:px-20">
+    <div className="relative flex min-h-[670px] flex-col overflow-hidden px-4 py-20 sm:px-8 lg:flex-row lg:px-16 xl:px-20">
       <div className="absolute inset-0 z-0">
         <Grainient
             color1="#03B54C"
@@ -82,7 +82,7 @@ function HeroBanner() {
           and spark change in their communities.
         </p>
 
-        <div className="flex flex-wrap gap-3 sm:gap-4">
+        <div className="flex flex-wrap pt-5 gap-3 sm:gap-4">
           <button className="bg-white text-color3 font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:bg-gray-100 transition duration-300">
             Get Involved
             <ArrowRight className="ml-2 inline h-5" strokeWidth={"2.5px"} />
@@ -190,7 +190,7 @@ function WhatWeDo() {
 
   return (
     <div className="relative overflow-hidden bg-gray-100 pb-12">
-      <img src='/images/bg-img-2.jpg' alt="Background Pattern" className="pointer-events-none absolute right-0 top-0 object-cover opacity-60 sm:h-190 sm:w-screen md:h-140" />
+      <img src='/images/bg-img-2.jpg' alt="Background Pattern" className="pointer-events-none absolute right-0 top-0 object-cover opacity-20 sm:h-190 sm:w-screen md:h-140" />
       {/* <img src='/images/b' alt="Background Pattern" className="pointer-events-none absolute left-0 top-0 h-48 object-cover opacity-20 -scale-y-100 sm:h-72 md:h-90" /> */}
       <img src='/branding/LOGO.png' alt="iSumakses Logo" className="relative z-10 mx-auto h-28 w-auto sm:h-40 md:h-50" />
       <h2 className="relative z-10 px-4 text-center text-6xl font-extrabold sm:text-4xl">WHAT WE DO</h2>
@@ -217,11 +217,11 @@ function WhatWeDo() {
               containerWidth="300px"
               imageHeight="400px"
               imageWidth="300px"
-              rotateAmplitude={12}
+              rotateAmplitude={7}
               scaleOnHover={1.05}
               showMobileWarning={false}
               showTooltip={false}
-              displayOverlayContent
+              displayOverlayContent={false}
               overlayContent={
                 <p className="tilted-card-demo-text">
                   Social Media and Campaigns
