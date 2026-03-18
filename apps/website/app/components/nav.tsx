@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 
 const navItems = {
     '/': {
@@ -26,98 +26,158 @@ const navItems = {
 export function Navbar() {
     const pathname = usePathname();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const shouldOffsetContent = pathname !== '/';
+    const [hasPassedHero, setHasPassedHero] = useState(false);
+    const transitionEase = 'ease-[cubic-bezier(0.22,1,0.36,1)]';
+
+    useEffect(() => {
+        setIsMenuOpen(false);
+    }, [pathname]);
+
+    useEffect(() => {
+        const isHome = pathname === '/';
+
+        if (!isHome) {
+            setHasPassedHero(true);
+            return;
+        }
+
+        const heroSection = document.getElementById('hero-banner');
+
+        if (!heroSection) {
+            setHasPassedHero(false);
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setHasPassedHero(!entry.isIntersecting);
+            },
+            {
+                root: null,
+                threshold: 0,
+                rootMargin: '-50px 0px 0px 0px',
+            }
+        );
+
+        observer.observe(heroSection);
+
+        return () => {
+            observer.disconnect();
+        };
+    }, [pathname]);
+
+    const isActiveRoute = (path: string): boolean => {
+        if (path === '/') return pathname === '/';
+        const baseRoute = path.split('/').slice(0, 2).join('/');
+        return pathname.startsWith(baseRoute);
+    };
 
     const getLinkClassName = (path: string, isActive: boolean, mobile = false) => {
-        const isGetInvolvedBtn = path === '/get-involved/join-us';
+        const isCallToAction = path === '/get-involved/join-us';
 
-        return `rounded-full transition-all hover:bg-white flex align-middle relative py-1 ${
-            mobile ? 'px-3 text-sm' : 'px-4'
-        } duration-300 transition ease-in-out ${
-            isGetInvolvedBtn
-                ? isActive
-                    ? 'bg-blue-700 text-white hover:bg-blue-600'
-                    : 'bg-blue-600 text-white hover:bg-blue-600'
-                : isActive
-                    ? 'font-bold bg-white text-blue-700'
-                    : ''
-        }`;
+        if (isCallToAction) {
+            return `flex items-center justify-center px-4 py-1 rounded-full font-semibold text-white 
+                bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
+                transition-colors duration-200 ${mobile ? 'w-full text-sm' : ''}`;
+        }
+
+        return `px-4 py-2 text-sm font-medium rounded-full transition-all duration-200
+            ${isActive
+                ? 'text-blue-600 bg-white font-semibold'
+                : 'text-gray-600 hover:bg-gray-50'
+            }
+            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
+            ${mobile ? 'w-full text-left' : ''}`;
     };
+
+    const isDocked = pathname !== '/' || hasPassedHero;
 
     return (
         <>
-        <aside className="fixed left-1/2 top-4 z-[100] w-[92%] max-w-5xl -translate-x-1/2 tracking-tight bg-white/70 border-[3px] border-white rounded-full bg-blur-md py-2 shadow-md backdrop-blur-sm sm:px-2 lg:px-2">
-            <nav
-                className="fade relative flex flex-row items-center justify-between px-0 pb-0 md:relative md:overflow-auto scroll-pr-6"
-                id="nav"
-            >
-                <img src="/branding/LOGO-word.png" alt="iSumakses Logo" className="h-8 w-auto pl-3" />
-
-                <button
-                    type="button"
-                    className="md:hidden rounded-md border border-gray-300 px-3 py-1.5 text-sm font-semibold text-[#424242]"
-                    onClick={() => setIsMenuOpen((prev) => !prev)}
-                    aria-expanded={isMenuOpen}
-                    aria-controls="mobile-nav-menu"
+            <header className="fixed inset-x-0 top-0 z-50">
+                <div
+                    className={`mx-auto will-change-[width,max-width,margin-top] transition-all duration-200 ${transitionEase} ${
+                        isDocked ? 'mt-0 w-full max-w-[220rem]' : 'mt-4 w-[92%] max-w-5xl'
+                    }`}
                 >
-                    <Menu className="h-5 w-5" />
-                </button>
+                    <nav
+                        className={`px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between will-change-[border-radius,box-shadow,background-color,backdrop-filter] transition-all duration-200 ${transitionEase} ${
+                            isDocked
+                                ? 'bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-md rounded-none'
+                                : 'bg-white/80 backdrop-blur-sm border border-gray-200 rounded-full shadow-lg'
+                        }`}
+                    >
+                    {/* Logo */}
+                    <Link href="/" className="flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded">
+                        <img 
+                            src="/branding/LOGO-word.png" 
+                            alt="iSumakses Logo" 
+                            className="h-8 w-auto" 
+                        />
+                    </Link>
 
-                <div className="hidden flex-row items-center space-x-2 text-[#424242] md:flex">
-                    {Object.entries(navItems).map(([path, { name }]) => {
-                        let isActive = false;
-                        if (path === '/') {
-                            isActive = pathname === '/';
-                        } else {
-                            // Extract base route (e.g., "/about" from "/about/overview")
-                            const baseRoute = path.split('/').slice(0, 2).join('/');
-                            isActive = pathname.startsWith(baseRoute);
-                        }
-
-                        return (
+                    {/* Desktop Navigation */}
+                    <div className="hidden md:flex items-center gap-1 lg:gap-2">
+                        {Object.entries(navItems).map(([path, { name }]) => (
                             <Link
                                 key={path}
                                 href={path}
-                                className={getLinkClassName(path, isActive)}
+                                className={getLinkClassName(path, isActiveRoute(path))}
                             >
                                 {name}
                             </Link>
-                        )
-                    })}
-                </div>
-            </nav>
+                        ))}
+                    </div>
 
-            {isMenuOpen && (
-                <div
-                    id="mobile-nav-menu"
-                    className="absolute right-4 top-full mt-2 w-56 rounded-xl border border-gray-200 bg-white p-2 shadow-lg md:hidden"
-                >
-                    <div className="flex flex-col text-[#424242]">
-                        {Object.entries(navItems).map(([path, { name }]) => {
-                            let isActive = false;
-                            if (path === '/') {
-                                isActive = pathname === '/';
-                            } else {
-                                const baseRoute = path.split('/').slice(0, 2).join('/');
-                                isActive = pathname.startsWith(baseRoute);
-                            }
+                    {/* Mobile Menu Button */}
+                    <button
+                        type="button"
+                        className="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        aria-expanded={isMenuOpen}
+                        aria-controls="mobile-nav-menu"
+                        aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                    >
+                        {isMenuOpen ? (
+                            <X className="h-6 w-6" />
+                        ) : (
+                            <Menu className="h-6 w-6" />
+                        )}
+                    </button>
+                    </nav>
 
-                            return (
+                    {/* Mobile Navigation Menu */}
+                    <div
+                        id="mobile-nav-menu"
+                        className={`md:hidden overflow-hidden will-change-[max-height,opacity,transform] transition-all duration-200 ${transitionEase} ${
+                            isMenuOpen
+                                ? 'max-h-96 opacity-100 translate-y-0'
+                                : 'max-h-0 opacity-0 -translate-y-1 pointer-events-none'
+                        } ${
+                            isDocked
+                                ? 'bg-white/95 border-b border-gray-200 shadow-md'
+                                : 'mt-3 bg-white/80 backdrop-blur-sm border border-gray-200 rounded-2xl shadow-lg'
+                        }`}
+                        aria-hidden={!isMenuOpen}
+                    >
+                        <div className="px-4 py-3 space-y-2 flex flex-col">
+                            {Object.entries(navItems).map(([path, { name }]) => (
                                 <Link
                                     key={path}
                                     href={path}
-                                    className={getLinkClassName(path, isActive, true)}
+                                    className={getLinkClassName(path, isActiveRoute(path), true)}
                                     onClick={() => setIsMenuOpen(false)}
                                 >
                                     {name}
                                 </Link>
-                            )
-                        })}
+                            ))}
+                        </div>
                     </div>
                 </div>
-            )}
-        </aside>
-        {shouldOffsetContent && <div aria-hidden="true" className="h-24" />}
+            </header>
+
+            {/* Keep non-home content from hiding under the docked navbar */}
+            {pathname !== '/' && <div aria-hidden="true" className="h-16"></div>}
         </>
     )
 }

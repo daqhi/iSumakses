@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowRight, Smartphone, Handshake, Brain } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import Grainient from "./components/other-animations/Grainient.jsx";
 import CardSwap, { Card } from "./components/other-animations/CardSwap.jsx";
 import TiltedCard from "./components/other-animations/TiltedCard.jsx";
@@ -21,6 +22,7 @@ export default function Home() {
 
 
 function HeroBanner() {
+  const router = useRouter();
   const [cardSize, setCardSize] = useState({ width: 600, height: 380 });
 
   useEffect(() => {
@@ -45,7 +47,7 @@ function HeroBanner() {
   }, []);
 
   return (
-    <div className="relative flex min-h-[670px] flex-col overflow-hidden px-4 py-20 sm:px-8 lg:flex-row lg:px-16 xl:px-20">
+    <div id="hero-banner" className="relative flex min-h-[670px] flex-col overflow-hidden px-4 py-20 sm:px-8 lg:flex-row lg:px-16 xl:px-20">
       <div className="absolute inset-0 z-0">
         <Grainient
             color1="#03B54C"
@@ -83,11 +85,17 @@ function HeroBanner() {
         </p>
 
         <div className="flex flex-wrap pt-5 gap-3 sm:gap-4">
-          <button className="bg-white text-color3 font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:bg-gray-100 transition duration-300">
+          <button 
+            className="bg-white text-color3 font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:bg-gray-100 transition duration-300"
+            onClick={() => router.push('/get-involved/join-us')}
+          >
             Get Involved
             <ArrowRight className="ml-2 inline h-5" strokeWidth={"2.5px"} />
           </button>
-          <button className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl backdrop-blur-md hover:bg-[#ffffff33] hover:shadow-md transition duration-300">
+          <button 
+            className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl backdrop-blur-md hover:bg-[#ffffff33] hover:shadow-md transition duration-300"
+            onClick={() => router.push('/programs/upcoming')}
+          >
             View Programs
           </button>
         </div>
@@ -150,7 +158,7 @@ function Stats() {
   return (
     // to fix shadow  
     <div className="bg-white shadow-lg">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-6 px-4 py-6 sm:px-8 md:grid-cols-4 md:gap-8 md:py-8">
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-6 px-4 py-6 sm:px-8 md:grid-cols-4 md:gap-8 md:py-8">
         {stats.map((stat, index) => (
           <div key={index} className="text-center">
             <div className="mx-auto w-full text-3xl font-bold leading-none text-color3 sm:text-4xl md:text-5xl"><CountUp end={stat.value} suffix={stat.suffix} /></div>
@@ -164,59 +172,107 @@ function Stats() {
 
 // TO FIXX: ui and content
 function WhatWeDo() {
-  const whatWeDoItems = [
+  const [cardSize, setCardSize] = useState({ height: "280px", width: "200px" });
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
+
+  const cards = [
     {
-      logo: "Smartphone",
+      src: "images/wwd1.png",
+      alt: "What We Do 1",
       title: "Social Media and Campaigns",
-      description: "Interactive sessions that teach youth how to navigate the digital world safely and effectively.",
-      image: "/images/whatwedo1.avif",
     },
     {
-      logo: "Brain",
-      title: "Workshops and Learning Sessions",
-      description: "Educational programs that equip youth with essential financial skills for a secure future.",
-      image: "/images/herobannerpic.jpg",
+      src: "images/wwd2.png",
+      alt: "What We Do 2",
+      title: "Social Media and Campaigns",
     },
     {
-      logo: "Handshake",
-      title: "School and Community Partnerships",
-      description: "Initiatives that encourage youth to apply their digital and financial skills to create positive change in their communities.",
-      image: "/images/whatwedo1.avif",
+      src: "images/wwd3.png",
+      alt: "What We Do 3",
+      title: "Social Media and Campaigns",
+    },
+  ];
+
+  useEffect(() => {
+    const updateCardSize = () => {
+      const isMobileView = window.innerWidth < 1024;
+      setIsMobile(isMobileView);
+
+      if (window.innerWidth >= 1024) {
+        setCardSize({ height: "400px", width: "300px" });
+        return;
+      }
+
+      if (window.innerWidth >= 640) {
+        setCardSize({ height: "350px", width: "250px" });
+        return;
+      }
+
+      setCardSize({ height: "280px", width: "200px" });
+    };
+
+    updateCardSize();
+    window.addEventListener("resize", updateCardSize);
+
+    return () => window.removeEventListener("resize", updateCardSize);
+  }, []);
+
+  const goToPrevious = () => {
+    setActiveSlide((prev) => (prev === 0 ? cards.length - 1 : prev - 1));
+  };
+
+  const goToNext = () => {
+    setActiveSlide((prev) => (prev === cards.length - 1 ? 0 : prev + 1));
+  };
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = event.changedTouches[0].clientX;
+    touchEndX.current = null;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    touchEndX.current = event.changedTouches[0].clientX;
+
+    if (touchStartX.current === null || touchEndX.current === null) return;
+
+    const swipeDistance = touchStartX.current - touchEndX.current;
+    const minSwipeDistance = 40;
+
+    if (Math.abs(swipeDistance) < minSwipeDistance) return;
+
+    if (swipeDistance > 0) {
+      goToNext();
+      return;
     }
-  ]
 
-
-  // add animation for the logo and bg 
+    goToPrevious();
+  };
 
   return (
     <div className="relative overflow-hidden bg-gray-100 pb-12">
       <img src='/images/bg-img-2.jpg' alt="Background Pattern" className="pointer-events-none absolute right-0 top-0 object-cover opacity-20 sm:h-190 sm:w-screen md:h-140" />
-      {/* <img src='/images/b' alt="Background Pattern" className="pointer-events-none absolute left-0 top-0 h-48 object-cover opacity-20 -scale-y-100 sm:h-72 md:h-90" /> */}
       <img src='/branding/LOGO.png' alt="iSumakses Logo" className="relative z-10 mx-auto h-28 w-auto sm:h-40 md:h-50" />
-      <h2 className="relative z-10 px-4 text-center text-6xl font-extrabold sm:text-4xl">WHAT WE DO</h2>
-      <p className="relative z-10 mx-auto mt-2 max-w-2xl px-4 text-center text-gray-500"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
+      <h2 className="relative z-10 px-4 text-center text-2xl font-extrabold sm:text-4xl">WHAT WE DO</h2>
+      <p className="relative z-10 mx-auto mt-2 max-w-2xl text-sm px-4 text-center text-gray-500 sm:text-xl"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
 
-      <div className="relative z-10 mx-auto mt-20 grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-8 lg:grid-cols-3 lg:gap-8">
-        
-        <div>
-          <div className="group flex flex-col items-center rounded-2xl">
-            <div className="-mt-20 border-20 border-white mb-4 h-30 w-30 rounded-full bg-color1 text-white p-3">
-              {/* {item.logo === "Smartphone" && <Smartphone className="text-white h-full w-full" />}
-              {item.logo === "Brain" && <Brain className="text-white h-full w-full" />}
-              {item.logo === "Handshake" && <Handshake className="text-white h-full w-full" />} */}
-            </div>
-            <div>
-              <h3 className="-mt-4 mb-8 text-lg font-bold text-color3 leading-none text-center sm:text-2xl">wehh </h3>
-              <p className="text-gray-600"> HELLO </p> 
-            </div>
-
+      {/* Mobile Carousel */}
+      {isMobile ? (
+        <div className="z-10 mx-auto mt-10 px-4 relative">
+          <div
+            className="flex justify-center items-center touch-pan-y"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
             <TiltedCard
-              imageSrc="images/whatwedo1.avif"
-              altText="What We Do 1"
-              containerHeight="400px"
-              containerWidth="300px"
-              imageHeight="400px"
-              imageWidth="300px"
+              imageSrc={cards[activeSlide].src}
+              altText={cards[activeSlide].alt}
+              containerHeight={cardSize.height}
+              containerWidth={cardSize.width}
+              imageHeight={cardSize.height}
+              imageWidth={cardSize.width}
               rotateAmplitude={7}
               scaleOnHover={1.05}
               showMobileWarning={false}
@@ -224,19 +280,81 @@ function WhatWeDo() {
               displayOverlayContent={false}
               overlayContent={
                 <p className="tilted-card-demo-text">
-                  Social Media and Campaigns
+                  {cards[activeSlide].title}
                 </p>
               }
             />
           </div>
+
+          {/* Carousel Controls */}
+          <div className="flex justify-center items-center gap-4 mt-8">
+            <button
+              onClick={goToPrevious}
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+              aria-label="Previous slide"
+            >
+              ←
+            </button>
+
+            <div className="flex gap-2">
+              {cards.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setActiveSlide(index)}
+                  className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                    index === activeSlide ? "bg-blue-600 w-8" : "bg-gray-300"
+                  }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={goToNext}
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+              aria-label="Next slide"
+            >
+              →
+            </button>
+          </div>
+
+          <p className="text-center text-sm text-gray-500 mt-4">
+            {activeSlide + 1} / {cards.length}
+          </p>
         </div>
-      </div>
+      ) : (
+        /* Desktop Flex Layout */
+        <div className="z-10 mx-auto mt-10 flex flex-wrap justify-center items-center gap-6 px-4 sm:px-8 max-w-5xl">
+          {cards.map((card, index) => (
+            <TiltedCard
+              key={index}
+              imageSrc={card.src}
+              altText={card.alt}
+              containerHeight={cardSize.height}
+              containerWidth={cardSize.width}
+              imageHeight={cardSize.height}
+              imageWidth={cardSize.width}
+              rotateAmplitude={7}
+              scaleOnHover={1.05}
+              showMobileWarning={false}
+              showTooltip={false}
+              displayOverlayContent={false}
+              overlayContent={
+                <p className="tilted-card-demo-text">
+                  {card.title}
+                </p>
+              }
+            />
+          ))}
+        </div>
+      )}
     </div>
   )
 }
 
 
 function Question() {
+  const router = useRouter();
   return (
     <div className="bg-gradient-to-r from-color1 to-color2 px-4 py-10 text-white sm:px-8">
       <h1 className="text-center text-3xl font-bold sm:text-4xl">Ready to make a difference?</h1>
@@ -249,10 +367,16 @@ function Question() {
       </p>
 
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
-        <button className="bg-white/90 text-color1 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300">
+        <button
+          className="bg-white/90 text-color1 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
+          onClick={() => router.push('/get-involved/join-us')}
+          >
           Join Us
         </button>
-        <button className="bg-white/90 text-color3 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300">
+        <button 
+          className="bg-white/90 text-color3 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
+          onClick={() => router.push('/get-involved/contact-us')}
+        >
           Contact Us
         </button>
       </div>
