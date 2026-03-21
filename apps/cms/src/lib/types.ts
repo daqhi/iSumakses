@@ -17,3 +17,15 @@ export interface Page {
 }
 
 export type PageInput = Omit<Page, 'id' | 'created_at' | 'updated_at'>
+
+export interface Officer {
+    id: string
+    name: string
+    position: string
+    photo: string
+    description: string
+    sort_order: number
+    status: 'draft' | 'published' | 'archived'
+    created_at: string
+    updated_at: string
+}

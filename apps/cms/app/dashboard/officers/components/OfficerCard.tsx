@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Image from 'next/image'
-import type { Officer } from './placeholders'
+import type { Officer } from '@/src/lib/types'
 
 type Props = {
     officer: Officer
@@ -26,7 +26,7 @@ export default function OfficerCard({ officer, onEdit }: Props) {
                 <p className="text-base font-semibold text-gray-900 leading-tight">{officer.name}</p>
                 <p className="text-sm text-blue-600 font-medium mt-0.5">{officer.position}</p>
                 <span className={`inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                    officer.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
+                    officer.status === 'published' ? 'bg-green-100 text-green-700' : officer.status === 'draft' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-500'
                 }`}>
                     {officer.status}
                 </span>
