@@ -37,8 +37,8 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.json",
   icons: {
-    icon: "/favicon.ico",
-    apple: "/LOGO.png",
+    icon: "/branding/LOGO.png",
+    apple: "/branding/LOGO.png",
   },
   openGraph: {
     title: "iSumakses | Empowering Youth Digitally & Financially",
