@@ -1,15 +1,15 @@
 
 export default function Overview() {
     return (
-        <div className="flex flex-col items-center justify-center">
-            <section className='flex flex-col items-center py-10'>
-                <h3 className="font-bold text-[55px] text-color2">About i-SUMAKSES</h3>
-                <p className="font-medium text-gray-600">Transforming lives through digital literacy and financial education since 2025</p>
+        <div className="flex flex-col items-center justify-center space-y-10">
+            <section className='flex flex-col items-center px-10 w-screen justify-center text-center space-y-2 sm:space-y-5'>
+                <h3 className="font-bold text-[30px] text-color2 sm:text-[55px]">About i-SUMAKSES</h3>
+                <p className="text-gray-600 text-[12px] sm:text-[18px]">Transforming lives through digital literacy and financial education since 2025</p>
             </section>
 
-            <section className='flex flex-row items-start py-10 space-x-10 px-20 text-lg'>
-                <img src='/images/herobannerpic.jpg' alt='About Us Image' className='w-full h-auto rounded-2xl shadow-lg' />
-                <div className="flex flex-col space-y-5">
+            <section className='flex-1 sm:flex sm:gap-y-5 flex-row items-start px-10 space-y-5 sm:space-x-10 sm:px-20 text-lg w-full'>
+                <img src='/images/herobannerpic.jpg' alt='About Us Image' className='w-auto rounded-2xl shadow-lg' />
+                <div className="flex text-[15px] sm:text-[20px] flex-col space-y-5">
                     <p>
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
                         dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
@@ -24,10 +24,10 @@ export default function Overview() {
                 </div>
             </section>
 
-            <section className='flex flex-row space-x-5 py-5 w-full justify-between px-20'>
-                <div className="flex flex-col flex-1 py-7 px-10 border border-gray-300 space-y-5 rounded-2xl">
-                    <p className="font-bold text-lg">Our Focus Areas</p>
-                    <ul className='list-disc list-inside text-gray-500'>
+            <section className='flex-1 flex-row space-y-3 w-full justify-between px-10 sm:flex sm:space-x-5 sm:px-20 sm:py-5 '>
+                <div className="flex flex-col flex-1 py-4 sm:py-7 px-5 sm:px-10 border border-gray-300 space-y-3 sm:space-y-5 rounded-lg sm:rounded-2xl">
+                    <p className="font-bold text-sm sm:text-lg">Our Focus Areas</p>
+                    <ul className='list-disc list-inside text-gray-500 text-sm sm:text-lg'>
                         <li>Digital Literacy Education</li>
                         <li>Online Safety & Security</li>
                         <li>Financial Management</li>
@@ -35,9 +35,9 @@ export default function Overview() {
                         <li>Community Development</li>
                     </ul>
                 </div>
-                <div className="flex flex-col flex-1 py-7 px-10 border border-gray-300 space-y-5 rounded-2xl">
-                    <p className="font-bold text-lg">Our Approach</p>
-                    <ul className='list-disc list-inside text-gray-500'>
+                <div className="flex flex-col flex-1 py-4 sm:py-7 px-5 sm:px-10 border border-gray-300 space-y-3 sm:space-y-5 rounded-lg sm:rounded-2xl">
+                    <p className="font-bold text-sm sm:text-lg">Our Approach</p>
+                    <ul className='list-disc list-inside text-gray-500 text-sm sm:text-lg'>
                         <li>Digital Literacy Education</li>
                         <li>Online Safety & Security</li>
                         <li>Financial Management</li>
@@ -45,9 +45,9 @@ export default function Overview() {
                         <li>Community Development</li>
                     </ul>
                 </div>
-                <div className="flex flex-col flex-1 py-7 px-10 border border-gray-300 space-y-5 rounded-2xl">
-                    <p className="font-bold text-lg">Our Impact</p>
-                    <ul className='list-disc list-inside text-gray-500'>
+                <div className="flex flex-col flex-1 py-4 sm:py-7 px-5 sm:px-10 border border-gray-300 space-y-3 sm:space-y-5 rounded-lg sm:rounded-2xl">
+                    <p className="font-bold text-sm sm:text-lg">Our Impact</p>
+                    <ul className='list-disc list-inside text-gray-500 text-sm sm:text-lg'>
                         <li>Digital Literacy Education</li>
                         <li>Online Safety & Security</li>
                         <li>Financial Management</li>
