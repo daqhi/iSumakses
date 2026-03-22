@@ -60,7 +60,6 @@ export default function Sidebar() {
                     label="Content"
                     items={[
                         { label: 'Pages', href: '/dashboard/pages', icon: <FileText size={ICON_SIZE} /> },
-                        { label: 'Blog', href: '/dashboard/blog', icon: <PenSquare size={ICON_SIZE} /> },
                         { label: 'Events', href: '/dashboard/events', icon: <Calendar size={ICON_SIZE} /> },
                         { label: 'Media', href: '/dashboard/media', icon: <ImageIcon size={ICON_SIZE} /> },
                     ]}

@@ -19,7 +19,7 @@ export function PastEventCard({
     const src = imageSrc || fallbackSrc;
 
     return (
-        <div className="w-1/4 rounded-2xl shadow-md overflow-hidden flex flex-col h-full">
+        <div className="w-full sm:w-[320px] md:w-[350px] min-w-[280px] rounded-2xl shadow-md overflow-hidden flex flex-col h-full">
             <div className="w-full h-50 overflow-hidden shrink-0">
                 <img
                     src={src}

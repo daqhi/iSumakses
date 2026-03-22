@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { createClient } from '@repo/supabase/client'
+import { createClient } from '@repo/supabase/server'
 import { listPages } from '@/src/lib/db/pages'
 import type { Page } from '@/src/lib/types'
 import Header from '../components/Header'
@@ -25,6 +25,8 @@ function formatDate(iso: string) {
     })
 }
 
+export const dynamic = 'force-dynamic'
+
 export default async function PagesPage() {
     const supabase = await createClient()
     const { data: pages, error } = await listPages(supabase)
@@ -33,7 +35,12 @@ export default async function PagesPage() {
         <div className="space-y-6 mr-4">
             <div className="flex items-center justify-between">
                 <Header title="Pages" description="Manage your website pages here." />
-                
+                <Link
+                    href="/dashboard/pages/new"
+                    className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors shadow-sm"
+                >
+                    Add Page
+                </Link>
             </div>
 
             {error && (

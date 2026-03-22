@@ -1,32 +1,29 @@
+// @ts-nocheck
 import { PastEventCard } from "@/app/components/pastEventCard"
+import { createClient } from "@repo/supabase/client"
 
-const pastEvents = [
-    {
-        title: "Financial Literacy Workshop",
-        description: "A workshop to teach the basics of financial literacy, including budgeting, saving, and investing.",
-        imageSrc: "/images/financial-literacy.jpg",
-        date: "March 15, 2024",
-        location: "Community Center, Main Street"
+export const revalidate = 60; // Keep it fresh
 
-    },
-    {
-        title: "Career Development Seminar",
-        description: "A seminar focused on career development, including resume building, interview skills, and networking.",
-        imageSrc: "/images/career-development.jpg",
-        date: "April 10, 2024",
-        location: "City Library, Conference Room A"
-    },
-    {
-        title: "Digital Skills Training",
-        description: "A training session to improve digital skills, covering topics such as online safety, productivity tools, and social media management.",
-        imageSrc: "/images/digital-skills.jpg",
-        date: "May 5, 2024",
-        location: "Tech Hub, Innovation Street"
-    }
-]
+export default async function Past() {
+    const supabase = createClient();
+    
+    // Fetch published past programs
+    const now = new Date().toISOString();
+    
+    // We determine past by end_date < now OR status_override == 'past'
+    const { data: events, error } = await supabase
+        .from('programs')
+        .select('*')
+        .eq('status', 'published')
+        .order('start_date', { ascending: false }) // Newest past events first
 
+    // Filter manually 
+    const pastEvents = (events || []).filter((e: any) => {
+        if (e.status_override === 'past') return true;
+        if (e.status_override === 'upcoming') return false;
+        return e.end_date < now;
+    });
 
-export default function Past() {
     return (
         <div className="flex flex-col items-center px-10 py-10 space-y-10">
             <div className="flex flex-col items-center py-5">
@@ -38,16 +35,27 @@ export default function Past() {
             </div>
             
             <div className="flex flex-wrap justify-center gap-8">
-                {pastEvents.map((event) => (
-                    <PastEventCard
-                        key={event.title}
-                        title={event.title}
-                        description={event.description}
-                        imageSrc={event.imageSrc}
-                        date={event.date}
-                        location={event.location}
-                    />
-                ))}
+                {pastEvents.length > 0 ? (
+                    pastEvents.map((event: any) => {
+                        const startDate = new Date(event.start_date);
+                        const dateStr = startDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+                        
+                        return (
+                            <PastEventCard
+                                key={event.id}
+                                title={event.title}
+                                description={event.description}
+                                imageSrc={event.image}
+                                date={dateStr}
+                                location={event.location || 'Online'}
+                            />
+                        )
+                    })
+                ) : (
+                    <div className="text-center py-10 text-gray-500">
+                        <p>No past programs to display yet.</p>
+                    </div>
+                )}
             </div>
         </div>
     )
