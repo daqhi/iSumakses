@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Header from '../components/Header'
-import AddButton from './components/AddButton'
+import AddButton from '../../components/AddButton'
 import AddModal from './components/AddModal'
 import EditModal from './components/EditModal'
 import OfficerCard from './components/OfficerCard'
@@ -95,7 +95,7 @@ export default function OfficersPage() {
         <div className="space-y-6 mr-4">
             <div className="flex items-center justify-between gap-4 py-2">
                 <Header title="Officers" description="Manage your organization's officers here." />
-                <AddButton onClick={() => setAddOpen(true)} />
+                <AddButton onClick={() => setAddOpen(true)} title='Officer' />
             </div>
 
             {loadError && (

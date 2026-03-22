@@ -29,3 +29,15 @@ export interface Officer {
     created_at: string
     updated_at: string
 }
+
+export interface Partner {
+    id: string
+    name: string
+    logo: string
+    url: string
+    description: string
+    sort_order: number
+    status: 'draft' | 'published' | 'archived'
+    created_at: string
+    updated_at: string
+}

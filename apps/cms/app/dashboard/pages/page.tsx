@@ -3,6 +3,7 @@ import { createClient } from '@repo/supabase/client'
 import { listPages } from '@/src/lib/db/pages'
 import type { Page } from '@/src/lib/types'
 import Header from '../components/Header'
+import AddButton from '@/app/components/AddButton'
 
 const STATUS_STYLES: Record<string, string> = {
     published: 'bg-green-100 text-green-700',
@@ -32,6 +33,7 @@ export default async function PagesPage() {
         <div className="space-y-6 mr-4">
             <div className="flex items-center justify-between">
                 <Header title="Pages" description="Manage your website pages here." />
+                
             </div>
 
             {error && (
