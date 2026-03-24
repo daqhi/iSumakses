@@ -1,12 +1,12 @@
 import React from 'react'
 import Header from '../components/Header'
-import { createClient } from '@repo/supabase/client';
+import { createClient } from '@repo/supabase/server';
 import { listMedia } from '@/src/lib/db/media';
 import UploadButton from './components/UploadButton';
 import MediaGrid from './components/MediaGrid';
 
 export default async function MediaPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data, error } = await listMedia(supabase);
 
   return (

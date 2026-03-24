@@ -7,6 +7,8 @@ export async function listPages(supabase: SupabaseClient) {
         .from('pages')
         .select('*')
         .order('title')
+
+    console.log(data)
     return { data: data as Page[] | null, error }
 }
 

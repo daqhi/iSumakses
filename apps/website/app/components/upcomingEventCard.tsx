@@ -9,8 +9,7 @@ export function UpcomingEventCard({
     date,
     time,
     location,
-    slots,
-    openSlots,
+    registrationLink,
 }: {
     title: string;
     description: string;
@@ -18,15 +17,14 @@ export function UpcomingEventCard({
     date: string;
     time: string;
     location: string;
-    slots: number;
-    openSlots: boolean;
+    registrationLink?: string;
 }) {
     const fallbackSrc = "/images/financial-literacy.jpg";
-    const src = imageSrc || fallbackSrc;
+    const src = imageSrc && imageSrc.trim() !== '' ? imageSrc : fallbackSrc;
 
     return (
-        <div className="w-2/5 rounded-2xl shadow-md overflow-hidden">
-            <div className="w-full h-50 overflow-hidden">
+        <div className="w-full sm:w-[400px] md:w-[450px] min-w-[300px] rounded-2xl shadow-md overflow-hidden flex flex-col bg-white">
+            <div className="w-full h-50 overflow-hidden shrink-0 relative">
                 <img
                     src={src}
                     alt={title}
@@ -38,36 +36,48 @@ export function UpcomingEventCard({
                 />
             </div>
 
-            <div className="p-6">
-                <div className="flex flex-row justify-between items-start mb-4">
-                    <h2 className="font-bold text-xl leading-none w-2/3 pb-3">{title}</h2>
-                    <p className="bg-color2 text-center font-semibold w-1/3 text-white px-2 py-1 rounded-full text-xs">{openSlots ? "Registration Open" : "Registration Closed"}</p>
+            <div className="p-6 flex-1 flex flex-col">
+                <div className="flex flex-row gap-4 justify-between items-start mb-4">
+                    <h2 className="font-bold text-xl leading-tight w-2/3 text-gray-900">{title}</h2>
+                    <div className="w-1/3 shrink-0 flex justify-end">
+                        <p className={`text-center font-semibold text-white px-3 py-1.5 rounded-full text-[10px] uppercase tracking-wide leading-none ${registrationLink ? 'bg-color2' : 'bg-gray-400'}`}>
+                            {registrationLink ? "Registration Open" : "Coming Soon"}
+                        </p>
+                    </div>
                 </div>
-                <p className="text-maingray text-sm leading-tight">{description}</p>
+                
+                <p className="text-maingray text-sm leading-relaxed pb-4 flex-grow break-words whitespace-pre-wrap">{description}</p>
 
-                <div className="text-maingray text-xs p-4 space-y-2">
-                    <div className="">
-                        <Calendar className="inline-block mr-2 h-5 w-5" />
-                        <span>{date}</span>
+                <div className="bg-gray-50 rounded-xl p-4 text-maingray text-xs space-y-3 border border-gray-100 mb-2">
+                    <div className="flex items-center">
+                        <Calendar className="mr-3 h-4 w-4 text-color2 shrink-0" />
+                        <span className="font-medium text-gray-700">{date}</span>
                     </div>
-                    <div>
-                        <Clock className="inline-block mr-2 h-5 w-5" />
-                        <span>{time}</span>
+                    <div className="flex items-center">
+                        <Clock className="mr-3 h-4 w-4 text-color2 shrink-0" />
+                        <span className="font-medium text-gray-700">{time}</span>
                     </div>
-                    <div>
-                        <MapPin className="inline-block mr-2 h-5 w-5" />
-                        <span>{location}</span>
+                    <div className="flex items-center">
+                        <MapPin className="mr-3 h-4 w-4 text-color2 shrink-0" />
+                        <span className="font-medium text-gray-700 truncate">{location}</span>
                     </div>
-                    <div className="">
-                        <Users className="inline-block mr-2 h-5 w-5" />
-                        <span>{slots} slots available</span>
+                    <div className="flex items-center">
+                        <Users className="mr-3 h-4 w-4 text-color2 shrink-0" />
+                        <span className="font-medium text-gray-700">Limited slots available</span>
                     </div>
                 </div>
             </div>
-            <div className="px-6 pb-6 w-full" >
-                <button className="w-full bg-color2 font-bold text-white py-3 rounded-xl hover:bg-color3 transition-colors duration-200">
-                    Register Now
-                </button>
+            
+            <div className="px-6 pb-6 w-full shrink-0">
+                {registrationLink ? (
+                    <a href={registrationLink} target="_blank" rel="noreferrer" className="block text-center w-full bg-color2 font-bold text-white py-3.5 rounded-xl hover:bg-color3 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5">
+                        Register Now
+                    </a>
+                ) : (
+                    <button disabled className="w-full bg-gray-200 font-bold text-gray-400 py-3.5 rounded-xl cursor-not-allowed">
+                        Registration Not Available
+                    </button>
+                )}
             </div>
         </div>
     );

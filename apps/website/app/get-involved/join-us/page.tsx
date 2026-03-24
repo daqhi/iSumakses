@@ -1,64 +1,84 @@
+import { Check, Dot } from "lucide-react"
+import { createClient } from "@repo/supabase/client"
 
+export const revalidate = 60;
 
-import { Check, Dot } from "lucide-react";
-
-const benefits = [
-    {title: "Free access to all workshops and webinars"},
-    {title: "Priority registration for bootcamps and events"},
-    {title: "Access to online learning resources"},
-    {title: "Networking opportunities with peers nationwide"},
-    {title: "Certificate of membership"},
-    {title: "Mentorship from industry professionals"}
+const defaultBenefits = [
+    "Free access to all workshops and webinars",
+    "Priority registration for bootcamps and events",
+    "Access to online learning resources",
+    "Networking opportunities with peers nationwide",
+    "Certificate of membership",
+    "Mentorship from industry professionals"
 ]
 
-const requirements = [
-    {title: "Filipino youth aged 15-30"},
-    {title: "Passion for learning and self-improvement"},
-    {title: "Commitment to attending programs and events"},
-    {title: "Willingness to engage with the community"},
-    {title: "Access to a device with internet connection"}
+const defaultRequirements = [
+    "Filipino youth aged 15-30",
+    "Passion for learning and self-improvement",
+    "Commitment to attending programs and events",
+    "Willingness to engage with the community",
+    "Access to a device with internet connection"
 ]
 
-export default function JoinUsPage() {
+export default async function JoinUsPage() {
+    const supabase = createClient();
+    const { data: page } = await supabase.from('pages').select('*').eq('slug', 'get-involved/join-us').single();
+
+    const sections = page?.sections || [];
+    const getSection = (key: string) => sections.find((s: any) => s.key === key)?.data || {};
+
+    const header = getSection('header');
+    const benefits = getSection('benefits');
+    const requirements = getSection('requirements');
+    const form = getSection('form');
+
+    const heading = header.heading || "Become a Member";
+    const subheading = header.subheading || "Membership is free and open to all Filipino youth aged 15-30. Join us to access exclusive programs, resources, and a supportive community.";
+    
+    const benefitsTitle = benefits.title || "Member Benefits";
+    const benefitsItems = Array.isArray(benefits.items) && benefits.items.length > 0 ? benefits.items : defaultBenefits;
+    
+    const requirementsTitle = requirements.title || "Membership Requirements";
+    const requirementsItems = Array.isArray(requirements.items) && requirements.items.length > 0 ? requirements.items : defaultRequirements;
+
+    const formTitle = form.title || "Membership Application Form";
+
     return (
         <div>
             <div className="flex flex-col items-center py-10">
-                <h1 className="text-4xl font-semibold text-color2 text-center">Become a Member</h1>
-                <p className="text-lg text-center text-gray-700 w-3/4 mt-4">
-                    Membership is free and open to all Filipino youth aged 15-30. 
-                    Join us to access exclusive programs, resources, and a supportive community.
-                </p>
+                <h1 className="text-4xl font-semibold text-color2 text-center">{heading}</h1>
+                <p className="text-lg text-center text-gray-700 w-3/4 mt-4 whitespace-pre-wrap">{subheading}</p>
             </div>
 
-            <div className="flex flex-row gap-10 px-20">
-                <div className="w-1/2 border border-gray-300 p-5 rounded-xl bg-gray-100">
-                    <h1 className="text-lg font-semibold">Member Benefits</h1>
+            <div className="flex flex-col lg:flex-row gap-10 px-8 lg:px-20">
+                <div className="w-full lg:w-1/2 border border-gray-300 p-5 rounded-xl bg-gray-100">
+                    <h1 className="text-lg font-semibold">{benefitsTitle}</h1>
                     <ul className="space-y-3 text-gray-700 mt-4 text-sm">
-                        {benefits.map((benefit, index) => (
+                        {benefitsItems.map((benefit: string, index: number) => (
                             <li key={index} className="flex items-start gap-2">
                                 <Check className="w-5 h-5 text-color2 flex-shrink-0" />
-                                <span>{benefit.title}</span>
+                                <span>{benefit}</span>
                             </li>
                         ))}
                     </ul>
                 </div>
 
-                <div className="w-1/2 border border-gray-300 p-5 rounded-xl bg-gray-100">
-                    <h1 className="text-lg font-semibold">Membership Requirements</h1>
+                <div className="w-full lg:w-1/2 border border-gray-300 p-5 rounded-xl bg-gray-100">
+                    <h1 className="text-lg font-semibold">{requirementsTitle}</h1>
                     <ul className="space-y-3 text-gray-700 mt-4 text-sm">
-                        {requirements.map((requirements, index) => (
+                        {requirementsItems.map((req: string, index: number) => (
                             <li key={index} className="flex items-start gap-2">
                                 <Dot className="w-5 h-5 text-color2 flex-shrink-0" />
-                                <span>{requirements.title}</span>
+                                <span>{req}</span>
                             </li>
                         ))}
                     </ul>
                 </div>
             </div>
 
-            <div className="flex flex-row gap-10 px-20 py-10">
+            <div className="flex flex-row gap-10 px-8 lg:px-20 py-10">
                 <form className="w-full border border-gray-300 p-5 rounded-xl bg-gray-100">
-                        <h1 className="text-lg font-semibold text-center">Membership Application Form</h1>
+                    <h1 className="text-lg font-semibold text-center">{formTitle}</h1>
                 </form>
             </div>
         </div>
