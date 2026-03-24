@@ -25,15 +25,15 @@ const partners = [
 
 export default function Partners() {
     return (
-        <div className="flex w-full flex-col items-center sm:px-10 py-10 space-y-10">
+        <div className="flex w-full flex-col items-center sm:px-10 space-y-10">
             <div className="flex flex-col items-center sm:py-5 gap-2 sm:gap-4">
-                <h1 className="text-2xl px-5 sm:text-4xl font-semibold text-color2 text-center">Our Partners and Affiliations</h1>
+                <h1 className="text-2xl px-5 sm:text-4xl font-semibold text-color2 text-center leading-tight pt-5">Our Partners and Affiliations</h1>
                 <p className="text-sm sm:text-lg text-center text-gray-700 sm:w-3/4">
                     We collaborate with leading organizations to amplify our impact and reach more 
                     Filipino youth with digital and financial literacy education.
                 </p>
             </div>
-            <div className="flex w-full flex-wrap justify-center gap-2 sm:gap-8">
+            <div className="border flex w-full flex-wrap justify-center gap-2 sm:gap-8">
                 {partners.map((partner) => (
                     <PartnersCard
                         key={partner.name}

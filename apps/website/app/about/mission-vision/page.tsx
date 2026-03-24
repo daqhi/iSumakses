@@ -21,7 +21,7 @@ export default function Overview() {
                 <div className="flex items-center justify-center w-50 h-50 -my-5 sm:w-60 sm:h-60 flex-shrink-0">
                     <TargetAnimation />
                 </div>
-                <div className="flex w-full flex-1 flex-col items-center sm:items-start gap-2">
+                <div className="flex w-full flex-1 flex-col items-center sm:items-start gap-2 sm:py-10">
                     <h3 className="text-4xl font-semibold text-blue-500 sm:pb-5">Our Mission</h3>
                     <p className="text-sm sm:text-lg text-center sm:text-left">
                         To empower youth with the digital and financial literacy skills needed for safe, responsible, 

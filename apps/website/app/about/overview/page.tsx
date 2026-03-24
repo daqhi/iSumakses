@@ -1,15 +1,15 @@
 
 export default function Overview() {
     return (
-        <div className="flex flex-col items-center justify-center space-y-10">
-            <section className='flex flex-col items-center px-10 w-screen justify-center text-center space-y-2 sm:space-y-5'>
+        <div className="flex flex-col items-center justify-center space-y-3 ">
+            <section className='flex flex-col items-center px-10 py-5 w-screen justify-center text-center space-y-2 leading-none sm:leading-tight'>
                 <h3 className="font-bold text-[30px] text-color2 sm:text-[55px]">About i-SUMAKSES</h3>
                 <p className="text-gray-600 text-[12px] sm:text-[18px]">Transforming lives through digital literacy and financial education since 2025</p>
             </section>
 
-            <section className='flex-1 sm:flex sm:gap-y-5 flex-row items-start px-10 space-y-5 sm:space-x-10 sm:px-20 text-lg w-full'>
-                <img src='/images/herobannerpic.jpg' alt='About Us Image' className='w-auto rounded-2xl shadow-lg' />
-                <div className="flex text-[15px] sm:text-[20px] flex-col space-y-5">
+            <section className='flex-1 sm:flex sm:gap-y-5 flex-row items-start sm:items-center px-10 space-y-5 sm:space-x-10 sm:px-20 text-lg w-full'>
+                <img src='/images/herobannerpic.jpg' alt='About Us Image' className='w-auto rounded-2xl shadow-lg md:w-1/2 sm:w-1/2' />
+                <div className="flex text-[12px] sm:text-[20px] flex-col space-y-5 leading-tight">
                     <p>
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
                         dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip

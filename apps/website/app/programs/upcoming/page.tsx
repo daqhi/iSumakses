@@ -32,16 +32,16 @@ const events = [
 
 export default function Upcoming() {
     return ( 
-        <div className="flex flex-col items-center px-10 py-10 space-y-10">
+        <div className="flex flex-col items-center sm:px-10 sm:py-10 space-y-2 sm:space-y-10">
             <div className="flex flex-col items-center py-5">
-                <h1 className="text-4xl font-semibold text-color2 text-center">Join our Upcoming Programs</h1>
-                <p className="text-lg text-center text-gray-700 w-3/4 mt-4">
+                <h1 className="text-2xl sm:text-4xl font-semibold text-color2 text-center leading-tight">Join our Upcoming Programs</h1>
+                <p className="text-sm sm:text-lg text-center text-gray-700 w-3/4 mt-2 sm:mt-4 leading-tight ">
                     Register for our programs and start your journey to becoming
                     digitally smart and financially equipped.
                 </p>
             </div>
             
-            <div className="flex flex-wrap justify-center gap-8">
+            <div className="flex-1 sm:flex flex-wrap justify-center gap-8">
                 {events.map((event) => (
                     <UpcomingEventCard
                         key={event.title}
