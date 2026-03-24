@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState, use } from 'react'
+import React, { useEffect, useState, use, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@repo/supabase/client'
 import { getPageBySlug, updatePage, createPage, deletePage } from '@/src/lib/db/pages'
@@ -182,13 +182,13 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-function sectionsToData(sections: PageSection[]): Record<string, any> {
-    const map: Record<string, any> = {}
-    for (const s of sections) map[s.key] = s.data
+function sectionsToData(sections: PageSection[]): Record<string, Record<string, unknown>> {
+    const map: Record<string, Record<string, unknown>> = {}
+    for (const s of sections) map[s.key] = s.data as Record<string, unknown>
     return map
 }
 
-function dataToSections(schema: SectionSchema[], data: Record<string, any>): PageSection[] {
+function dataToSections(schema: SectionSchema[], data: Record<string, Record<string, unknown>>): PageSection[] {
     return schema.map(s => ({
         key: s.key,
         data: data[s.key] ?? {}
@@ -227,7 +227,25 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
     const [status, setStatus] = useState<Status>('draft')
 
     // Section data keyed by section key
-    const [sectionData, setSectionData] = useState<Record<string, any>>({})
+    const [sectionData, setSectionData] = useState<Record<string, Record<string, unknown>>>({})
+    const iframeRef = useRef<HTMLIFrameElement>(null)
+
+    const handleIframeLoad = () => {
+        if (!iframeRef.current) return
+        try {
+            const doc = iframeRef.current.contentDocument || iframeRef.current.contentWindow?.document
+            if (!doc) return
+
+            doc.addEventListener("click", (e) => {
+                const target = e.target as HTMLElement
+                if (target.tagName === "A" || target.closest('a')) {
+                    e.preventDefault()
+                }
+            })
+        } catch (err) {
+            console.warn("Could not attach click listener to iframe (likely cross-origin restriction):", err)
+        }
+    }
 
     useEffect(() => {
         if (isNew) return
@@ -250,7 +268,7 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
         }
         load()
         return () => { isMounted = false }
-    }, [isNew, slugParams])
+    }, [isNew, slugParams, supabase])
 
     const markDirty = () => setIsDirty(true)
 
@@ -268,7 +286,7 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
     const getFieldValue = (sectionKey: string, fieldKey: string): string => {
         const val = sectionData[sectionKey]?.[fieldKey]
         if (Array.isArray(val)) return val.join('\n')
-        return val ?? ''
+        return (val as string) ?? ''
     }
 
     const handleSave = async () => {
@@ -278,7 +296,7 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
             const sections = dataToSections(schema, sectionData)
             const input = { title, slug, status, sections }
             if (isNew) {
-                const { data, error } = await createPage(supabase, input)
+                const { error } = await createPage(supabase, input)
                 if (error) throw error
                 setMessage({ type: 'success', text: 'Page created successfully.' })
                 setTimeout(() => router.push('/dashboard/pages'), 1500)
@@ -291,8 +309,8 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
                 setPreviewKey(k => k + 1) // Reload iframe to reflect changes
                 setTimeout(() => setMessage(null), 3000)
             }
-        } catch (err: any) {
-            setMessage({ type: 'error', text: err.message || 'Failed to save.' })
+        } catch (err: unknown) {
+            setMessage({ type: 'error', text: (err as Error).message || 'Failed to save.' })
         } finally {
             setIsSaving(false)
         }
@@ -305,8 +323,8 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
             const { error } = await deletePage(supabase, pageId)
             if (error) throw error
             router.push('/dashboard/pages')
-        } catch (err: any) {
-            setMessage({ type: 'error', text: err.message || 'Failed to delete.' })
+        } catch (err: unknown) {
+            setMessage({ type: 'error', text: (err as Error).message || 'Failed to delete.' })
             setIsSaving(false)
         }
     }
@@ -422,10 +440,13 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
                         </div>
                         <iframe
                             key={previewKey}
+                            ref={iframeRef}
                             src={previewUrl}
+                            onLoad={handleIframeLoad}
                             className="w-full h-full border-none scale-[0.85] origin-top-left"
                             style={{ width: '118%', height: '118%' }}
                             title="Page Preview"
+                            sandbox="allow-scripts allow-same-origin"
                         />
                     </div>
                 ) : (

@@ -1,5 +1,6 @@
 import { Check, Dot } from "lucide-react"
 import { createClient } from "@repo/supabase/client"
+import { PageSection } from "@repo/supabase/types"
 
 export const revalidate = 60;
 
@@ -24,8 +25,9 @@ export default async function JoinUsPage() {
     const supabase = createClient();
     const { data: page } = await supabase.from('pages').select('*').eq('slug', 'get-involved/join-us').single();
 
-    const sections = page?.sections || [];
-    const getSection = (key: string) => sections.find((s: any) => s.key === key)?.data || {};
+    const sections = (page?.sections as unknown as PageSection[]) || [];
+    const getSection = (key: string): { title?: string; items?: string[]; heading?: string; subheading?: string } => 
+        (sections.find(s => s.key === key)?.data as { title?: string; items?: string[]; heading?: string; subheading?: string }) || {};
 
     const header = getSection('header');
     const benefits = getSection('benefits');

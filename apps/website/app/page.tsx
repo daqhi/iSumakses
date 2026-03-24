@@ -4,11 +4,11 @@ import { createClient } from "@repo/supabase/client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import NextImage from "next/image";
 import Grainient from "./components/other-animations/Grainient.jsx";
 import CardSwap, { Card } from "./components/other-animations/CardSwap.jsx";
 import LogoLoop from "./components/other-animations/LogoLoop.jsx";
 import TiltedCard from "./components/other-animations/TiltedCard.jsx";
-import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss } from 'react-icons/si';
 import "./globals.css";
 
 
@@ -27,12 +27,10 @@ export default function Home() {
 function HeroBanner() {
   const router = useRouter();
   const [cardSize, setCardSize] = useState({ width: 600, height: 380 });
-  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     const updateCardSize = () => {
-      const isDesktopView = window.innerWidth >= 768;
-      setIsDesktop(isDesktopView);
+      // const isDesktopView = window.innerWidth >= 768;
 
       if (window.innerWidth >= 1280) {
         setCardSize({ width: 620, height: 400 });
@@ -57,28 +55,28 @@ function HeroBanner() {
     <div id="hero-banner" className="relative flex min-h-[670px] flex-col overflow-hidden px-4 py-20 sm:px-8 lg:flex-row lg:px-16 xl:px-20">
       <div className="absolute inset-0 z-0">
         <Grainient
-            color1="#03B54C"
-            color2="#00A5FF"
-            color3="#0061FF"
-            timeSpeed={0.45}
-            colorBalance={1}
-            warpStrength={1}
-            warpFrequency={5}
-            warpSpeed={2}
-            warpAmplitude={50}
-            blendAngle={2}
-            blendSoftness={0.05}
-            rotationAmount={500}
-            noiseScale={2}
-            grainAmount={0.1}
-            grainScale={2}
-            grainAnimated={false}
-            contrast={1}
-            gamma={1}
-            saturation={1}
-            centerX={.2}
-            centerY={0.3}
-            zoom={0.6}
+          color1="#03B54C"
+          color2="#00A5FF"
+          color3="#0061FF"
+          timeSpeed={0.45}
+          colorBalance={1}
+          warpStrength={1}
+          warpFrequency={5}
+          warpSpeed={2}
+          warpAmplitude={50}
+          blendAngle={2}
+          blendSoftness={0.05}
+          rotationAmount={500}
+          noiseScale={2}
+          grainAmount={0.1}
+          grainScale={2}
+          grainAnimated={false}
+          contrast={1}
+          gamma={1}
+          saturation={1}
+          centerX={.2}
+          centerY={0.3}
+          zoom={0.6}
         />
       </div>
       <div className="z-10 flex w-full flex-col justify-center pt-6 lg:w-1/2 lg:pt-10 xl:w-[44%]">
@@ -86,19 +84,19 @@ function HeroBanner() {
           Step by Step to Digital and Financial Sakses
         </h1>
         <p className="max-w-xl py-5 text-base text-white sm:text-lg">
-          i-SUMAKSES empowers youth and communities with practical skills in digital 
+          i-SUMAKSES empowers youth and communities with practical skills in digital
           safety and financial literacy for today’s connected world.
         </p>
 
         <div className="flex flex-wrap pt-5 gap-3 sm:gap-4">
-          <button 
+          <button
             className="bg-white text-color3 font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:bg-gray-100 transition duration-300"
             onClick={() => router.push('/get-involved/join-us')}
           >
             Join the Movement
             <ArrowRight className="ml-2 inline h-5" strokeWidth={"2.5px"} />
           </button>
-          <button 
+          <button
             className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl backdrop-blur-md hover:bg-[#ffffff33] hover:shadow-md transition duration-300"
             onClick={() => router.push('/programs/upcoming')}
           >
@@ -109,11 +107,11 @@ function HeroBanner() {
 
       <div className="z-10 mt-10 flex w-full items-center justify-center lg:mt-0 lg:w-1/2 lg:justify-end lg:pr-8 xl:w-[56%] xl:pr-20">
         <div className="relative h-[220px] w-full max-w-md sm:h-[280px] sm:max-w-lg md:h-[340px] md:max-w-[520px] lg:h-[380px] lg:max-w-[560px] xl:h-[420px] xl:max-w-[620px]">
-          {!isDesktop ? (
-            <div className="h-full w-full overflow-hidden rounded-2xl shadow-xl">
-              <img src="/images/herobannerpic.jpg" alt="Youth workshop session" className="h-full w-full object-cover object-center" />
-            </div>
-          ) : (
+          <div className="md:hidden h-full w-full overflow-hidden rounded-2xl shadow-xl relative">
+            <NextImage src="/images/herobannerpic.jpg" alt="Youth workshop session" fill className="object-cover object-center" />
+          </div>
+
+          <div className="hidden h-full w-full md:block">
             <CardSwap
               cardDistance={60}
               verticalDistance={70}
@@ -125,25 +123,31 @@ function HeroBanner() {
               skewAmount={6}
               easing="elastic"
             >
-              {/* @ts-ignore */}
-              <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden">
-                <img src="/images/herobannerpic.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
+              {/* @ts-expect-error type-mismatch */}
+              <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden relative">
+                {/* <h3>Card 1</h3>
+              <p>Your content here</p> */}
+                <NextImage src="/images/herobannerpic.jpg" alt="Hero Image" fill className="object-cover object-center" />
               </Card>
 
-              {/* @ts-ignore */}
-              <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
-                <img src="/images/financial-literacy.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
+              {/* @ts-expect-error type-mismatch */}
+              <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden relative">
+                {/* <h3>Card 2</h3>
+              <p>Your content here</p> */}
+                <NextImage src="/images/financial-literacy.jpg" alt="Hero Image" fill className="object-cover object-center" />
               </Card>
 
-              {/* @ts-ignore */}
-              <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
-                <img src="/images/whatwedo1.avif" alt="Hero Image" className="h-full w-full object-cover object-center" />
+              {/* @ts-expect-error type-mismatch */}
+              <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden relative">
+                {/* <h3>Card 3</h3>
+              <p>Your content here</p> */}
+                <NextImage src="/images/whatwedo1.avif" alt="Hero Image" fill className="object-cover object-center" />
               </Card>
             </CardSwap>
-          )}
-        </div>
-      </div>
-    </div>
+          </div>
+        </div >
+      </div >
+    </div >
   )
 }
 
@@ -155,25 +159,26 @@ function Stats() {
     { label: "Communities Reached", value: 10, suffix: "+" },
     { label: "Partner Organizations", value: 10, suffix: "+" },
   ];
-  
+
   const [stats, setStats] = useState(defaultStats);
 
   useEffect(() => {
     const fetchStats = async () => {
       const supabase = createClient();
       const { data } = await supabase.from('site_settings').select('value').eq('key', 'stats').single();
-      if (data?.value) {
+      const value = data?.value as { youth_empowered?: number; programs_conducted?: number; communities_reached?: number; partners?: number } | null;
+      if (value) {
         setStats([
-          { label: "Youth Empowered",     value: data.value.youth_empowered      || 2400, suffix: "+" },
-          { label: "Programs Conducted",  value: data.value.programs_conducted   || 25,   suffix: "+" },
-          { label: "Communities Reached", value: data.value.communities_reached  || 10,   suffix: "+" },
-          { label: "Partner Organizations", value: data.value.partners           || 10,   suffix: "+" },
+          { label: "Youth Empowered", value: value.youth_empowered || 2400, suffix: "+" },
+          { label: "Programs Conducted", value: value.programs_conducted || 25, suffix: "+" },
+          { label: "Communities Reached", value: value.communities_reached || 10, suffix: "+" },
+          { label: "Partner Organizations", value: value.partners || 10, suffix: "+" },
         ]);
       }
     };
     fetchStats();
   }, []);
-  
+
   return (
     <div className="bg-white shadow-lg">
       <div className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-6 px-4 py-6 sm:px-8 md:grid-cols-4 md:gap-8 md:py-8">
@@ -274,103 +279,105 @@ function WhatWeDo() {
 
   return (
     <div className="relative overflow-hidden bg-gray-100 pb-12">
-      <img src='/images/bg-img-2.jpg' alt="Background Pattern" className="pointer-events-none absolute right-0 top-0 object-cover opacity-20 sm:h-190 sm:w-screen md:h-140" />
-      <img src='/branding/LOGO.png' alt="iSumakses Logo" className="relative z-10 mx-auto h-28 w-auto sm:h-40 md:h-50" />
-      <h2 className="relative z-10 px-4 text-color1 text-center text-2xl font-extrabold sm:text-6xl">THE 3 PILLARS</h2>
-      
+      <NextImage src='/images/bg-img-2.jpg' alt="Background Pattern" fill className="pointer-events-none absolute right-0 top-0 object-cover opacity-20 sm:h-190 sm:w-screen md:h-140" />
+      <div className="relative z-10 mx-auto h-28 w-auto sm:h-40 md:h-50 mt-10">
+        <NextImage src='/branding/LOGO.png' alt="iSumakses Logo" fill className="object-contain" />
+      </div>
+      <h2 className="relative z-10 px-4 text-center text-2xl font-extrabold sm:text-4xl mt-6">WHAT WE DO</h2>
       <p className="relative z-10 mx-auto mt-2 max-w-2xl text-sm px-4 text-center text-gray-500 sm:text-xl"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
 
       {/* Mobile Carousel */}
-      {isMobile ? (
-        <div className="z-10 mx-auto mt-10 px-4 relative">
-          <div
-            className="flex justify-center items-center touch-pan-y"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            <TiltedCard
-              imageSrc={cards[activeSlide].src}
-              altText={cards[activeSlide].alt}
-              containerHeight={cardSize.height}
-              containerWidth={cardSize.width}
-              imageHeight={cardSize.height}
-              imageWidth={cardSize.width}
-              rotateAmplitude={7}
-              scaleOnHover={1.05}
-              showMobileWarning={false}
-              showTooltip={false}
-              displayOverlayContent={false}
-              overlayContent={
-                <p className="tilted-card-demo-text">
-                  {cards[activeSlide].title}
-                </p>
-              }
-            />
-          </div>
-
-          {/* Carousel Controls */}
-          <div className="flex justify-center items-center gap-4 mt-8">
-            <button
-              onClick={goToPrevious}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
-              aria-label="Previous slide"
+      {
+        isMobile ? (
+          <div className="z-10 mx-auto mt-10 px-4 relative">
+            <div
+              className="flex justify-center items-center touch-pan-y"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
             >
-              ←
-            </button>
-
-            <div className="flex gap-2">
-              {cards.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveSlide(index)}
-                  className={`h-2 w-2 rounded-full transition-all duration-300 ${
-                    index === activeSlide ? "bg-blue-600 w-8" : "bg-gray-300"
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
+              <TiltedCard
+                imageSrc={cards[activeSlide].src}
+                altText={cards[activeSlide].alt}
+                containerHeight={cardSize.height}
+                containerWidth={cardSize.width}
+                imageHeight={cardSize.height}
+                imageWidth={cardSize.width}
+                rotateAmplitude={7}
+                scaleOnHover={1.05}
+                showMobileWarning={false}
+                showTooltip={false}
+                displayOverlayContent={false}
+                overlayContent={
+                  <p className="tilted-card-demo-text">
+                    {cards[activeSlide].title}
+                  </p>
+                }
+              />
             </div>
 
-            <button
-              onClick={goToNext}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
-              aria-label="Next slide"
-            >
-              →
-            </button>
-          </div>
+            {/* Carousel Controls */}
+            <div className="flex justify-center items-center gap-4 mt-8">
+              <button
+                onClick={goToPrevious}
+                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+                aria-label="Previous slide"
+              >
+                ←
+              </button>
 
-          <p className="text-center text-sm text-gray-500 mt-4">
-            {activeSlide + 1} / {cards.length}
-          </p>
-        </div>
-      ) : (
-        /* Desktop Flex Layout */
-        <div className="z-10 mx-auto mt-10 flex flex-wrap justify-center items-center gap-6 px-4 sm:px-8 max-w-5xl">
-          {cards.map((card, index) => (
-            <TiltedCard
-              key={index}
-              imageSrc={card.src}
-              altText={card.alt}
-              containerHeight={cardSize.height}
-              containerWidth={cardSize.width}
-              imageHeight={cardSize.height}
-              imageWidth={cardSize.width}
-              rotateAmplitude={7}
-              scaleOnHover={1.05}
-              showMobileWarning={false}
-              showTooltip={false}
-              displayOverlayContent={false}
-              overlayContent={
-                <p className="tilted-card-demo-text">
-                  {card.title}
-                </p>
-              }
-            />
-          ))}
-        </div>
-      )}
-    </div>
+              <div className="flex gap-2">
+                {cards.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setActiveSlide(index)}
+                    className={`h-2 w-2 rounded-full transition-all duration-300 ${index === activeSlide ? "bg-blue-600 w-8" : "bg-gray-300"
+                      }`}
+                    aria-label={`Go to slide ${index + 1}`}
+                  />
+                ))}
+              </div>
+
+              <button
+                onClick={goToNext}
+                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+                aria-label="Next slide"
+              >
+                →
+              </button>
+            </div>
+
+            <p className="text-center text-sm text-gray-500 mt-4">
+              {activeSlide + 1} / {cards.length}
+            </p>
+          </div>
+        ) : (
+          /* Desktop Flex Layout */
+          <div className="z-10 mx-auto mt-10 flex flex-wrap justify-center items-center gap-6 px-4 sm:px-8 max-w-5xl">
+            {cards.map((card, index) => (
+              <TiltedCard
+                key={index}
+                imageSrc={card.src}
+                altText={card.alt}
+                containerHeight={cardSize.height}
+                containerWidth={cardSize.width}
+                imageHeight={cardSize.height}
+                imageWidth={cardSize.width}
+                rotateAmplitude={7}
+                scaleOnHover={1.05}
+                showMobileWarning={false}
+                showTooltip={false}
+                displayOverlayContent={false}
+                overlayContent={
+                  <p className="tilted-card-demo-text">
+                    {card.title}
+                  </p>
+                }
+              />
+            ))}
+          </div>
+        )
+      }
+    </div >
   )
 }
 
@@ -387,7 +394,7 @@ function Question() {
   const router = useRouter();
   return (
     <div className="bg-gradient-to-r from-color1 to-color2 py-10">
-      <div style={{ height: '140px', position: 'relative', overflow: 'hidden'}}>
+      <div style={{ height: '140px', position: 'relative', overflow: 'hidden' }}>
         {/* Basic horizontal loop */}
         <LogoLoop
           logos={imageLogos}
@@ -397,7 +404,7 @@ function Question() {
           gap={60}
           hoverSpeed={0}
           scaleOnHover
-          fadeOut = {false}
+          fadeOut={false}
           fadeOutColor="#ffffff"
           ariaLabel="Technology partners"
         />
@@ -417,7 +424,7 @@ function Question() {
           <button
             className="bg-white/90 text-color1 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
             onClick={() => router.push('/get-involved/join-us')}
-            >
+          >
             Join Us
           </button>
           <button

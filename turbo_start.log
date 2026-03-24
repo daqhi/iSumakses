@@ -1,0 +1,17 @@
+• turbo 2.8.20
+
+   • Packages in scope: website
+   • Running start in 1 packages
+   • Remote caching disabled
+
+website:start: cache miss, executing 0f1ceec1280d1191
+website:start: 
+website:start: > website@0.1.0 start
+website:start: > next start
+website:start: 
+website:start: ▲ Next.js 16.1.6
+website:start: - Local:         http://localhost:3000
+website:start: - Network:       http://192.168.1.20:3000
+website:start: 
+website:start: ✓ Starting...
+website:start: ✓ Ready in 836ms

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useRef, useState } from 'react';
+import NextImage from 'next/image';
 
 interface UploadModalProps {
   open: boolean;
@@ -88,10 +89,10 @@ export default function UploadModal({ open, onClose, onUpload }: UploadModalProp
       setTimeout(() => {
         handleClose();
       }, 1200);
-    } catch (err: any) {
+    } catch (err: unknown) {
       clearInterval(interval);
       setFiles((prev) =>
-        prev.map((f) => ({ ...f, status: 'error', error: err?.message ?? 'Upload failed' }))
+        prev.map((f) => ({ ...f, status: 'error', error: (err as Error)?.message ?? 'Upload failed' }))
       );
       setGlobalStatus('error');
     }
@@ -196,7 +197,9 @@ export default function UploadModal({ open, onClose, onUpload }: UploadModalProp
                   {/* Thumbnail */}
                   <div className="w-10 h-10 rounded-lg overflow-hidden bg-gray-200 flex-shrink-0">
                     {entry.preview ? (
-                      <img src={entry.preview} alt={entry.file.name} className="w-full h-full object-cover" />
+                      <div className="relative w-full h-full">
+                        <NextImage src={entry.preview} alt={entry.file.name} fill className="object-cover" />
+                      </div>
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <svg className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">

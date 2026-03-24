@@ -1,5 +1,4 @@
-"use client";
-
+import NextImage from 'next/image';
 import { Calendar, MapPin } from 'lucide-react';
 
 export function PastEventCard({
@@ -19,16 +18,13 @@ export function PastEventCard({
     const src = imageSrc && imageSrc.trim() !== '' ? imageSrc : fallbackSrc;
 
     return (
-        <div className="w-full sm:w-[320px] md:w-[350px] min-w-[280px] rounded-lg sm:rounded-xl lg:rounded-2xl shadow-md overflow-hidden flex flex-col h-full bg-white transition-transform hover:scale-[1.02]">
-            <div className="w-full h-30 sm:h-40 lg:h-50 overflow-hidden shrink-0">
-                <img
+        <div className="w-full sm:w-[320px] md:w-[350px] min-w-[280px] rounded-2xl shadow-md overflow-hidden flex flex-col h-full bg-white transition-transform hover:scale-[1.02]">
+            <div className="relative w-full h-50 overflow-hidden shrink-0">
+                <NextImage
                     src={src}
                     alt={title}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                        if (e.currentTarget.src.endsWith("financial-literacy.jpg")) return;
-                        e.currentTarget.src = fallbackSrc;
-                    }}
+                    fill
+                    className="object-cover"
                 />
             </div>
 

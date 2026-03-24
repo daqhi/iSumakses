@@ -16,7 +16,7 @@ export async function getSettingByKey(supabase: SupabaseClient, key: string) {
     return { data: data as SiteSetting | null, error }
 }
 
-export async function upsertSetting(supabase: SupabaseClient, key: string, value: Record<string, any>) {
+export async function upsertSetting(supabase: SupabaseClient, key: string, value: Record<string, unknown>) {
     const { data, error } = await supabase
         .from('site_settings')
         .upsert({ key, value, updated_at: new Date().toISOString() })

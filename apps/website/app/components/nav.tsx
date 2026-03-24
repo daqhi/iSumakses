@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import NextImage from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 
@@ -27,24 +28,32 @@ export function Navbar() {
     const pathname = usePathname();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [hasPassedHero, setHasPassedHero] = useState(false);
+    const [isPreview, setIsPreview] = useState(false);
     const transitionEase = 'ease-[cubic-bezier(0.22,1,0.36,1)]';
 
     useEffect(() => {
-        setIsMenuOpen(false);
+        if (typeof window !== 'undefined') {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('preview') === 'true') setTimeout(() => setIsPreview(true), 0);
+        }
+    }, []);
+
+    useEffect(() => {
+        setTimeout(() => setIsMenuOpen(false), 0);
     }, [pathname]);
 
     useEffect(() => {
         const isHome = pathname === '/';
 
         if (!isHome) {
-            setHasPassedHero(true);
+            setTimeout(() => setHasPassedHero(true), 0);
             return;
         }
 
         const heroSection = document.getElementById('hero-banner');
 
         if (!heroSection) {
-            setHasPassedHero(false);
+            setTimeout(() => setHasPassedHero(false), 0);
             return;
         }
 
@@ -92,6 +101,8 @@ export function Navbar() {
 
     const isDocked = pathname !== '/' || hasPassedHero;
 
+    if (isPreview) return null;
+
     return (
         <>
             <header className="fixed inset-x-0 top-0 z-50">
@@ -109,11 +120,14 @@ export function Navbar() {
                     >
                     {/* Logo */}
                     <Link href="/" className="flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded">
-                        <img 
-                            src="/branding/LOGO-word.png" 
-                            alt="iSumakses Logo" 
-                            className="h-8 w-auto" 
-                        />
+                        <div className="relative h-8 w-32">
+                            <NextImage 
+                                src="/branding/LOGO-word.png" 
+                                alt="iSumakses Logo" 
+                                fill
+                                className="object-contain" 
+                            />
+                        </div>
                     </Link>
 
                     {/* Desktop Navigation */}

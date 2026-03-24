@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Mail, Phone, MapPin, Facebook, Instagram } from 'lucide-react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faTiktok } from '@fortawesome/free-brands-svg-icons'
@@ -10,8 +11,10 @@ async function getSiteSettings() {
     const supabase = await createClient()
     const { data } = await supabase.from('site_settings').select('key, value')
     if (!data) return { contact: {}, socials: {}, footer: {} }
-    const map: Record<string, any> = {}
-    for (const row of data) map[row.key] = row.value
+    const map: Record<string, Record<string, string>> = {}
+    for (const row of data as { key: string; value: Record<string, string> }[]) {
+        map[row.key] = row.value
+    }
     return {
         contact: map.contact ?? {},
         socials: map.socials ?? {},
@@ -38,8 +41,12 @@ export default async function Footer() {
                 {/* Logo and Description */}
                 <div className="w-full md:w-1/4">
                     <div className="flex flex-row items-center space-x-4">
-                        <img src='/branding/LOGO.png' alt="iSumakses Logo" className="h-12 sm:h-15 w-auto" />
-                        <img src='/branding/LOGO-word.png' alt="iSumakses Logo" className="h-6 sm:h-7 w-auto" />
+                        <div className="relative h-12 sm:h-15 w-12 sm:w-15">
+                            <Image src='/branding/LOGO.png' alt="iSumakses Logo" fill className="object-contain" />
+                        </div>
+                        <div className="relative h-6 sm:h-7 w-24 sm:w-28">
+                            <Image src='/branding/LOGO-word.png' alt="iSumakses Logo" fill className="object-contain" />
+                        </div>
                     </div>
                     <p className="text-xs sm:text-sm text-gray-300 mt-4">{tagline}</p>
                 </div>
