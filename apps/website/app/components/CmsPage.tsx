@@ -1,5 +1,5 @@
-// @ts-nocheck
 import { createClient } from "@repo/supabase/client"
+import { PageSection } from "@repo/supabase/types"
 
 export const revalidate = 60; // Keep dynamic but fast
 
@@ -16,7 +16,8 @@ export default async function CmsPage({ slug, fallbackTitle }: { slug: string, f
        );
     }
 
-    const htmlContent = page.sections?.find((s: any) => s.key === 'content')?.data?.html || '';
+    const sections = (page.sections as unknown as PageSection[]) || [];
+    const htmlContent = (sections.find(s => s.key === 'content')?.data as Record<string, string>)?.html || '';
 
     return (
         <div className="flex flex-col items-center px-6 sm:px-10 py-10 space-y-8 max-w-4xl mx-auto min-h-[60vh]">

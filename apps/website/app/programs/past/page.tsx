@@ -1,6 +1,6 @@
-// @ts-nocheck
 import { PastEventCard } from "@/app/components/pastEventCard"
 import { createClient } from "@repo/supabase/client"
+import { Program } from "@repo/supabase/types"
 
 export const revalidate = 60; // Keep it fresh
 
@@ -11,17 +11,17 @@ export default async function Past() {
     const now = new Date().toISOString();
     
     // We determine past by end_date < now OR status_override == 'past'
-    const { data: events, error } = await supabase
+    const { data: events } = await supabase
         .from('programs')
         .select('*')
         .eq('status', 'published')
         .order('start_date', { ascending: false }) // Newest past events first
 
     // Filter manually 
-    const pastEvents = (events || []).filter((e: any) => {
+    const pastEvents = (events as unknown as Program[] || []).filter((e) => {
         if (e.status_override === 'past') return true;
         if (e.status_override === 'upcoming') return false;
-        return e.end_date < now;
+        return (e.end_date || '') < now;
     });
 
     return (
@@ -36,7 +36,7 @@ export default async function Past() {
             
             <div className="flex flex-wrap justify-center gap-8">
                 {pastEvents.length > 0 ? (
-                    pastEvents.map((event: any) => {
+                    pastEvents.map((event) => {
                         const startDate = new Date(event.start_date);
                         const dateFormatter = new Intl.DateTimeFormat('en-US', { 
                             month: 'long', 

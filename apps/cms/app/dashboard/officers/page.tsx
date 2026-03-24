@@ -24,18 +24,7 @@ export default function OfficersPage() {
     const [editTarget, setEditTarget] = useState<Officer | null>(null)
     const supabase = createClient()
 
-    const fetchOfficers = async () => {
-        setIsLoading(true)
-        setLoadError(null)
-        const { data, error } = await listOfficersBySortOrder(supabase)
-        if (error) {
-            setLoadError(error.message)
-            setOfficers([])
-        } else {
-            setOfficers(data ?? [])
-        }
-        setIsLoading(false)
-    }
+
 
     useEffect(() => {
         let isMounted = true
@@ -56,7 +45,7 @@ export default function OfficersPage() {
 
         load()
         return () => { isMounted = false }
-    }, [])
+    }, [supabase])
 
     const handleAdd = async (input: Omit<Officer, 'id' | 'created_at' | 'updated_at'>) => {
         setMutationError(null)
@@ -70,7 +59,7 @@ export default function OfficersPage() {
 
     const handleSave = async (updated: Officer) => {
         setMutationError(null)
-        const { id, created_at, updated_at, ...input } = updated
+        const { id, ...input } = updated
         const { data, error } = await updateOfficer(supabase, id, input)
         if (error || !data) {
             setMutationError(error?.message ?? 'Failed to update officer.')

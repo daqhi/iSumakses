@@ -1,17 +1,15 @@
 'use client'
 
 import React, { useState } from 'react'
-import { SupabaseClient } from '@supabase/supabase-js'
 import type { FAQ, Status } from '@/src/lib/types'
 
 type Props = {
     open: boolean
     onClose: () => void
-    supabase: SupabaseClient
     onAdd: (input: Omit<FAQ, 'id' | 'created_at' | 'updated_at'>) => Promise<void>
 }
 
-export default function AddModal({ open, onClose, supabase, onAdd }: Props) {
+export default function AddModal({ open, onClose, onAdd }: Props) {
     const [question, setQuestion] = useState('')
     const [answer, setAnswer] = useState('')
     const [category, setCategory] = useState('General')
@@ -48,8 +46,8 @@ export default function AddModal({ open, onClose, supabase, onAdd }: Props) {
             setSortOrder(0)
             setStatus('draft')
             onClose()
-        } catch (err: any) {
-            setError(err.message || 'An unexpected error occurred.')
+        } catch (err: unknown) {
+            setError((err as Error).message || 'An unexpected error occurred.')
         } finally {
             setIsSubmitting(false)
         }
@@ -78,7 +76,7 @@ export default function AddModal({ open, onClose, supabase, onAdd }: Props) {
                             {error}
                         </div>
                     )}
-                    
+
                     <form id="add-faq-form" onSubmit={handleSubmit} className="space-y-5">
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">Question <span className="text-red-500">*</span></label>

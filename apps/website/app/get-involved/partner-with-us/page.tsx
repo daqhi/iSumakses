@@ -1,5 +1,6 @@
 import { Check } from "lucide-react"
 import { createClient } from "@repo/supabase/client"
+import { PageSection } from "@repo/supabase/types"
 
 export const revalidate = 60;
 
@@ -30,8 +31,9 @@ export default async function PartnerWithUsPage() {
     const supabase = createClient();
     const { data: page } = await supabase.from('pages').select('*').eq('slug', 'get-involved/partner-with-us').single();
 
-    const sections = page?.sections || [];
-    const getSection = (key: string) => sections.find((s: any) => s.key === key)?.data || {};
+    const sections = (page?.sections as unknown as PageSection[]) || [];
+    const getSection = (key: string): { title?: string; items?: string[]; heading?: string; subheading?: string } => 
+        (sections.find(s => s.key === key)?.data as { title?: string; items?: string[]; heading?: string; subheading?: string }) || {};
 
     const header = getSection('header');
     const oppsSection = getSection('opportunities');
@@ -41,10 +43,10 @@ export default async function PartnerWithUsPage() {
     const subheading = header.subheading || "We're always looking for organizations that share our vision. Let's work together to create greater impact for Filipino youth.";
     
     const oppsTitle = oppsSection.title || "Partnership Opportunities";
-    const opportunities = parseList(oppsSection.items, defaultOpportunities);
+    const opportunities = parseList(oppsSection.items || [], defaultOpportunities);
     
     const offersTitle = offersSection.title || "What We Offer";
-    const offers = parseList(offersSection.items, defaultOffers);
+    const offers = parseList(offersSection.items || [], defaultOffers);
 
     return (
         <div>

@@ -1,5 +1,4 @@
 import React from 'react'
-import Link from 'next/link'
 import AuthProvider from '../../src/contexts/AuthContext'
 import Sidebar from '../components/Sidebar'
 import TopBar from '../components/TopBar'

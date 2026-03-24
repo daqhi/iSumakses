@@ -25,6 +25,7 @@ export default function EditModal({ officer, onClose, supabase, onSave, onDelete
 
     useEffect(() => {
         if (officer) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setForm({
                 name: officer.name,
                 position: officer.position,
@@ -36,7 +37,8 @@ export default function EditModal({ officer, onClose, supabase, onSave, onDelete
             setPhotoFile(null)
             setUploadError(null)
         }
-    }, [officer])
+    }, [officer]
+)
 
     if (!officer) return null
 
