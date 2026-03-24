@@ -1,4 +1,5 @@
 import { createClient } from '@repo/supabase/server'
+import { WhatIsSumaksesSection } from '../../components/WhatIsSumaksesSection'
 
 async function getContent(slug: string) {
     const supabase = await createClient()
@@ -22,40 +23,44 @@ export default async function Overview() {
     const impactItems: string[] = content.impact?.items ?? ['500+ youth reached', '20+ programs completed', '10+ partner organizations', '5 years of impact', 'Nationwide presence']
 
     return (
-        <div className="flex flex-col items-center justify-center space-y-10">
-            <section className='flex flex-col items-center px-10 w-screen justify-center text-center space-y-2 sm:space-y-5'>
-                <h3 className="font-bold text-[30px] text-color2 sm:text-[55px]">{heading}</h3>
-                <p className="text-gray-600 text-[12px] sm:text-[18px]">{subheading}</p>
-            </section>
+        <main className="w-full px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
+            <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 sm:gap-10 lg:gap-12">
+                <section className="flex flex-col items-center justify-center text-center">
+                    <h3 className="text-color2 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl lg:text-6xl">{heading}</h3>
+                    <p className="mt-2 max-w-4xl text-sm text-gray-600 sm:text-base md:text-lg">{subheading}</p>
+                </section>
 
-            <section className='flex-1 sm:flex sm:gap-y-5 flex-row items-start px-10 space-y-5 sm:space-x-10 sm:px-20 text-lg w-full'>
-                <img src='/images/herobannerpic.jpg' alt='About Us Image' className='w-auto rounded-2xl shadow-lg' />
-                <div className="flex text-[15px] sm:text-[20px] flex-col space-y-5">
-                    <p>{bodyA}</p>
-                    <p>{bodyB}</p>
-                </div>
-            </section>
+                <section className="grid w-full grid-cols-1 items-start gap-6 md:gap-8 lg:grid-cols-2 lg:items-center">
+                    <img
+                        src="/images/herobannerpic.jpg"
+                        alt="About Us Image"
+                        className="h-56 w-full rounded-2xl object-cover shadow-lg sm:h-72 md:h-80 lg:h-full"
+                    />
+                    
+                    <WhatIsSumaksesSection bodyA={bodyA} bodyB={bodyB} />
+                </section>
 
-            <section className='flex-1 flex-row space-y-3 w-full justify-between px-10 sm:flex sm:space-x-5 sm:px-20 sm:py-5'>
-                <div className="flex flex-col flex-1 py-4 sm:py-7 px-5 sm:px-10 border border-gray-300 space-y-3 sm:space-y-5 rounded-lg sm:rounded-2xl">
-                    <p className="font-bold text-sm sm:text-lg">Our Focus Areas</p>
-                    <ul className='list-disc list-inside text-gray-500 text-sm sm:text-lg'>
-                        {focusItems.map((item, i) => <li key={i}>{item}</li>)}
-                    </ul>
-                </div>
-                <div className="flex flex-col flex-1 py-4 sm:py-7 px-5 sm:px-10 border border-gray-300 space-y-3 sm:space-y-5 rounded-lg sm:rounded-2xl">
-                    <p className="font-bold text-sm sm:text-lg">Our Approach</p>
-                    <ul className='list-disc list-inside text-gray-500 text-sm sm:text-lg'>
-                        {approachItems.map((item, i) => <li key={i}>{item}</li>)}
-                    </ul>
-                </div>
-                <div className="flex flex-col flex-1 py-4 sm:py-7 px-5 sm:px-10 border border-gray-300 space-y-3 sm:space-y-5 rounded-lg sm:rounded-2xl">
-                    <p className="font-bold text-sm sm:text-lg">Our Impact</p>
-                    <ul className='list-disc list-inside text-gray-500 text-sm sm:text-lg'>
-                        {impactItems.map((item, i) => <li key={i}>{item}</li>)}
-                    </ul>
-                </div>
-            </section>
-        </div>
+                <section className="grid w-full grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="flex h-full flex-col gap-3 rounded-xl border border-gray-300 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6">
+                        <p className="text-base font-bold sm:text-lg">Our Focus Areas</p>
+                        <ul className="list-disc list-inside text-sm text-gray-600 sm:text-base lg:text-lg">
+                            {focusItems.map((item, i) => <li key={i}>{item}</li>)}
+                        </ul>
+                    </div>
+                    <div className="flex h-full flex-col gap-3 rounded-xl border border-gray-300 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6">
+                        <p className="text-base font-bold sm:text-lg">Our Approach</p>
+                        <ul className="list-disc list-inside text-sm text-gray-600 sm:text-base lg:text-lg">
+                            {approachItems.map((item, i) => <li key={i}>{item}</li>)}
+                        </ul>
+                    </div>
+                    <div className="flex h-full flex-col gap-3 rounded-xl border border-gray-300 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6 md:col-span-2 lg:col-span-1">
+                        <p className="text-base font-bold sm:text-lg">Our Impact</p>
+                        <ul className="list-disc list-inside text-sm text-gray-600 sm:text-base lg:text-lg">
+                            {impactItems.map((item, i) => <li key={i}>{item}</li>)}
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </main>
     )
-}
+}

@@ -3,6 +3,40 @@ import './LogoLoop.css';
 
 const ANIMATION_CONFIG = { SMOOTH_TAU: 0.25, MIN_COPIES: 2, COPY_HEADROOM: 2 };
 
+/**
+ * @typedef {Object} LogoLoopItem
+ * @property {string} [src]
+ * @property {string} [srcSet]
+ * @property {string} [sizes]
+ * @property {number} [width]
+ * @property {number} [height]
+ * @property {string} [alt]
+ * @property {string} [title]
+ * @property {string} [href]
+ * @property {import('react').ReactNode} [node]
+ * @property {string} [ariaLabel]
+ */
+
+/**
+ * @typedef {Object} LogoLoopProps
+ * @property {LogoLoopItem[]} logos
+ * @property {number} [speed]
+ * @property {'left'|'right'|'up'|'down'} [direction]
+ * @property {number|string} [width]
+ * @property {number} [logoHeight]
+ * @property {number} [gap]
+ * @property {boolean} [pauseOnHover]
+ * @property {number} [hoverSpeed]
+ * @property {boolean} [fadeOut]
+ * @property {string} [fadeOutColor]
+ * @property {boolean} [scaleOnHover]
+ * @property {(item: LogoLoopItem, key: string) => import('react').ReactNode} [renderItem]
+ * @property {string} [ariaLabel]
+ * @property {string} [className]
+ * @property {import('react').CSSProperties} [style]
+ * @property {boolean} [useCustomRender]
+ */
+
 const toCssLength = value => (typeof value === 'number' ? `${value}px` : (value ?? undefined));
 
 const useResizeObserver = (callback, elements, dependencies) => {
@@ -116,6 +150,7 @@ const useAnimationLoop = (trackRef, targetVelocity, seqWidth, seqHeight, isHover
 };
 
 export const LogoLoop = memo(
+  /** @param {LogoLoopProps} props */
   ({
     logos,
     speed = 120,

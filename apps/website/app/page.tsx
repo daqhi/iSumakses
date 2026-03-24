@@ -1,11 +1,14 @@
 "use client";
 
+import { createClient } from "@repo/supabase/client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import Grainient from "./components/other-animations/Grainient.jsx";
 import CardSwap, { Card } from "./components/other-animations/CardSwap.jsx";
+import LogoLoop from "./components/other-animations/LogoLoop.jsx";
 import TiltedCard from "./components/other-animations/TiltedCard.jsx";
+import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss } from 'react-icons/si';
 import "./globals.css";
 
 
@@ -24,9 +27,13 @@ export default function Home() {
 function HeroBanner() {
   const router = useRouter();
   const [cardSize, setCardSize] = useState({ width: 600, height: 380 });
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     const updateCardSize = () => {
+      const isDesktopView = window.innerWidth >= 768;
+      setIsDesktop(isDesktopView);
+
       if (window.innerWidth >= 1280) {
         setCardSize({ width: 620, height: 400 });
         return;
@@ -75,13 +82,12 @@ function HeroBanner() {
         />
       </div>
       <div className="z-10 flex w-full flex-col justify-center pt-6 lg:w-1/2 lg:pt-10 xl:w-[44%]">
-        <h1 className="mb-4 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl xl:text-[70px] xl:leading-none">
-          Empowering Filipino Youth for a Digital Future
+        <h1 className="mb-4 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl xl:text-[70px] xl:leading-none">
+          Step by Step to Digital and Financial Sakses
         </h1>
         <p className="max-w-xl py-5 text-base text-white sm:text-lg">
-          Building digitally smart and financially equipped youth
-          who practice safe online habits, save their first peso,
-          and spark change in their communities.
+          i-SUMAKSES empowers youth and communities with practical skills in digital 
+          safety and financial literacy for today’s connected world.
         </p>
 
         <div className="flex flex-wrap pt-5 gap-3 sm:gap-4">
@@ -89,65 +95,58 @@ function HeroBanner() {
             className="bg-white text-color3 font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:bg-gray-100 transition duration-300"
             onClick={() => router.push('/get-involved/join-us')}
           >
-            Get Involved
+            Join the Movement
             <ArrowRight className="ml-2 inline h-5" strokeWidth={"2.5px"} />
           </button>
           <button 
             className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl backdrop-blur-md hover:bg-[#ffffff33] hover:shadow-md transition duration-300"
             onClick={() => router.push('/programs/upcoming')}
           >
-            View Programs
+            Explore Programs
           </button>
         </div>
       </div>
 
       <div className="z-10 mt-10 flex w-full items-center justify-center lg:mt-0 lg:w-1/2 lg:justify-end lg:pr-8 xl:w-[56%] xl:pr-20">
         <div className="relative h-[220px] w-full max-w-md sm:h-[280px] sm:max-w-lg md:h-[340px] md:max-w-[520px] lg:h-[380px] lg:max-w-[560px] xl:h-[420px] xl:max-w-[620px]">
-          <div className="md:hidden h-full w-full overflow-hidden rounded-2xl shadow-xl">
-            <img src="/images/herobannerpic.jpg" alt="Youth workshop session" className="h-full w-full object-cover object-center" />
-          </div>
-
-          <div className="hidden h-full w-full md:block">
-          <CardSwap
-            cardDistance={60}
-            verticalDistance={70}
-            delay={5000}
-            pauseOnHover={false}
-            width={cardSize.width}
-            height={cardSize.height}
-            onCardClick
-            skewAmount={6}
-            easing="elastic"
-          >
+          {!isDesktop ? (
+            <div className="h-full w-full overflow-hidden rounded-2xl shadow-xl">
+              <img src="/images/herobannerpic.jpg" alt="Youth workshop session" className="h-full w-full object-cover object-center" />
+            </div>
+          ) : (
+            <CardSwap
+              cardDistance={60}
+              verticalDistance={70}
+              delay={5000}
+              pauseOnHover={false}
+              width={cardSize.width}
+              height={cardSize.height}
+              onCardClick
+              skewAmount={6}
+              easing="elastic"
+            >
               {/* @ts-ignore */}
-            <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden">
-              {/* <h3>Card 1</h3>
-              <p>Your content here</p> */}
-              <img src="/images/herobannerpic.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
-            </Card>
+              <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden">
+                <img src="/images/herobannerpic.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
+              </Card>
 
-            {/* @ts-ignore */}
-            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
-              {/* <h3>Card 2</h3>
-              <p>Your content here</p> */}
-              <img src="/images/financial-literacy.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
-            </Card>
+              {/* @ts-ignore */}
+              <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
+                <img src="/images/financial-literacy.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
+              </Card>
 
-            {/* @ts-ignore */}
-            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
-              {/* <h3>Card 3</h3>
-              <p>Your content here</p> */}
-              <img src="/images/whatwedo1.avif" alt="Hero Image" className="h-full w-full object-cover object-center" />
-            </Card>
-          </CardSwap>
-          </div>
+              {/* @ts-ignore */}
+              <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
+                <img src="/images/whatwedo1.avif" alt="Hero Image" className="h-full w-full object-cover object-center" />
+              </Card>
+            </CardSwap>
+          )}
         </div>
       </div>
     </div>
   )
 }
 
-import { createClient } from "@repo/supabase/client";
 
 function Stats() {
   const defaultStats = [
@@ -277,7 +276,8 @@ function WhatWeDo() {
     <div className="relative overflow-hidden bg-gray-100 pb-12">
       <img src='/images/bg-img-2.jpg' alt="Background Pattern" className="pointer-events-none absolute right-0 top-0 object-cover opacity-20 sm:h-190 sm:w-screen md:h-140" />
       <img src='/branding/LOGO.png' alt="iSumakses Logo" className="relative z-10 mx-auto h-28 w-auto sm:h-40 md:h-50" />
-      <h2 className="relative z-10 px-4 text-center text-2xl font-extrabold sm:text-4xl">WHAT WE DO</h2>
+      <h2 className="relative z-10 px-4 text-color1 text-center text-2xl font-extrabold sm:text-6xl">THE 3 PILLARS</h2>
+      
       <p className="relative z-10 mx-auto mt-2 max-w-2xl text-sm px-4 text-center text-gray-500 sm:text-xl"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
 
       {/* Mobile Carousel */}
@@ -375,32 +375,58 @@ function WhatWeDo() {
 }
 
 
+const imageLogos = [
+  { src: "/logos/dict.png", alt: "Company 1", href: "https://dict.gov.ph" },
+  { src: "/logos/gogolook.png", alt: "Company 2", href: "https://gogolook.com" },
+  { src: "/logos/huawei.png", alt: "Company 3", href: "https://huawei.com" },
+  { src: "/logos/itu.png", alt: "Company 3", href: "https://www.itu.int" },
+  { src: "/logos/msu-iit.png", alt: "Company 3", href: "https://msuiit.edu.ph" },
+];
+
 function Question() {
   const router = useRouter();
   return (
-    <div className="bg-gradient-to-r from-color1 to-color2 px-4 py-10 text-white sm:px-8">
-      <h1 className="text-center text-3xl font-bold sm:text-4xl">Ready to make a difference?</h1>
-      <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-tight sm:text-lg">
-        Join us in empowering youth and transforming communities across the Philippines.
-        Step by step, we build a generation that is{' '}
-        <span className="font-bold">digitally aware</span>,{' '}
-        <span className="font-bold">scam proof</span>, and{' '}
-        <span className="font-bold">smart with money</span>.
-      </p>
+    <div className="bg-gradient-to-r from-color1 to-color2 py-10">
+      <div style={{ height: '140px', position: 'relative', overflow: 'hidden'}}>
+        {/* Basic horizontal loop */}
+        <LogoLoop
+          logos={imageLogos}
+          speed={80}
+          direction="left"
+          logoHeight={80}
+          gap={60}
+          hoverSpeed={0}
+          scaleOnHover
+          fadeOut = {false}
+          fadeOutColor="#ffffff"
+          ariaLabel="Technology partners"
+        />
+      </div>
 
-      <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
-        <button
-          className="bg-white/90 text-color1 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
-          onClick={() => router.push('/get-involved/join-us')}
+
+      <div className="px-4 text-white sm:px-8">
+        <h1 className="text-center text-3xl font-bold sm:text-4xl">Ready to make a difference?</h1>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-tight sm:text-lg">
+          Join us in empowering youth and transforming communities across the Philippines.
+          Step by step, we build a generation that is{' '}
+          <span className="font-bold">digitally aware</span>,{' '}
+          <span className="font-bold">scam proof</span>, and{' '}
+          <span className="font-bold">smart with money</span>.
+        </p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
+          <button
+            className="bg-white/90 text-color1 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
+            onClick={() => router.push('/get-involved/join-us')}
+            >
+            Join Us
+          </button>
+          <button
+            className="bg-white/90 text-color3 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
+            onClick={() => router.push('/get-involved/contact-us')}
           >
-          Join Us
-        </button>
-        <button 
-          className="bg-white/90 text-color3 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
-          onClick={() => router.push('/get-involved/contact-us')}
-        >
-          Contact Us
-        </button>
+            Contact Us
+          </button>
+        </div>
       </div>
     </div>
   )

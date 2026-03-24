@@ -30,10 +30,10 @@ export default async function Upcoming() {
     });
 
     return ( 
-        <div className="flex flex-col items-center px-10 py-10 space-y-10">
-            <div className="flex flex-col items-center py-5">
-                <h1 className="text-4xl font-semibold text-color2 text-center">Join our Upcoming Programs</h1>
-                <p className="text-lg text-center text-gray-700 w-3/4 mt-4">
+        <div className="flex flex-col items-center sm:px-10 sm:py-10 ">
+            <div className="flex flex-col items-center pb-5 lg:pb-10 gap-3">
+                <h1 className="text-2xl sm:text-4xl font-semibold text-color2 text-center leading-tight">Join our Upcoming Programs</h1>
+                <p className="text-sm sm:text-lg text-center text-gray-700 w-3/4 leading-tight ">
                     Register for our programs and start your journey to becoming
                     digitally smart and financially equipped.
                 </p>

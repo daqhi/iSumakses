@@ -40,7 +40,7 @@ export default async function MissionVision() {
                 <div className="flex items-center justify-center w-50 h-50 -my-5 sm:w-60 sm:h-60 flex-shrink-0">
                     <TargetAnimation />
                 </div>
-                <div className="flex w-full flex-1 flex-col items-center sm:items-start gap-2">
+                <div className="flex w-full flex-1 flex-col items-center sm:items-start gap-2 sm:py-10">
                     <h3 className="text-4xl font-semibold text-blue-500 sm:pb-5">Our Mission</h3>
                     <p className="text-sm sm:text-lg text-center sm:text-left">{missionText}</p>
                     <p className="font-bold text-blue-500 pt-10">We achieve this by:</p>
