@@ -13,7 +13,7 @@ export function OfficersCard({
     imageSrc?: string;
 }) {
     const fallbackSrc = "/images/defaultphoto.jpg";
-    const src = imageSrc || fallbackSrc;
+    const src = imageSrc && imageSrc.trim() !== '' ? imageSrc : fallbackSrc;
 
     return (
         <div className="sm:w-70 w-30 sm:rounded-2xl rounded-xl shadow-md overflow-hidden">

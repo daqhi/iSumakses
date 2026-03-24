@@ -1,33 +1,20 @@
 import { OfficersCard } from "@/app/components/officersCard";
+import { createClient } from "@repo/supabase/client";
 
-const officers = [
-    {
-        name: "Jane Doe",
-        position: "Executive Director",
-        description: "Leading i-SUMAKSES with 2+ years in youth development",
-        imageSrc: "/images/defaultphoto.jpg",
-    },
-    {
-        name: "John Smith",
-        position: "Program Manager",
-        description: "Oversees digital literacy and finance programs",
-        imageSrc: "/images/defaultphoto.jpg",
-    },
-    {
-        name: "Emily Davis",
-        position: "Community Outreach Coordinator",
-        description: "Manages community engagement and partnerships",
-        imageSrc: "/images/defaultphoto.jpg",
-    },
-    {
-        name: "Michael Lee",
-        position: "Education Specialist",
-        description: "Designs curriculum for digital and financial literacy",
-        imageSrc: "/images/defaultphoto.jpg",
-    }
-];
+export const revalidate = 60; // Keep it fresh
 
-export default function Officers() {
+export default async function Officers() {
+    const supabase = createClient();
+    
+    // Fetch published officers
+    const { data: officers, error } = await supabase
+        .from('officers')
+        .select('*')
+        .eq('status', 'published')
+        .order('sort_order', { ascending: true });
+
+    const activeOfficers = officers || [];
+
     return (
         <div className="flex w-full flex-col items-center sm:px-10 space-y-10">
             <div className="flex flex-col items-center sm:py-5 gap-2 sm:gap-4">
@@ -38,15 +25,21 @@ export default function Officers() {
                 </p>
             </div>
             <div className="flex w-full flex-wrap justify-center gap-2 sm:gap-8">
-                {officers.map((officer) => (
-                    <OfficersCard
-                        key={officer.name}
-                        name={officer.name}
-                        position={officer.position}
-                        description={officer.description}
-                        imageSrc={officer.imageSrc}
-                    />
-                ))}
+                {activeOfficers.length > 0 ? (
+                    activeOfficers.map((officer: any) => (
+                        <OfficersCard
+                            key={officer.id}
+                            name={officer.name}
+                            position={officer.position}
+                            description={officer.bio || officer.description || ""}
+                            imageSrc={officer.photo}
+                        />
+                    ))
+                ) : (
+                    <div className="text-center py-10 text-gray-500 w-full">
+                        <p>No officers to display yet.</p>
+                    </div>
+                )}
             </div>
         </div>
     );

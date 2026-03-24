@@ -147,21 +147,42 @@ function HeroBanner() {
   )
 }
 
+import { createClient } from "@repo/supabase/client";
+
 function Stats() {
-  const stats = [
+  const defaultStats = [
     { label: "Youth Empowered", value: 2400, suffix: "+" },
-    { label: "Programs Conducted", value: 25 },
+    { label: "Programs Conducted", value: 25, suffix: "+" },
     { label: "Communities Reached", value: 10, suffix: "+" },
-    { label: "Partner Organizations", value: 10 },
+    { label: "Partner Organizations", value: 10, suffix: "+" },
   ];
   
+  const [stats, setStats] = useState(defaultStats);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      const supabase = createClient();
+      const { data } = await supabase.from('site_settings').select('value').eq('key', 'stats').single();
+      if (data?.value) {
+        setStats([
+          { label: "Youth Empowered",     value: data.value.youth_empowered      || 2400, suffix: "+" },
+          { label: "Programs Conducted",  value: data.value.programs_conducted   || 25,   suffix: "+" },
+          { label: "Communities Reached", value: data.value.communities_reached  || 10,   suffix: "+" },
+          { label: "Partner Organizations", value: data.value.partners           || 10,   suffix: "+" },
+        ]);
+      }
+    };
+    fetchStats();
+  }, []);
+  
   return (
-    // to fix shadow  
     <div className="bg-white shadow-lg">
       <div className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-6 px-4 py-6 sm:px-8 md:grid-cols-4 md:gap-8 md:py-8">
         {stats.map((stat, index) => (
           <div key={index} className="text-center">
-            <div className="mx-auto w-full text-3xl font-bold leading-none text-color3 sm:text-4xl md:text-5xl"><CountUp end={stat.value} suffix={stat.suffix} /></div>
+            <div className="mx-auto w-full text-3xl font-bold leading-none text-color3 sm:text-4xl md:text-5xl">
+              <CountUp end={stat.value} suffix={stat.suffix} />
+            </div>
             <div className="mt-2 text-xs text-gray-600 sm:text-sm">{stat.label}</div>
           </div>
         ))}
@@ -169,6 +190,7 @@ function Stats() {
     </div>
   )
 }
+
 
 // TO FIXX: ui and content
 function WhatWeDo() {

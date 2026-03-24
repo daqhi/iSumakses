@@ -60,7 +60,6 @@ export default function Sidebar() {
                     label="Content"
                     items={[
                         { label: 'Pages', href: '/dashboard/pages', icon: <FileText size={ICON_SIZE} /> },
-                        { label: 'Blog', href: '/dashboard/blog', icon: <PenSquare size={ICON_SIZE} /> },
                         { label: 'Events', href: '/dashboard/events', icon: <Calendar size={ICON_SIZE} /> },
                         { label: 'Media', href: '/dashboard/media', icon: <ImageIcon size={ICON_SIZE} /> },
                     ]}
@@ -79,7 +78,7 @@ export default function Sidebar() {
                     items={[
                         { label: 'Navigation', href: '/dashboard/navigation', icon: <Menu size={ICON_SIZE} /> },
                         { label: 'Footer', href: '/dashboard/footer', icon: <PanelBottom size={ICON_SIZE} /> },
-                        { label: 'Contact & FAQ', href: '/dashboard/contact', icon: <Mail size={ICON_SIZE} /> },
+                        { label: 'FAQ', href: '/dashboard/contact', icon: <Mail size={ICON_SIZE} /> },
                     ]}
                 />
 

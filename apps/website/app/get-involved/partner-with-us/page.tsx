@@ -1,68 +1,82 @@
-import { Check } from "lucide-react";
+import { Check } from "lucide-react"
+import { createClient } from "@repo/supabase/client"
 
+export const revalidate = 60;
 
-const opportunities = [
-    {
-        title: "Corporate Partnerships",
-        description: "CSR programs, employee engagement, and sponsorships"
-    },
-    {
-        title: "Educational Institutions",
-        description: "School programs, student activities, and curriculum integration"
-    },
-    {
-        title: "Nonprofit Organizations",
-        description: "Collaborate on community projects and joint initiatives"
-    }
+const defaultOpportunities = [
+    { title: "Corporate Partnerships", description: "CSR programs, employee engagement, and sponsorships" },
+    { title: "Educational Institutions", description: "School programs, student activities, and curriculum integration" },
+    { title: "Nonprofit Organizations", description: "Collaborate on community projects and joint initiatives" }
 ]
 
-const offers = [
-    {
-        title: "Brand Visibility",
-        description: "Showcase your commitment to youth empowerment through co-branded materials and recognition on our platforms."
-    },
-    {
-        title: "Networking Opportunities",
-        description: "Connect with other like-minded organizations and expand your network within the youth development ecosystem."
-    },
-    {
-        title: "Impactful Collaboration",
-        description: "Work together on meaningful projects that create real change in the lives of Filipino youth."
-    }
+const defaultOffers = [
+    { title: "Brand Visibility", description: "Showcase your commitment to youth empowerment through co-branded materials and recognition on our platforms." },
+    { title: "Networking Opportunities", description: "Connect with other like-minded organizations and expand your network within the youth development ecosystem." },
+    { title: "Impactful Collaboration", description: "Work together on meaningful projects that create real change in the lives of Filipino youth." }
 ]
 
+function parseList(items: string[], defaults: { title: string, description: string }[]) {
+    if (!Array.isArray(items) || items.length === 0) return defaults;
+    return items.map((item: string) => {
+        const parts = item.split('|');
+        return {
+            title: parts[0]?.trim() || '',
+            description: parts[1]?.trim() || ''
+        };
+    });
+}
 
+export default async function PartnerWithUsPage() {
+    const supabase = createClient();
+    const { data: page } = await supabase.from('pages').select('*').eq('slug', 'get-involved/partner-with-us').single();
 
-export default function PartnerWithUsPage() {
+    const sections = page?.sections || [];
+    const getSection = (key: string) => sections.find((s: any) => s.key === key)?.data || {};
+
+    const header = getSection('header');
+    const oppsSection = getSection('opportunities');
+    const offersSection = getSection('offers');
+
+    const heading = header.heading || "Partner With i-SUMAKSES";
+    const subheading = header.subheading || "We're always looking for organizations that share our vision. Let's work together to create greater impact for Filipino youth.";
+    
+    const oppsTitle = oppsSection.title || "Partnership Opportunities";
+    const opportunities = parseList(oppsSection.items, defaultOpportunities);
+    
+    const offersTitle = offersSection.title || "What We Offer";
+    const offers = parseList(offersSection.items, defaultOffers);
+
     return (
         <div>
-           <div className="flex flex-col items-center py-10">
-                <h1 className="text-4xl font-semibold text-color2 text-center">Partner With i-SUMAKSES</h1>
-                <p className="text-lg text-center text-maingray w-2/4 mt-4">
-                    We're always looking for organizations that share our vision. 
-                    Let's work together to create greater impact for Filipino youth.
+            <div className="flex flex-col items-center py-10">
+                <h1 className="text-4xl font-semibold text-color2 text-center">{heading}</h1>
+                <p className="text-lg text-center text-maingray w-full md:w-3/4 lg:w-2/4 px-8 mt-4 whitespace-pre-wrap">
+                    {subheading}
                 </p>
             </div>
 
-            <div className="flex flew-col gap-10 px-40">
-                <div className="border border-gray-300 p-5 rounded-xl bg-gray-100 w-2/4 mx-auto mt">
-                    <h1 className="font-semibold pb-4">Partnership Opportunities</h1>
-                    {opportunities.map((opportunity, index) => (
+            <div className="flex flex-col lg:flex-row gap-10 px-8 lg:px-40">
+                <div className="border border-gray-300 p-5 rounded-xl bg-gray-100 w-full lg:w-2/4 mx-auto">
+                    <h1 className="font-semibold pb-4">{oppsTitle}</h1>
+                    {opportunities.map((opp, index) => (
                         <div key={index}>
                             <div className="border-l-4 border-color1 px-3">
-                                <h2 className="text-sm">{opportunity.title}</h2>
-                                <p className="text-sm text-maingray mb-4">{opportunity.description}</p>
+                                <h2 className="text-sm">{opp.title}</h2>
+                                <p className="text-sm text-maingray mb-4">{opp.description}</p>
                             </div>
                         </div>
                     ))}
                 </div>
-                <div className="w-1/2 border border-gray-300 p-5 rounded-xl bg-gray-100">
-                    <h1 className="font-semibold">Member Benefits</h1>
+                <div className="w-full lg:w-1/2 border border-gray-300 p-5 rounded-xl bg-gray-100">
+                    <h1 className="font-semibold">{offersTitle}</h1>
                     <ul className="space-y-3 text-gray-700 mt-4 text-sm">
                         {offers.map((offer, index) => (
                             <li key={index} className="flex items-start gap-2">
-                                <Check className="w-5 h-5 text-color2 flex-shrink-0" />
-                                <span>{offer.title}</span>
+                                <Check className="w-5 h-5 text-color2 flex-shrink-0 mt-0.5" />
+                                <div>
+                                    <span className="font-semibold block">{offer.title}</span>
+                                    <span className="text-gray-600 block">{offer.description}</span>
+                                </div>
                             </li>
                         ))}
                     </ul>
