@@ -165,10 +165,10 @@ function Stats() {
       const { data } = await supabase.from('site_settings').select('value').eq('key', 'stats').single();
       if (data?.value) {
         setStats([
-          { label: "Youth Empowered", value: data.value.youthEmpowered || 2400, suffix: "+" },
-          { label: "Programs Conducted", value: data.value.programsConducted || 25, suffix: "+" },
-          { label: "Communities Reached", value: data.value.communitiesReached || 10, suffix: "+" },
-          { label: "Partner Organizations", value: data.value.partnerOrganizations || 10, suffix: "+" }
+          { label: "Youth Empowered",     value: data.value.youth_empowered      || 2400, suffix: "+" },
+          { label: "Programs Conducted",  value: data.value.programs_conducted   || 25,   suffix: "+" },
+          { label: "Communities Reached", value: data.value.communities_reached  || 10,   suffix: "+" },
+          { label: "Partner Organizations", value: data.value.partners           || 10,   suffix: "+" },
         ]);
       }
     };
@@ -190,6 +190,7 @@ function Stats() {
     </div>
   )
 }
+
 
 // TO FIXX: ui and content
 function WhatWeDo() {

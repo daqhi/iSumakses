@@ -124,6 +124,7 @@ export default function EventsPage() {
                             key={program.id}
                             program={program}
                             onEdit={setEditTarget}
+                            onDelete={(p) => handleDelete(p.id)}
                         />
                     ))}
                 </div>

@@ -45,8 +45,20 @@ export default async function Upcoming() {
                         const startDate = new Date(event.start_date);
                         const endDate = new Date(event.end_date);
                         
-                        const dateStr = startDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-                        const timeStr = `${startDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit'})} - ${endDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit'})}`;
+                        const dateFormatter = new Intl.DateTimeFormat('en-US', { 
+                            month: 'long', 
+                            day: 'numeric', 
+                            year: 'numeric',
+                            timeZone: 'Asia/Manila'
+                        });
+                        const timeFormatter = new Intl.DateTimeFormat('en-US', { 
+                            hour: 'numeric', 
+                            minute: '2-digit',
+                            timeZone: 'Asia/Manila'
+                        });
+
+                        const dateStr = dateFormatter.format(startDate);
+                        const timeStr = `${timeFormatter.format(startDate)} - ${timeFormatter.format(endDate)}`;
                         
                         return (
                             <UpcomingEventCard

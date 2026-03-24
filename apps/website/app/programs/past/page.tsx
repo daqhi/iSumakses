@@ -38,7 +38,13 @@ export default async function Past() {
                 {pastEvents.length > 0 ? (
                     pastEvents.map((event: any) => {
                         const startDate = new Date(event.start_date);
-                        const dateStr = startDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+                        const dateFormatter = new Intl.DateTimeFormat('en-US', { 
+                            month: 'long', 
+                            day: 'numeric', 
+                            year: 'numeric',
+                            timeZone: 'Asia/Manila'
+                        });
+                        const dateStr = dateFormatter.format(startDate);
                         
                         return (
                             <PastEventCard

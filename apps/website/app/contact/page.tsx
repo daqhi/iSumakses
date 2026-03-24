@@ -3,12 +3,13 @@ import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { faTiktok } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
-import { createClient } from "@repo/supabase/client";
+import { createClient } from "@repo/supabase/server";
 
-export const revalidate = 60; // Keep it fresh
+export const revalidate = 60;
 
 export default async function ContactPage() {
-    const supabase = createClient();
+    const supabase = await createClient();
+
     
     const [faqsRes, settingsRes] = await Promise.all([
         supabase.from('faqs').select('*').eq('status', 'published').order('sort_order', { ascending: true }),

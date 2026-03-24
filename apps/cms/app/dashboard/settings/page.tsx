@@ -28,6 +28,10 @@ export default function SettingsPage() {
         communities_reached: 10,
         partners: 10
     })
+    const [footer, setFooter] = useState({
+        tagline: '',
+        copyright: ''
+    })
 
     useEffect(() => {
         let isMounted = true
@@ -65,6 +69,15 @@ export default function SettingsPage() {
                     partners: statsData.value.partners || 0
                 })
             }
+
+            // Load footer settings
+            const { data: footerData } = await getSettingByKey(supabase, 'footer')
+            if (footerData && isMounted) {
+                setFooter({
+                    tagline: footerData.value.tagline || '',
+                    copyright: footerData.value.copyright || ''
+                })
+            }
             
             if (isMounted) setIsLoading(false)
         }
@@ -82,7 +95,8 @@ export default function SettingsPage() {
             await Promise.all([
                 upsertSetting(supabase, 'contact', contact),
                 upsertSetting(supabase, 'socials', socials),
-                upsertSetting(supabase, 'stats', stats)
+                upsertSetting(supabase, 'stats', stats),
+                upsertSetting(supabase, 'footer', footer),
             ])
             setMessage({ type: 'success', text: 'Settings saved successfully.' })
             
@@ -251,6 +265,36 @@ export default function SettingsPage() {
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                     />
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Footer Settings */}
+                    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
+                            <h3 className="text-base font-semibold text-gray-900">Footer</h3>
+                            <p className="text-sm text-gray-500 mt-1">Customize the footer tagline and copyright text.</p>
+                        </div>
+                        <div className="p-6 space-y-5">
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-1">Tagline</label>
+                                <input
+                                    type="text"
+                                    value={footer.tagline}
+                                    onChange={(e) => setFooter({...footer, tagline: e.target.value})}
+                                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
+                                    placeholder="Empowering youth to become digitally smart..."
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-1">Copyright Text <span className="text-gray-400 font-normal">(leave blank to auto-generate)</span></label>
+                                <input
+                                    type="text"
+                                    value={footer.copyright}
+                                    onChange={(e) => setFooter({...footer, copyright: e.target.value})}
+                                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
+                                    placeholder="© 2025 iSumakses. All rights reserved."
+                                />
                             </div>
                         </div>
                     </div>
