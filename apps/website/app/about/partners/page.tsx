@@ -24,17 +24,6 @@ export default async function Partners() {
                     Filipino youth with digital and financial literacy education.
                 </p>
             </div>
-<<<<<<< HEAD
-            <div className="border flex w-full flex-wrap justify-center gap-2 sm:gap-8">
-                {partners.map((partner) => (
-                    <PartnersCard
-                        key={partner.name}
-                        name={partner.name}
-                        type={partner.type}
-                        imageSrc={partner.imageSrc}
-                    />
-                ))}
-=======
             <div className="flex w-full flex-wrap justify-center gap-2 sm:gap-8">
                 {activePartners.length > 0 ? (
                     activePartners.map((partner: any) => (
@@ -50,7 +39,6 @@ export default async function Partners() {
                         <p>No partners to display yet.</p>
                     </div>
                 )}
->>>>>>> main
             </div>
         </div>
     );

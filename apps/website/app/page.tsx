@@ -1,12 +1,14 @@
 "use client";
 
+import { createClient } from "@repo/supabase/client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import Grainient from "./components/other-animations/Grainient.jsx";
 import CardSwap, { Card } from "./components/other-animations/CardSwap.jsx";
-//import GradientText from "./components/other-animations/GradientText.jsx";
+import LogoLoop from "./components/other-animations/LogoLoop.jsx";
 import TiltedCard from "./components/other-animations/TiltedCard.jsx";
+import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss } from 'react-icons/si';
 import "./globals.css";
 
 
@@ -25,9 +27,13 @@ export default function Home() {
 function HeroBanner() {
   const router = useRouter();
   const [cardSize, setCardSize] = useState({ width: 600, height: 380 });
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     const updateCardSize = () => {
+      const isDesktopView = window.innerWidth >= 768;
+      setIsDesktop(isDesktopView);
+
       if (window.innerWidth >= 1280) {
         setCardSize({ width: 620, height: 400 });
         return;
@@ -103,51 +109,44 @@ function HeroBanner() {
 
       <div className="z-10 mt-10 flex w-full items-center justify-center lg:mt-0 lg:w-1/2 lg:justify-end lg:pr-8 xl:w-[56%] xl:pr-20">
         <div className="relative h-[220px] w-full max-w-md sm:h-[280px] sm:max-w-lg md:h-[340px] md:max-w-[520px] lg:h-[380px] lg:max-w-[560px] xl:h-[420px] xl:max-w-[620px]">
-          <div className="md:hidden h-full w-full overflow-hidden rounded-2xl shadow-xl">
-            <img src="/images/herobannerpic.jpg" alt="Youth workshop session" className="h-full w-full object-cover object-center" />
-          </div>
-
-          <div className="hidden h-full w-full md:block">
-          <CardSwap
-            cardDistance={60}
-            verticalDistance={70}
-            delay={5000}
-            pauseOnHover={false}
-            width={cardSize.width}
-            height={cardSize.height}
-            onCardClick
-            skewAmount={6}
-            easing="elastic"
-          >
+          {!isDesktop ? (
+            <div className="h-full w-full overflow-hidden rounded-2xl shadow-xl">
+              <img src="/images/herobannerpic.jpg" alt="Youth workshop session" className="h-full w-full object-cover object-center" />
+            </div>
+          ) : (
+            <CardSwap
+              cardDistance={60}
+              verticalDistance={70}
+              delay={5000}
+              pauseOnHover={false}
+              width={cardSize.width}
+              height={cardSize.height}
+              onCardClick
+              skewAmount={6}
+              easing="elastic"
+            >
               {/* @ts-ignore */}
-            <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden">
-              {/* <h3>Card 1</h3>
-              <p>Your content here</p> */}
-              <img src="/images/herobannerpic.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
-            </Card>
+              <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden">
+                <img src="/images/herobannerpic.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
+              </Card>
 
-            {/* @ts-ignore */}
-            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
-              {/* <h3>Card 2</h3>
-              <p>Your content here</p> */}
-              <img src="/images/financial-literacy.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
-            </Card>
+              {/* @ts-ignore */}
+              <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
+                <img src="/images/financial-literacy.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
+              </Card>
 
-            {/* @ts-ignore */}
-            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
-              {/* <h3>Card 3</h3>
-              <p>Your content here</p> */}
-              <img src="/images/whatwedo1.avif" alt="Hero Image" className="h-full w-full object-cover object-center" />
-            </Card>
-          </CardSwap>
-          </div>
+              {/* @ts-ignore */}
+              <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
+                <img src="/images/whatwedo1.avif" alt="Hero Image" className="h-full w-full object-cover object-center" />
+              </Card>
+            </CardSwap>
+          )}
         </div>
       </div>
     </div>
   )
 }
 
-import { createClient } from "@repo/supabase/client";
 
 function Stats() {
   const defaultStats = [
@@ -375,41 +374,59 @@ function WhatWeDo() {
   )
 }
 
-function PartnersLogos() {
-  return (
-    <div>
-      
-    </div>
-  )
-}
 
+const imageLogos = [
+  { src: "/logos/dict.png", alt: "Company 1", href: "https://dict.gov.ph" },
+  { src: "/logos/gogolook.png", alt: "Company 2", href: "https://gogolook.com" },
+  { src: "/logos/huawei.png", alt: "Company 3", href: "https://huawei.com" },
+  { src: "/logos/itu.png", alt: "Company 3", href: "https://www.itu.int" },
+  { src: "/logos/msu-iit.png", alt: "Company 3", href: "https://msuiit.edu.ph" },
+];
 
 function Question() {
   const router = useRouter();
   return (
-    <div className="bg-gradient-to-r from-color1 to-color2 px-4 py-10 text-white sm:px-8">
-      <h1 className="text-center text-3xl font-bold sm:text-4xl">Ready to make a difference?</h1>
-      <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-tight sm:text-lg">
-        Join us in empowering youth and transforming communities across the Philippines.
-        Step by step, we build a generation that is{' '}
-        <span className="font-bold">digitally aware</span>,{' '}
-        <span className="font-bold">scam proof</span>, and{' '}
-        <span className="font-bold">smart with money</span>.
-      </p>
+    <div className="bg-gradient-to-r from-color1 to-color2 py-10">
+      <div style={{ height: '140px', position: 'relative', overflow: 'hidden'}}>
+        {/* Basic horizontal loop */}
+        <LogoLoop
+          logos={imageLogos}
+          speed={80}
+          direction="left"
+          logoHeight={80}
+          gap={60}
+          hoverSpeed={0}
+          scaleOnHover
+          fadeOut = {false}
+          fadeOutColor="#ffffff"
+          ariaLabel="Technology partners"
+        />
+      </div>
 
-      <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
-        <button
-          className="bg-white/90 text-color1 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
-          onClick={() => router.push('/get-involved/join-us')}
+
+      <div className="px-4 text-white sm:px-8">
+        <h1 className="text-center text-3xl font-bold sm:text-4xl">Ready to make a difference?</h1>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-tight sm:text-lg">
+          Join us in empowering youth and transforming communities across the Philippines.
+          Step by step, we build a generation that is{' '}
+          <span className="font-bold">digitally aware</span>,{' '}
+          <span className="font-bold">scam proof</span>, and{' '}
+          <span className="font-bold">smart with money</span>.
+        </p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
+          <button
+            className="bg-white/90 text-color1 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
+            onClick={() => router.push('/get-involved/join-us')}
+            >
+            Join Us
+          </button>
+          <button
+            className="bg-white/90 text-color3 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
+            onClick={() => router.push('/get-involved/contact-us')}
           >
-          Join Us
-        </button>
-        <button 
-          className="bg-white/90 text-color3 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
-          onClick={() => router.push('/get-involved/contact-us')}
-        >
-          Contact Us
-        </button>
+            Contact Us
+          </button>
+        </div>
       </div>
     </div>
   )

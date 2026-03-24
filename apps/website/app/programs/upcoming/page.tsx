@@ -30,30 +30,15 @@ export default async function Upcoming() {
     });
 
     return ( 
-        <div className="flex flex-col items-center sm:px-10 sm:py-10 space-y-2 sm:space-y-10">
-            <div className="flex flex-col items-center py-5">
+        <div className="flex flex-col items-center sm:px-10 sm:py-10 ">
+            <div className="flex flex-col items-center pb-5 lg:pb-10 gap-3">
                 <h1 className="text-2xl sm:text-4xl font-semibold text-color2 text-center leading-tight">Join our Upcoming Programs</h1>
-                <p className="text-sm sm:text-lg text-center text-gray-700 w-3/4 mt-2 sm:mt-4 leading-tight ">
+                <p className="text-sm sm:text-lg text-center text-gray-700 w-3/4 leading-tight ">
                     Register for our programs and start your journey to becoming
                     digitally smart and financially equipped.
                 </p>
             </div>
             
-<<<<<<< HEAD
-            <div className="flex-1 sm:flex flex-wrap justify-center gap-8">
-                {events.map((event) => (
-                    <UpcomingEventCard
-                        key={event.title}
-                        title={event.title}
-                        description={event.description}
-                        date={event.date}
-                        time={event.time}
-                        location={event.location}
-                        slots={event.slots}
-                        openSlots={event.openSlots}
-                    />
-                ))}
-=======
             <div className="flex flex-wrap justify-center gap-8">
                 {upcomingEvents.length > 0 ? (
                     upcomingEvents.map((event: any) => {
@@ -93,7 +78,6 @@ export default async function Upcoming() {
                         <p>Stay tuned! Exploring new programs to bring to you soon.</p>
                     </div>
                 )}
->>>>>>> main
             </div>
         </div>
     )
