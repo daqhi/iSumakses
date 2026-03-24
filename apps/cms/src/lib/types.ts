@@ -52,6 +52,7 @@ export interface Program {
     start_date: string
     end_date: string
     registration_link: string
+    is_registration_open?: boolean
     status_override: 'upcoming' | 'past' | null
     status: Status
     created_at: string
