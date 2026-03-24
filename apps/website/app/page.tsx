@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import Grainient from "./components/other-animations/Grainient.jsx";
 import CardSwap, { Card } from "./components/other-animations/CardSwap.jsx";
+//import GradientText from "./components/other-animations/GradientText.jsx";
 import TiltedCard from "./components/other-animations/TiltedCard.jsx";
 import "./globals.css";
 
@@ -75,13 +76,12 @@ function HeroBanner() {
         />
       </div>
       <div className="z-10 flex w-full flex-col justify-center pt-6 lg:w-1/2 lg:pt-10 xl:w-[44%]">
-        <h1 className="mb-4 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl xl:text-[70px] xl:leading-none">
-          Empowering Filipino Youth for a Digital Future
+        <h1 className="mb-4 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl xl:text-[70px] xl:leading-none">
+          Step by Step to Digital and Financial Sakses
         </h1>
         <p className="max-w-xl py-5 text-base text-white sm:text-lg">
-          Building digitally smart and financially equipped youth
-          who practice safe online habits, save their first peso,
-          and spark change in their communities.
+          i-SUMAKSES empowers youth and communities with practical skills in digital 
+          safety and financial literacy for today’s connected world.
         </p>
 
         <div className="flex flex-wrap pt-5 gap-3 sm:gap-4">
@@ -89,14 +89,14 @@ function HeroBanner() {
             className="bg-white text-color3 font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:bg-gray-100 transition duration-300"
             onClick={() => router.push('/get-involved/join-us')}
           >
-            Get Involved
+            Join the Movement
             <ArrowRight className="ml-2 inline h-5" strokeWidth={"2.5px"} />
           </button>
           <button 
             className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl backdrop-blur-md hover:bg-[#ffffff33] hover:shadow-md transition duration-300"
             onClick={() => router.push('/programs/upcoming')}
           >
-            View Programs
+            Explore Programs
           </button>
         </div>
       </div>
@@ -255,7 +255,8 @@ function WhatWeDo() {
     <div className="relative overflow-hidden bg-gray-100 pb-12">
       <img src='/images/bg-img-2.jpg' alt="Background Pattern" className="pointer-events-none absolute right-0 top-0 object-cover opacity-20 sm:h-190 sm:w-screen md:h-140" />
       <img src='/branding/LOGO.png' alt="iSumakses Logo" className="relative z-10 mx-auto h-28 w-auto sm:h-40 md:h-50" />
-      <h2 className="relative z-10 px-4 text-center text-2xl font-extrabold sm:text-4xl">WHAT WE DO</h2>
+      <h2 className="relative z-10 px-4 text-color1 text-center text-2xl font-extrabold sm:text-6xl">THE 3 PILLARS</h2>
+      
       <p className="relative z-10 mx-auto mt-2 max-w-2xl text-sm px-4 text-center text-gray-500 sm:text-xl"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
 
       {/* Mobile Carousel */}
@@ -348,6 +349,14 @@ function WhatWeDo() {
           ))}
         </div>
       )}
+    </div>
+  )
+}
+
+function PartnersLogos() {
+  return (
+    <div>
+      
     </div>
   )
 }
