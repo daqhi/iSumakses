@@ -23,6 +23,7 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
     const [startDate, setStartDate] = useState(program.start_date.substring(0, 16))
     const [endDate, setEndDate] = useState(program.end_date.substring(0, 16))
     const [registrationLink, setRegistrationLink] = useState(program.registration_link)
+    const [isRegistrationOpen, setIsRegistrationOpen] = useState(program.is_registration_open ?? true)
     const [statusOverride, setStatusOverride] = useState<'upcoming' | 'past' | ''>(program.status_override || '')
     const [status, setStatus] = useState<Status>(program.status)
 
@@ -40,6 +41,7 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
         setStartDate(program.start_date ? new Date(program.start_date).toISOString().substring(0, 16) : '')
         setEndDate(program.end_date ? new Date(program.end_date).toISOString().substring(0, 16) : '')
         setRegistrationLink(program.registration_link)
+        setIsRegistrationOpen(program.is_registration_open ?? true)
         setStatusOverride(program.status_override || '')
         setStatus(program.status)
         setError(null)
@@ -65,7 +67,8 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
                 location: location.trim(),
                 start_date: new Date(startDate).toISOString(),
                 end_date: new Date(endDate).toISOString(),
-                registration_link: registrationLink.trim(),
+                registration_link: isRegistrationOpen ? registrationLink.trim() : '',
+                is_registration_open: isRegistrationOpen,
                 status_override: statusOverride === '' ? null : statusOverride,
                 status
             })
@@ -214,7 +217,7 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 gap-6">
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
                                 <input
@@ -224,14 +227,35 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
                                     className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                 />
                             </div>
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Registration Link</label>
-                                <input
-                                    type="url"
-                                    value={registrationLink}
-                                    onChange={(e) => setRegistrationLink(e.target.value)}
-                                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
-                                />
+                            <div className="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                <div className="flex items-center justify-between mb-3">
+                                    <label className="block text-sm font-medium text-gray-700">Registration Status</label>
+                                    <label className="relative inline-flex items-center cursor-pointer">
+                                        <input 
+                                            type="checkbox" 
+                                            className="sr-only peer" 
+                                            checked={isRegistrationOpen} 
+                                            onChange={(e) => setIsRegistrationOpen(e.target.checked)} 
+                                        />
+                                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                        <span className="ml-3 text-sm font-medium text-gray-900">{isRegistrationOpen ? 'Open' : 'Closed'}</span>
+                                    </label>
+                                </div>
+                                
+                                {isRegistrationOpen ? (
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-700 mb-1">Registration Link</label>
+                                        <input
+                                            type="url"
+                                            value={registrationLink}
+                                            onChange={(e) => setRegistrationLink(e.target.value)}
+                                            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none bg-white transition-shadow"
+                                        />
+                                        <p className="mt-2 text-xs text-gray-500">Leaving this empty or closing registration will display 'Coming Soon' to users.</p>
+                                    </div>
+                                ) : (
+                                    <p className="text-sm text-gray-500 italic">Registration is closed. Users will see 'Coming Soon' or 'Registration Closed'.</p>
+                                )}
                             </div>
                         </div>
 

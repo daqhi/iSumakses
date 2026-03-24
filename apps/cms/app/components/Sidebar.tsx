@@ -76,8 +76,6 @@ export default function Sidebar() {
                 <SidebarItemGroup
                     label="Site"
                     items={[
-                        { label: 'Navigation', href: '/dashboard/navigation', icon: <Menu size={ICON_SIZE} /> },
-                        { label: 'Footer', href: '/dashboard/footer', icon: <PanelBottom size={ICON_SIZE} /> },
                         { label: 'FAQ', href: '/dashboard/contact', icon: <Mail size={ICON_SIZE} /> },
                     ]}
                 />
