@@ -1,5 +1,4 @@
-
-"use client";
+import NextImage from "next/image";
 
 export function PartnersCard({
     name,
@@ -14,16 +13,13 @@ export function PartnersCard({
     const src = imageSrc || fallbackSrc;
 
     return (
-        <div className="flex flex-row w-70 sm:w-90 h-20 sm:h-30 rounded-lg sm:rounded-2xl shadow-md overflow-hidden">
-            <div className="w-30 h-auto overflow-hidden">
-                <img
+        <div className="flex flex-row w-70 sm:w-90 h-20 sm:h-30 rounded-lg sm:rounded-2xl shadow-md overflow-hidden bg-white">
+            <div className="relative w-30 h-auto overflow-hidden">
+                <NextImage
                     src={src}
                     alt={name}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                        if (e.currentTarget.src.endsWith("defaultphoto.jpg")) return;
-                        e.currentTarget.src = fallbackSrc;
-                    }}
+                    fill
+                    className="object-cover"
                 />
             </div>
 

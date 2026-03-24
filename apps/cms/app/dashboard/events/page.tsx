@@ -43,7 +43,7 @@ export default function EventsPage() {
 
         load()
         return () => { isMounted = false }
-    }, [])
+    }, [supabase])
 
     const handleAdd = async (input: Omit<Program, 'id' | 'created_at' | 'updated_at'>) => {
         setMutationError(null)
@@ -53,12 +53,13 @@ export default function EventsPage() {
             return
         }
         setPrograms(prev => [...prev, data].sort((a, b) => new Date(a.start_date).getTime() - new Date(b.start_date).getTime()))
+        setAddOpen(false)
     }
 
-    const handleSave = async (updated: Program) => {
+    const handleSaveEdit = async (updated: Program) => {
         setMutationError(null)
-        const { id, created_at, updated_at, ...input } = updated
-        const { data, error } = await updateProgram(supabase, id, input)
+        const { id, ...updatedData } = updated
+        const { data, error } = await updateProgram(supabase, id, updatedData)
         if (error || !data) {
             setMutationError(error?.message ?? 'Failed to update event.')
             return
@@ -66,6 +67,7 @@ export default function EventsPage() {
         setPrograms(prev =>
             prev.map(p => p.id === data.id ? data : p).sort((a, b) => new Date(a.start_date).getTime() - new Date(b.start_date).getTime())
         )
+        setEditTarget(null)
     }
 
     const handleDelete = async (id: string) => {
@@ -76,6 +78,7 @@ export default function EventsPage() {
             return
         }
         setPrograms(prev => prev.filter(p => p.id !== id))
+        setEditTarget(null)
     }
 
     return (
@@ -133,15 +136,13 @@ export default function EventsPage() {
             <AddModal
                 open={addOpen}
                 onClose={() => setAddOpen(false)}
-                supabase={supabase}
                 onAdd={handleAdd}
             />
             {editTarget && (
                 <EditModal
                     program={editTarget}
                     onClose={() => setEditTarget(null)}
-                    supabase={supabase}
-                    onSave={handleSave}
+                    onSave={handleSaveEdit}
                     onDelete={handleDelete}
                 />
             )}

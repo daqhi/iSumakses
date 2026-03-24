@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import NextImage from 'next/image';
 import { Calendar, Clock, MapPin, Users } from 'lucide-react';
 
 export function UpcomingEventCard({
@@ -20,21 +20,18 @@ export function UpcomingEventCard({
     location: string;
     registrationLink?: string;
 }) {
-    const [isModalOpen, setIsModalOpen] = useState(false);
+
     const fallbackSrc = "/images/financial-literacy.jpg";
     const src = imageSrc && imageSrc.trim() !== '' ? imageSrc : fallbackSrc;
 
     return (
         <div className="w-full sm:w-[400px] md:w-[450px] min-w-[300px] rounded-2xl shadow-md overflow-hidden flex flex-col bg-white">
             <div className="w-full h-50 overflow-hidden shrink-0 relative">
-                <img
+                <NextImage
                     src={src}
                     alt={title}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                        if (e.currentTarget.src.endsWith("financial-literacy.jpg")) return;
-                        e.currentTarget.src = fallbackSrc;
-                    }}
+                    fill
+                    className="object-cover"
                 />
             </div>
 
@@ -47,7 +44,7 @@ export function UpcomingEventCard({
                         </p>
                     </div>
                 </div>
-                
+
                 <p className="text-maingray pb-4 text-sm leading-relaxed sm:text-[15px] lg:text-base flex-grow break-words whitespace-pre-wrap">{description}</p>
 
                 <div className="text-maingray mb-2 space-y-3 rounded-xl border border-gray-100 bg-gray-50 p-4 text-xs sm:text-sm lg:text-[15px]">
@@ -69,7 +66,7 @@ export function UpcomingEventCard({
                     </div>
                 </div>
             </div>
-            
+
             <div className="w-full shrink-0 px-4 pb-4 sm:px-5 sm:pb-5 lg:px-6 lg:pb-6">
                 {registrationLink ? (
                     <a href={registrationLink} target="_blank" rel="noreferrer" className="block w-full rounded-xl bg-color2 py-3 text-center text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-color3 hover:shadow-lg sm:py-3.5 sm:text-base">
@@ -82,16 +79,9 @@ export function UpcomingEventCard({
                 )}
             </div>
 
-            {isModalOpen && registrationModal()}
+
         </div>
     );
 }
 
-
-function registrationModal(){
-    return (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <h1>MODAL IS OPENED</h1>
-        </div>
-    )
-}
+

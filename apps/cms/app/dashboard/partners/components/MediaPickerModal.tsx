@@ -30,6 +30,7 @@ export default function MediaPickerModal({ open, onClose, onSelect }: Props) {
 
     useEffect(() => {
         if (!open) return
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setLoading(true)
         setError(null)
         setSelected(null)
@@ -38,14 +39,14 @@ export default function MediaPickerModal({ open, onClose, onSelect }: Props) {
             else setItems((data ?? []).filter(i => i.mime_type.startsWith('image/')) as MediaItem[])
             setLoading(false)
         })
-    }, [open])
+    }, [open, supabase])
 
     const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0]
         if (!file) return
         setUploading(true)
         setError(null)
-        const { data, error: uploadErr } = await uploadMedia(supabase, file)
+        const { error: uploadErr } = await uploadMedia(supabase, file)
         if (uploadErr) {
             setError(uploadErr.message || 'Upload failed')
         } else {
@@ -79,12 +80,12 @@ export default function MediaPickerModal({ open, onClose, onSelect }: Props) {
                         <p className="text-xs text-gray-400 mt-0.5">Select an image or upload a new one</p>
                     </div>
                     <div className="flex items-center gap-3">
-                        <input 
-                            type="file" 
-                            accept="image/*" 
-                            className="hidden" 
-                            ref={fileInputRef} 
-                            onChange={handleUpload} 
+                        <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            ref={fileInputRef}
+                            onChange={handleUpload}
                         />
                         <button
                             onClick={() => fileInputRef.current?.click()}
@@ -136,11 +137,10 @@ export default function MediaPickerModal({ open, onClose, onSelect }: Props) {
                                     key={item.id}
                                     type="button"
                                     onClick={() => setSelected(item.url)}
-                                    className={`relative aspect-square rounded-lg overflow-hidden border-2 transition-all duration-150 cursor-pointer focus:outline-none ${
-                                        selected === item.url
+                                    className={`relative aspect-square rounded-lg overflow-hidden border-2 transition-all duration-150 cursor-pointer focus:outline-none ${selected === item.url
                                             ? 'border-blue-500 ring-2 ring-blue-200'
                                             : 'border-transparent hover:border-gray-300'
-                                    }`}
+                                        }`}
                                 >
                                     <Image
                                         src={item.url}

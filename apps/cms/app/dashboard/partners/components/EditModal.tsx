@@ -25,6 +25,7 @@ export default function EditModal({ partner, onClose, supabase, onSave, onDelete
 
     useEffect(() => {
         if (partner) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setForm({
                 name: partner.name,
                 url: partner.url,
@@ -36,7 +37,8 @@ export default function EditModal({ partner, onClose, supabase, onSave, onDelete
             setLogoFile(null)
             setUploadError(null)
         }
-    }, [partner])
+    }, [partner]
+)
 
     if (!partner) return null
 

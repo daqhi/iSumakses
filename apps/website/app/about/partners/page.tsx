@@ -1,5 +1,6 @@
 import { PartnersCard } from "@/app/components/partnersCard";
 import { createClient } from "@repo/supabase/client";
+import { Partner } from "@repo/supabase/types"
 
 export const revalidate = 60; // Keep it fresh
 
@@ -7,13 +8,13 @@ export default async function Partners() {
     const supabase = createClient();
     
     // Fetch published partners
-    const { data: partners, error } = await supabase
+    const { data } = await supabase
         .from('partners')
         .select('*')
         .eq('status', 'published')
         .order('sort_order', { ascending: true });
 
-    const activePartners = partners || [];
+    const activePartners = (data as unknown as Partner[]) || [];
 
     return (
         <div className="flex w-full flex-col items-center sm:px-10 space-y-10">
@@ -26,7 +27,7 @@ export default async function Partners() {
             </div>
             <div className="flex w-full flex-wrap justify-center gap-2 sm:gap-8">
                 {activePartners.length > 0 ? (
-                    activePartners.map((partner: any) => (
+                    activePartners.map((partner) => (
                         <PartnersCard
                             key={partner.id}
                             name={partner.name}
