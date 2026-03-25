@@ -8,7 +8,7 @@ import { Program } from "@repo/supabase/types"
 // Alternatively, we just use a Server Component.
 
 export const metadata = {
-    title: "Upcoming Programs | iSumakses",
+    title: "Upcoming Programs",
     description: "Register for our upcoming programs and start your journey to becoming digitally smart and financially equipped.",
 };
 

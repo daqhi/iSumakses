@@ -8,7 +8,7 @@ import { Metadata } from 'next'
 export async function generateMetadata(): Promise<Metadata> {
     const content = await getContent('about/mission-vision')
     return {
-        title: "Mission & Vision | iSumakses",
+        title: "Mission & Vision",
         description: content.vision?.text || "Building a generation of digitally smart and financially empowered youth.",
     }
 }

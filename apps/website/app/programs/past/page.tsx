@@ -3,7 +3,7 @@ import { createClient } from "@repo/supabase/client"
 import { Program } from "@repo/supabase/types"
 
 export const metadata = {
-    title: "Previous Programs | iSumakses",
+    title: "Previous Programs",
     description: "Explore our past events and programs that have empowered youth to be digitally and financially savvy.",
 };
 

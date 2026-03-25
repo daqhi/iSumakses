@@ -3,7 +3,7 @@ import { createClient } from "@repo/supabase/client";
 import { Officer } from "@repo/supabase/types"
 
 export const metadata = {
-    title: "Our Leadership Team | iSumakses",
+    title: "Our Leadership Team",
     description: "Meet the dedicated individuals leading i-SUMAKSES towards our vision of empowered Filipino youth in the digital age.",
 }
 

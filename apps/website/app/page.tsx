@@ -367,8 +367,6 @@ function WhatWeDo() {
         <img src='/branding/LOGO.png' alt="iSumakses Logo" className="relative z-10 mx-auto h-28 w-auto sm:h-40 md:h-50" />
         <h2 className="relative z-10 px-4 text-color1 text-center text-2xl font-extrabold sm:text-6xl">THE 3 PILLARS</h2>
         <p className="relative z-10 mx-auto mt-2 max-w-2xl text-sm px-4 text-center text-gray-500 sm:text-xl"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
-        <h2 className="relative z-10 px-4 text-center text-2xl font-extrabold sm:text-4xl mt-6 uppercase">What We Do</h2>
-        <p className="relative z-10 mx-auto mt-2 max-w-2xl text-sm px-4 text-center text-gray-500 sm:text-xl">With i-SUMAKSES, Learning happens offline and face-to-face.</p>
       </div>
 
       {/* Mobile Carousel */}
