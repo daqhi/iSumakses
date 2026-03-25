@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "prettier": "^3.7.4",
-    "turbo": "^2.8.10",
+    "turbo": "^2.8.20",
     "typescript": "5.9.2"
   },
   "engines": {
@@ -26,7 +26,6 @@
     "@fortawesome/free-brands-svg-icons": "^7.2.0",
     "@fortawesome/free-solid-svg-icons": "^7.2.0",
     "@fortawesome/react-fontawesome": "^3.2.0",
-    "motion": "^12.38.0",
     "@tiptap/extension-image": "^3.20.4",
     "@tiptap/extension-link": "^3.20.4",
     "@tiptap/extension-placeholder": "^3.20.4",
@@ -35,6 +34,7 @@
     "@tiptap/pm": "^3.20.4",
     "@tiptap/react": "^3.20.4",
     "@tiptap/starter-kit": "^3.20.4",
-    "lucide-react": "^0.575.0"
+    "lucide-react": "^0.575.0",
+    "motion": "^12.38.0"
   }
 }

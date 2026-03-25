@@ -24,18 +24,7 @@ export default function PartnersPage() {
     const [editTarget, setEditTarget] = useState<Partner | null>(null)
     const supabase = createClient()
 
-    const fetchPartners = async () => {
-        setIsLoading(true)
-        setLoadError(null)
-        const { data, error } = await listPartnersBySortOrder(supabase)
-        if (error) {
-            setLoadError(error.message)
-            setPartners([])
-        } else {
-            setPartners(data ?? [])
-        }
-        setIsLoading(false)
-    }
+
 
     useEffect(() => {
         let isMounted = true
@@ -56,7 +45,7 @@ export default function PartnersPage() {
 
         load()
         return () => { isMounted = false }
-    }, [])
+    }, [supabase])
 
     const handleAdd = async (input: Omit<Partner, 'id' | 'created_at' | 'updated_at'>) => {
         setMutationError(null)
@@ -70,7 +59,7 @@ export default function PartnersPage() {
 
     const handleSave = async (updated: Partner) => {
         setMutationError(null)
-        const { id, created_at, updated_at, ...input } = updated
+        const { id, ...input } = updated
         const { data, error } = await updatePartner(supabase, id, input)
         if (error || !data) {
             setMutationError(error?.message ?? 'Failed to update partner.')

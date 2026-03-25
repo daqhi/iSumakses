@@ -41,7 +41,7 @@ export default function RichTextEditor({ value, onChange, onImageInsert }: Props
     // Keep editor in sync with external changes (e.g. when loading data)
     React.useEffect(() => {
         if (editor && value !== editor.getHTML()) {
-            editor.commands.setContent(value, false)
+            editor.commands.setContent(value)
         }
     }, [value, editor])
 

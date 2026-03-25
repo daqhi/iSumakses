@@ -3,12 +3,11 @@ import { createClient } from '@repo/supabase/server'
 import { listPages } from '@/src/lib/db/pages'
 import type { Page } from '@/src/lib/types'
 import Header from '../components/Header'
-import AddButton from '@/app/components/AddButton'
 
 const STATUS_STYLES: Record<string, string> = {
     published: 'bg-green-100 text-green-700',
-    draft:     'bg-yellow-100 text-yellow-700',
-    archived:  'bg-gray-100 text-gray-500',
+    draft: 'bg-yellow-100 text-yellow-700',
+    archived: 'bg-gray-100 text-gray-500',
 }
 
 function StatusBadge({ status }: { status: Page['status'] }) {

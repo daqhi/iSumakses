@@ -3,6 +3,9 @@ import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "./components/nav";
 import Footer from "./components/footer";
+import { PostHogProvider } from "./components/PostHogProvider";
+import { PostHogPageView } from "./components/PostHogPageView";
+import { Suspense } from "react";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -99,9 +102,14 @@ export default function RootLayout({
         />
       </head>
       <body className={`${geistMono.variable} antialiased`}>
-        <Navbar />
-        {children}
-        <Footer />
+        <PostHogProvider>
+          <Suspense fallback={null}>
+            <PostHogPageView />
+          </Suspense>
+          <Navbar />
+          {children}
+          <Footer />
+        </PostHogProvider>
       </body>
     </html>
   );

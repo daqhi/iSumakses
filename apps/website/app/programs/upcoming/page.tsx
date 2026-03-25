@@ -1,6 +1,6 @@
-// @ts-nocheck
 import { UpcomingEventCard } from "@/app/components/upcomingEventCard"
 import { createClient } from "@repo/supabase/client"
+import { Program } from "@repo/supabase/types"
 
 // Note: Using client side fetching because we need dynamic rendering or revalidation
 // A server component approach is also fine, using the client export from @repo/supabase/client works for simplistic Next.js server components if env vars are public
@@ -16,17 +16,17 @@ export default async function Upcoming() {
     // We determine upcoming by end_date >= now OR status_override == 'upcoming'
     const now = new Date().toISOString();
     
-    const { data: events, error } = await supabase
+    const { data: events } = await supabase
         .from('programs')
         .select('*')
         .eq('status', 'published')
         .order('start_date', { ascending: true })
 
     // Filter manually to handle complex OR logic safely
-    const upcomingEvents = (events || []).filter((e: any) => {
+    const upcomingEvents = (events as unknown as Program[] || []).filter((e) => {
         if (e.status_override === 'upcoming') return true;
         if (e.status_override === 'past') return false;
-        return e.end_date >= now;
+        return (e.end_date || '') >= now;
     });
 
     return ( 
@@ -41,7 +41,7 @@ export default async function Upcoming() {
             
             <div className="flex flex-wrap justify-center gap-8">
                 {upcomingEvents.length > 0 ? (
-                    upcomingEvents.map((event: any) => {
+                    upcomingEvents.map((event) => {
                         const startDate = new Date(event.start_date);
                         const endDate = new Date(event.end_date);
                         

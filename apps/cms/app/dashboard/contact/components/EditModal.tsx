@@ -1,18 +1,16 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { SupabaseClient } from '@supabase/supabase-js'
 import type { FAQ, Status } from '@/src/lib/types'
 
 type Props = {
     faq: FAQ
     onClose: () => void
-    supabase: SupabaseClient
     onSave: (updated: FAQ) => Promise<void>
     onDelete: (id: string) => Promise<void>
 }
 
-export default function EditModal({ faq, onClose, supabase, onSave, onDelete }: Props) {
+export default function EditModal({ faq, onClose, onSave, onDelete }: Props) {
     const [question, setQuestion] = useState(faq.question)
     const [answer, setAnswer] = useState(faq.answer)
     const [category, setCategory] = useState(faq.category)
@@ -52,8 +50,8 @@ export default function EditModal({ faq, onClose, supabase, onSave, onDelete }: 
                 status
             })
             onClose()
-        } catch (err: any) {
-            setError(err.message || 'An unexpected error occurred while saving.')
+        } catch (err: unknown) {
+            setError((err as Error).message || 'An unexpected error occurred while saving.')
         } finally {
             setIsSubmitting(false)
         }
@@ -63,14 +61,14 @@ export default function EditModal({ faq, onClose, supabase, onSave, onDelete }: 
         if (!window.confirm('Are you sure you want to delete this FAQ? This action cannot be undone.')) {
             return
         }
-        
+
         setIsDeleting(true)
         setError(null)
         try {
             await onDelete(faq.id)
             onClose()
-        } catch (err: any) {
-            setError(err.message || 'An unexpected error occurred while deleting.')
+        } catch (err: unknown) {
+            setError((err as Error).message || 'An unexpected error occurred while deleting.')
             setIsDeleting(false)
         }
     }
@@ -99,7 +97,7 @@ export default function EditModal({ faq, onClose, supabase, onSave, onDelete }: 
                             {error}
                         </div>
                     )}
-                    
+
                     <form id="edit-faq-form" onSubmit={handleSubmit} className="space-y-5">
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">Question <span className="text-red-500">*</span></label>
@@ -169,7 +167,7 @@ export default function EditModal({ faq, onClose, supabase, onSave, onDelete }: 
                     >
                         {isDeleting ? 'Deleting...' : 'Delete FAQ'}
                     </button>
-                    
+
                     <div className="flex gap-3">
                         <button
                             type="button"

@@ -7,15 +7,12 @@ import SidebarItemGroup from './ui/SidebarItemGroup'
 import {
     LayoutDashboard,
     FileText,
-    PenSquare,
     Calendar,
+    Users,
     Image as ImageIcon,
     UserCircle,
     Handshake,
-    Menu,
-    PanelBottom,
     Mail,
-    Users,
     Settings,
 } from 'lucide-react'
 
@@ -46,11 +43,10 @@ export default function Sidebar() {
             <nav className="flex-1 overflow-y-auto py-4 px-3 min-w-64 space-y-3">
                 <Link
                     href="/dashboard"
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                        isDashboardActive
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-colors ${isDashboardActive
                             ? 'bg-blue-50 text-blue-700'
                             : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
-                    }`}
+                        }`}
                 >
                     <LayoutDashboard size={ICON_SIZE} />
                     Dashboard
@@ -76,8 +72,6 @@ export default function Sidebar() {
                 <SidebarItemGroup
                     label="Site"
                     items={[
-                        { label: 'Navigation', href: '/dashboard/navigation', icon: <Menu size={ICON_SIZE} /> },
-                        { label: 'Footer', href: '/dashboard/footer', icon: <PanelBottom size={ICON_SIZE} /> },
                         { label: 'FAQ', href: '/dashboard/contact', icon: <Mail size={ICON_SIZE} /> },
                     ]}
                 />

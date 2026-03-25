@@ -39,30 +39,33 @@ export default function SettingsPage() {
 
         const load = async () => {
             setIsLoading(true)
-            
+
             // Load contact settings
             const { data: contactData } = await getSettingByKey(supabase, 'contact')
             if (contactData && isMounted) {
+                const val = contactData.value as Record<string, string>;
                 setContact({
-                    email: contactData.value.email || '',
-                    phone: contactData.value.phone || '',
-                    address: contactData.value.address || ''
+                    email: val.email || '',
+                    phone: val.phone || '',
+                    address: val.address || ''
                 })
             }
 
             // Load socials settings
             const { data: socialsData } = await getSettingByKey(supabase, 'socials')
             if (socialsData && isMounted) {
+                const val = socialsData.value as Record<string, string>;
                 setSocials({
-                    facebook: socialsData.value.facebook || '',
-                    instagram: socialsData.value.instagram || '',
-                    tiktok: socialsData.value.tiktok || ''
+                    facebook: val.facebook || '',
+                    instagram: val.instagram || '',
+                    tiktok: val.tiktok || ''
                 })
             }
 
             // Load stats settings
             const { data: statsData } = await getSettingByKey(supabase, 'stats')
             if (statsData && isMounted) {
+                const val = statsData.value as Record<string, number>;
                 setStats({
                     online_reach: statsData.value.online_reach || 0,
                     socmed_followers: statsData.value.socmed_followers || 0,
@@ -75,18 +78,19 @@ export default function SettingsPage() {
             // Load footer settings
             const { data: footerData } = await getSettingByKey(supabase, 'footer')
             if (footerData && isMounted) {
+                const val = footerData.value as Record<string, string>;
                 setFooter({
-                    tagline: footerData.value.tagline || '',
-                    copyright: footerData.value.copyright || ''
+                    tagline: val.tagline || '',
+                    copyright: val.copyright || ''
                 })
             }
-            
+
             if (isMounted) setIsLoading(false)
         }
 
         load()
         return () => { isMounted = false }
-    }, [])
+    }, [supabase])
 
     const handleSave = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -101,11 +105,11 @@ export default function SettingsPage() {
                 upsertSetting(supabase, 'footer', footer),
             ])
             setMessage({ type: 'success', text: 'Settings saved successfully.' })
-            
+
             // Clear success message after 3 seconds
             setTimeout(() => setMessage(null), 3000)
-        } catch (err: any) {
-            setMessage({ type: 'error', text: err.message || 'Failed to save settings.' })
+        } catch (err: unknown) {
+            setMessage({ type: 'error', text: (err as Error).message || 'Failed to save settings.' })
         } finally {
             setIsSaving(false)
         }
@@ -125,9 +129,8 @@ export default function SettingsPage() {
             </div>
 
             {message && (
-                <div className={`rounded-md border px-4 py-3 text-sm ${
-                    message.type === 'error' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-green-50 border-green-200 text-green-700'
-                }`}>
+                <div className={`rounded-md border px-4 py-3 text-sm ${message.type === 'error' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-green-50 border-green-200 text-green-700'
+                    }`}>
                     {message.text}
                 </div>
             )}
@@ -138,7 +141,7 @@ export default function SettingsPage() {
                 </div>
             ) : (
                 <form id="settings-form" className="space-y-8" onSubmit={handleSave}>
-                    
+
                     {/* Contact Settings */}
                     <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                         <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
@@ -152,7 +155,7 @@ export default function SettingsPage() {
                                     <input
                                         type="email"
                                         value={contact.email}
-                                        onChange={(e) => setContact({...contact, email: e.target.value})}
+                                        onChange={(e) => setContact({ ...contact, email: e.target.value })}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                         placeholder="contact@isumakses.org"
                                     />
@@ -162,7 +165,7 @@ export default function SettingsPage() {
                                     <input
                                         type="text"
                                         value={contact.phone}
-                                        onChange={(e) => setContact({...contact, phone: e.target.value})}
+                                        onChange={(e) => setContact({ ...contact, phone: e.target.value })}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                         placeholder="+1 (234) 567-890"
                                     />
@@ -172,7 +175,7 @@ export default function SettingsPage() {
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Physical Address</label>
                                 <textarea
                                     value={contact.address}
-                                    onChange={(e) => setContact({...contact, address: e.target.value})}
+                                    onChange={(e) => setContact({ ...contact, address: e.target.value })}
                                     rows={2}
                                     className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow resize-none"
                                     placeholder="Tibanga, Iligan City 9200, Philippines"
@@ -185,7 +188,7 @@ export default function SettingsPage() {
                     <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                         <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
                             <h3 className="text-base font-semibold text-gray-900">Social Media Links</h3>
-                            <p className="text-sm text-gray-500 mt-1">Full URLs to your organization's social profiles.</p>
+                            <p className="text-sm text-gray-500 mt-1">Full URLs to your organization&apos;s social profiles.</p>
                         </div>
                         <div className="p-6 space-y-5">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -194,7 +197,7 @@ export default function SettingsPage() {
                                     <input
                                         type="url"
                                         value={socials.facebook}
-                                        onChange={(e) => setSocials({...socials, facebook: e.target.value})}
+                                        onChange={(e) => setSocials({ ...socials, facebook: e.target.value })}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                         placeholder="https://facebook.com/..."
                                     />
@@ -204,7 +207,7 @@ export default function SettingsPage() {
                                     <input
                                         type="url"
                                         value={socials.instagram}
-                                        onChange={(e) => setSocials({...socials, instagram: e.target.value})}
+                                        onChange={(e) => setSocials({ ...socials, instagram: e.target.value })}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                         placeholder="https://instagram.com/..."
                                     />
@@ -214,7 +217,7 @@ export default function SettingsPage() {
                                     <input
                                         type="url"
                                         value={socials.tiktok}
-                                        onChange={(e) => setSocials({...socials, tiktok: e.target.value})}
+                                        onChange={(e) => setSocials({ ...socials, tiktok: e.target.value })}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                         placeholder="https://tiktok.com/@..."
                                     />
@@ -293,7 +296,7 @@ export default function SettingsPage() {
                                 <input
                                     type="text"
                                     value={footer.tagline}
-                                    onChange={(e) => setFooter({...footer, tagline: e.target.value})}
+                                    onChange={(e) => setFooter({ ...footer, tagline: e.target.value })}
                                     className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                     placeholder="Empowering youth to become digitally smart..."
                                 />
@@ -303,7 +306,7 @@ export default function SettingsPage() {
                                 <input
                                     type="text"
                                     value={footer.copyright}
-                                    onChange={(e) => setFooter({...footer, copyright: e.target.value})}
+                                    onChange={(e) => setFooter({ ...footer, copyright: e.target.value })}
                                     className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                     placeholder="© 2025 iSumakses. All rights reserved."
                                 />

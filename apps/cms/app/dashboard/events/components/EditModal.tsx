@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { SupabaseClient } from '@supabase/supabase-js'
 import type { Program, Status } from '@/src/lib/types'
 import Image from 'next/image'
 import MediaPickerModal from '../../partners/components/MediaPickerModal'
@@ -9,12 +8,11 @@ import MediaPickerModal from '../../partners/components/MediaPickerModal'
 type Props = {
     program: Program
     onClose: () => void
-    supabase: SupabaseClient
     onSave: (updated: Program) => Promise<void>
     onDelete: (id: string) => Promise<void>
 }
 
-export default function EditModal({ program, onClose, supabase, onSave, onDelete }: Props) {
+export default function EditModal({ program, onClose, onSave, onDelete }: Props) {
     const [title, setTitle] = useState(program.title)
     const [slug, setSlug] = useState(program.slug)
     const [description, setDescription] = useState(program.description)
@@ -23,6 +21,7 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
     const [startDate, setStartDate] = useState(program.start_date.substring(0, 16))
     const [endDate, setEndDate] = useState(program.end_date.substring(0, 16))
     const [registrationLink, setRegistrationLink] = useState(program.registration_link)
+    const [isRegistrationOpen, setIsRegistrationOpen] = useState(program.is_registration_open ?? true)
     const [statusOverride, setStatusOverride] = useState<'upcoming' | 'past' | ''>(program.status_override || '')
     const [status, setStatus] = useState<Status>(program.status)
 
@@ -40,6 +39,7 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
         setStartDate(program.start_date ? new Date(program.start_date).toISOString().substring(0, 16) : '')
         setEndDate(program.end_date ? new Date(program.end_date).toISOString().substring(0, 16) : '')
         setRegistrationLink(program.registration_link)
+        setIsRegistrationOpen(program.is_registration_open ?? true)
         setStatusOverride(program.status_override || '')
         setStatus(program.status)
         setError(null)
@@ -65,13 +65,14 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
                 location: location.trim(),
                 start_date: new Date(startDate).toISOString(),
                 end_date: new Date(endDate).toISOString(),
-                registration_link: registrationLink.trim(),
+                registration_link: isRegistrationOpen ? registrationLink.trim() : '',
+                is_registration_open: isRegistrationOpen,
                 status_override: statusOverride === '' ? null : statusOverride,
                 status
             })
             onClose()
-        } catch (err: any) {
-            setError(err.message || 'An unexpected error occurred while saving.')
+        } catch (err: unknown) {
+            setError((err as Error).message || 'An unexpected error occurred while saving.')
         } finally {
             setIsSubmitting(false)
         }
@@ -81,14 +82,14 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
         if (!window.confirm('Are you sure you want to delete this event? This action cannot be undone.')) {
             return
         }
-        
+
         setIsDeleting(true)
         setError(null)
         try {
             await onDelete(program.id)
             onClose()
-        } catch (err: any) {
-            setError(err.message || 'An unexpected error occurred while deleting.')
+        } catch (err: unknown) {
+            setError((err as Error).message || 'An unexpected error occurred while deleting.')
             setIsDeleting(false)
         }
     }
@@ -117,7 +118,7 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
                             {error}
                         </div>
                     )}
-                    
+
                     <form id="edit-event-form" onSubmit={handleSubmit} className="space-y-6">
                         <div className="grid grid-cols-2 gap-6">
                             <div>
@@ -214,7 +215,7 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 gap-6">
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
                                 <input
@@ -224,14 +225,35 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
                                     className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                 />
                             </div>
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Registration Link</label>
-                                <input
-                                    type="url"
-                                    value={registrationLink}
-                                    onChange={(e) => setRegistrationLink(e.target.value)}
-                                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
-                                />
+                            <div className="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                <div className="flex items-center justify-between mb-3">
+                                    <label className="block text-sm font-medium text-gray-700">Registration Status</label>
+                                    <label className="relative inline-flex items-center cursor-pointer">
+                                        <input
+                                            type="checkbox"
+                                            className="sr-only peer"
+                                            checked={isRegistrationOpen}
+                                            onChange={(e) => setIsRegistrationOpen(e.target.checked)}
+                                        />
+                                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                        <span className="ml-3 text-sm font-medium text-gray-900">{isRegistrationOpen ? 'Open' : 'Closed'}</span>
+                                    </label>
+                                </div>
+
+                                {isRegistrationOpen ? (
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-700 mb-1">Registration Link</label>
+                                        <input
+                                            type="url"
+                                            value={registrationLink}
+                                            onChange={(e) => setRegistrationLink(e.target.value)}
+                                            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none bg-white transition-shadow"
+                                        />
+                                        <p className="mt-2 text-xs text-gray-500">Leaving this empty or closing registration will display &apos;Coming Soon&apos; to users.</p>
+                                    </div>
+                                ) : (
+                                    <p className="text-sm text-gray-500 italic">Registration is closed. Users will see &apos;Coming Soon&apos; or &apos;Registration Closed&apos;.</p>
+                                )}
                             </div>
                         </div>
 
@@ -240,7 +262,7 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Status Override</label>
                                 <select
                                     value={statusOverride}
-                                    onChange={(e) => setStatusOverride(e.target.value as any)}
+                                    onChange={(e) => setStatusOverride(e.target.value as 'upcoming' | 'past' | '')}
                                     className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow bg-white"
                                 >
                                     <option value="">Auto (based on date)</option>
@@ -274,7 +296,7 @@ export default function EditModal({ program, onClose, supabase, onSave, onDelete
                     >
                         {isDeleting ? 'Deleting...' : 'Delete Event'}
                     </button>
-                    
+
                     <div className="flex gap-3">
                         <button
                             type="button"

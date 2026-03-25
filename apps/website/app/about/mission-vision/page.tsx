@@ -2,13 +2,17 @@ import { createClient } from '@repo/supabase/server'
 import EyeAnimation from "@/app/components/icon-animations/EyeAnimation"
 import TargetAnimation from "@/app/components/icon-animations/TargetAnimation"
 import HandshakeAnimation from '@/app/components/icon-animations/HandshakeAnimation'
+import { PageSection } from '@repo/supabase/types'
 
 async function getContent(slug: string) {
     const supabase = await createClient()
     const { data } = await supabase.from('pages').select('sections').eq('slug', slug).eq('status', 'published').single()
-    const sections: Record<string, any> = {}
+    const sections: Record<string, { text?: string; items?: string[] }> = {}
     if (data?.sections) {
-        for (const s of data.sections as any[]) sections[s.key] = s.data
+        const pageSections = data.sections as unknown as PageSection[]
+        for (const s of pageSections) {
+            sections[s.key] = s.data as { text?: string; items?: string[] }
+        }
     }
     return sections
 }

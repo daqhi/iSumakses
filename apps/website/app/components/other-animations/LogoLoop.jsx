@@ -111,11 +111,9 @@ const useAnimationLoop = (trackRef, targetVelocity, seqWidth, seqHeight, isHover
     }
 
     const animate = timestamp => {
-      if (lastTimestampRef.current === null) {
-        lastTimestampRef.current = timestamp;
-      }
-
-      const deltaTime = Math.max(0, timestamp - lastTimestampRef.current) / 1000;
+      const deltaTime = lastTimestampRef.current !== null 
+        ? Math.max(0, timestamp - lastTimestampRef.current) / 1000 
+        : 0;
       lastTimestampRef.current = timestamp;
 
       const target = isHovered && hoverSpeed !== undefined ? hoverSpeed : targetVelocity;
@@ -144,7 +142,8 @@ const useAnimationLoop = (trackRef, targetVelocity, seqWidth, seqHeight, isHover
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
       }
-      lastTimestampRef.current = null;
+      // Do not reset lastTimestampRef.current to null here, 
+      // so that it can resume smoothly if the effect restarts due to minor state changes.
     };
   }, [targetVelocity, seqWidth, seqHeight, isHovered, hoverSpeed, isVertical, trackRef]);
 };
@@ -274,6 +273,7 @@ export const LogoLoop = memo(
             {item.node}
           </span>
         ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img
             src={item.src}
             srcSet={item.srcSet}

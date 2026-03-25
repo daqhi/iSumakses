@@ -1,5 +1,6 @@
 import { OfficersCard } from "@/app/components/officersCard";
 import { createClient } from "@repo/supabase/client";
+import { Officer } from "@repo/supabase/types"
 
 export const revalidate = 60; // Keep it fresh
 
@@ -7,13 +8,13 @@ export default async function Officers() {
     const supabase = createClient();
     
     // Fetch published officers
-    const { data: officers, error } = await supabase
+    const { data } = await supabase
         .from('officers')
         .select('*')
         .eq('status', 'published')
         .order('sort_order', { ascending: true });
 
-    const activeOfficers = officers || [];
+    const activeOfficers = (data as unknown as Officer[]) || [];
 
     return (
         <div className="flex w-full flex-col items-center sm:px-10 space-y-10">
@@ -26,12 +27,12 @@ export default async function Officers() {
             </div>
             <div className="flex w-full flex-wrap justify-center gap-2 sm:gap-8">
                 {activeOfficers.length > 0 ? (
-                    activeOfficers.map((officer: any) => (
+                    activeOfficers.map((officer) => (
                         <OfficersCard
                             key={officer.id}
                             name={officer.name}
                             position={officer.position}
-                            description={officer.bio || officer.description || ""}
+                            description={officer.description || ""}
                             imageSrc={officer.photo}
                         />
                     ))

@@ -43,7 +43,7 @@ export default function ContactFAQPage() {
 
         load()
         return () => { isMounted = false }
-    }, [])
+    }, [supabase])
 
     const handleAdd = async (input: Omit<FAQ, 'id' | 'created_at' | 'updated_at'>) => {
         setMutationError(null)
@@ -57,8 +57,8 @@ export default function ContactFAQPage() {
 
     const handleSave = async (updated: FAQ) => {
         setMutationError(null)
-        const { id, created_at, updated_at, ...input } = updated
-        const { data, error } = await updateFAQ(supabase, id, input)
+        const { id, ...updatedData } = updated
+        const { data, error } = await updateFAQ(supabase, id, updatedData)
         if (error || !data) {
             setMutationError(error?.message ?? 'Failed to update FAQ.')
             return
@@ -131,14 +131,12 @@ export default function ContactFAQPage() {
             <AddModal
                 open={addOpen}
                 onClose={() => setAddOpen(false)}
-                supabase={supabase}
                 onAdd={handleAdd}
             />
             {editTarget && (
                 <EditModal
                     faq={editTarget}
                     onClose={() => setEditTarget(null)}
-                    supabase={supabase}
                     onSave={handleSave}
                     onDelete={handleDelete}
                 />

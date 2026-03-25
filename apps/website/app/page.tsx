@@ -4,11 +4,11 @@ import { createClient } from "@repo/supabase/client";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import NextImage from "next/image";
 import Grainient from "./components/other-animations/Grainient.jsx";
 import CardSwap, { Card } from "./components/other-animations/CardSwap.jsx";
 import LogoLoop from "./components/other-animations/LogoLoop.jsx";
 import TiltedCard from "./components/other-animations/TiltedCard.jsx";
-import Masonry from "./components/other-animations/Masonry.jsx";
 import "./globals.css";
 
 
@@ -27,12 +27,10 @@ export default function Home() {
 function HeroBanner() {
   const router = useRouter();
   const [cardSize, setCardSize] = useState({ width: 600, height: 380 });
-  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     const updateCardSize = () => {
-      const isDesktopView = window.innerWidth >= 768;
-      setIsDesktop(isDesktopView);
+      // const isDesktopView = window.innerWidth >= 768;
 
       if (window.innerWidth >= 1536) {
         setCardSize({ width: 680, height: 440 });
@@ -67,28 +65,28 @@ function HeroBanner() {
     <div id="hero-banner" className="relative flex h-auto lg:min-h-[800px] flex-col overflow-hidden px-4 pt-20 lg:py-20 sm:px-8 lg:flex-row lg:px-16 xl:px-20">
       <div className="absolute inset-0 z-0">
         <Grainient
-            color1="#03B54C"
-            color2="#00A5FF"
-            color3="#0061FF"
-            timeSpeed={0.45}
-            colorBalance={1}
-            warpStrength={1}
-            warpFrequency={5}
-            warpSpeed={2}
-            warpAmplitude={50}
-            blendAngle={2}
-            blendSoftness={0.05}
-            rotationAmount={500}
-            noiseScale={2}
-            grainAmount={0.1}
-            grainScale={2}
-            grainAnimated={false}
-            contrast={1}
-            gamma={1}
-            saturation={1}
-            centerX={.2}
-            centerY={0.3}
-            zoom={0.6}
+          color1="#03B54C"
+          color2="#00A5FF"
+          color3="#0061FF"
+          timeSpeed={0.45}
+          colorBalance={1}
+          warpStrength={1}
+          warpFrequency={5}
+          warpSpeed={2}
+          warpAmplitude={50}
+          blendAngle={2}
+          blendSoftness={0.05}
+          rotationAmount={500}
+          noiseScale={2}
+          grainAmount={0.1}
+          grainScale={2}
+          grainAnimated={false}
+          contrast={1}
+          gamma={1}
+          saturation={1}
+          centerX={.2}
+          centerY={0.3}
+          zoom={0.6}
         />
       </div>
       <div className="z-10 flex w-full flex-col justify-center pt-6 lg:w-1/2 lg:pt-10 xl:w-[44%] animate-in fade-in slide-in-from-bottom-8 duration-1000 ease-out fill-mode-forwards">
@@ -96,7 +94,7 @@ function HeroBanner() {
           Step by Step to Digital and Financial Sakses
         </h1>
         <p className="max-w-xl py-5 text-base text-white sm:text-lg">
-          i-SUMAKSES empowers youth and communities with practical skills in digital 
+          i-SUMAKSES empowers youth and communities with practical skills in digital
           safety and financial literacy for today’s connected world.
         </p>
 
@@ -108,7 +106,7 @@ function HeroBanner() {
             Join the Movement
             <ArrowRight className="ml-2 inline h-5" strokeWidth={"2.5px"} />
           </button>
-          <button 
+          <button
             className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl backdrop-blur-md hover:bg-[#ffffff33] hover:shadow-md transition duration-300"
             onClick={() => router.push('/programs/upcoming')}
           >
@@ -148,10 +146,10 @@ function HeroBanner() {
                 <img src="/images/community.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
               </Card>
             </CardSwap>
-          )}
-        </div>
-      </div>
-    </div>
+          </div>
+        </div >
+      </div >
+    </div >
   )
 }
 
@@ -185,14 +183,15 @@ function Stats() {
     { label: "Workshops and Community Engagements Conducted", value: 0, suffix: "+" },
     { label: "Schools Reached Across Iligan City", value: 0, suffix: "+" },
   ];
-  
+
   const [stats, setStats] = useState(defaultStats);
 
   useEffect(() => {
     const fetchStats = async () => {
       const supabase = createClient();
       const { data } = await supabase.from('site_settings').select('value').eq('key', 'stats').single();
-      if (data?.value) {
+      const value = data?.value as { youth_empowered?: number; programs_conducted?: number; communities_reached?: number; partners?: number } | null;
+      if (value) {
         setStats([
           { label: "Online Reach Through Digital Awareness Campaigns", value: data.value.online_reached      || 338000, suffix: "+" },
           { label: "Social Media Followers",  value: data.value.socmed_followers   || 1600,   suffix: "+" },
@@ -204,7 +203,7 @@ function Stats() {
     };
     fetchStats();
   }, []);
-  
+
   return (
     <div ref={sectionRef} className="bg-white shadow-lg overflow-hidden relative">
       <div className={`flex flex-col lg:flex-row relative z-10 transition-all duration-1000 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
@@ -400,30 +399,56 @@ function WhatWeDo() {
               className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
               aria-label="Previous slide"
             >
-              ←
-            </button>
-
-            <div className="flex gap-2">
-              {cards.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveSlide(index)}
-                  className={`h-2 w-2 rounded-full transition-all duration-300 ${
-                    index === activeSlide ? "bg-blue-600 w-8" : "bg-gray-300"
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
+              <TiltedCard
+                imageSrc={cards[activeSlide].src}
+                altText={cards[activeSlide].alt}
+                containerHeight={cardSize.height}
+                containerWidth={cardSize.width}
+                imageHeight={cardSize.height}
+                imageWidth={cardSize.width}
+                rotateAmplitude={7}
+                scaleOnHover={1.05}
+                showMobileWarning={false}
+                showTooltip={false}
+                displayOverlayContent={false}
+                overlayContent={
+                  <p className="tilted-card-demo-text">
+                    {cards[activeSlide].title}
+                  </p>
+                }
+              />
             </div>
 
-            <button
-              onClick={goToNext}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
-              aria-label="Next slide"
-            >
-              →
-            </button>
-          </div>
+            {/* Carousel Controls */}
+            <div className="flex justify-center items-center gap-4 mt-8">
+              <button
+                onClick={goToPrevious}
+                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+                aria-label="Previous slide"
+              >
+                ←
+              </button>
+
+              <div className="flex gap-2">
+                {cards.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setActiveSlide(index)}
+                    className={`h-2 w-2 rounded-full transition-all duration-300 ${index === activeSlide ? "bg-blue-600 w-8" : "bg-gray-300"
+                      }`}
+                    aria-label={`Go to slide ${index + 1}`}
+                  />
+                ))}
+              </div>
+
+              <button
+                onClick={goToNext}
+                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+                aria-label="Next slide"
+              >
+                →
+              </button>
+            </div>
 
           <p className="text-center text-sm text-gray-500 mt-4">
             {activeSlide + 1} / {cards.length}
@@ -472,7 +497,7 @@ function Question() {
   const router = useRouter();
   return (
     <div className="bg-gradient-to-r from-color1 to-color2 py-10">
-      <div style={{ height: '140px', position: 'relative', overflow: 'hidden'}}>
+      <div style={{ height: '140px', position: 'relative', overflow: 'hidden' }}>
         {/* Basic horizontal loop */}
         <LogoLoop
           logos={imageLogos}
@@ -482,7 +507,7 @@ function Question() {
           gap={60}
           hoverSpeed={0}
           scaleOnHover
-          fadeOut = {false}
+          fadeOut={false}
           fadeOutColor="#ffffff"
           ariaLabel="Technology partners"
         />
@@ -502,7 +527,7 @@ function Question() {
           <button
             className="bg-white/90 text-color1 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
             onClick={() => router.push('/get-involved/join-us')}
-            >
+          >
             Join Us
           </button>
           <button

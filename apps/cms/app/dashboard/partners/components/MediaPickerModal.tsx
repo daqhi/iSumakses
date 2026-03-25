@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { createClient } from '@repo/supabase/client'
-import { listMedia } from '@/src/lib/db/media'
+import { listMedia, uploadMedia } from '@/src/lib/db/media'
 
 interface MediaItem {
     id: string
@@ -24,10 +24,13 @@ export default function MediaPickerModal({ open, onClose, onSelect }: Props) {
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [selected, setSelected] = useState<string | null>(null)
+    const [uploading, setUploading] = useState(false)
+    const fileInputRef = React.useRef<HTMLInputElement>(null)
     const supabase = createClient()
 
     useEffect(() => {
         if (!open) return
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setLoading(true)
         setError(null)
         setSelected(null)
@@ -36,7 +39,33 @@ export default function MediaPickerModal({ open, onClose, onSelect }: Props) {
             else setItems((data ?? []).filter(i => i.mime_type.startsWith('image/')) as MediaItem[])
             setLoading(false)
         })
-    }, [open])
+    }, [open, supabase])
+
+    const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0]
+        if (!file) return
+        setUploading(true)
+        setError(null)
+        const { error: uploadErr } = await uploadMedia(supabase, file)
+        if (uploadErr) {
+            setError(uploadErr.message || 'Upload failed')
+        } else {
+            // refresh items
+            listMedia(supabase).then(({ data: itemsData, error: listErr }) => {
+                if (listErr) setError(listErr.message)
+                else {
+                    const filtered = (itemsData ?? []).filter(i => i.mime_type.startsWith('image/')) as MediaItem[]
+                    setItems(filtered)
+                    // If successfully uploaded, select the first item (assuming it's the newest via sort)
+                    if (filtered.length > 0) {
+                        setSelected(filtered[0].url)
+                    }
+                }
+            })
+        }
+        setUploading(false)
+        if (fileInputRef.current) fileInputRef.current.value = ''
+    }
 
     if (!open) return null
 
@@ -48,16 +77,32 @@ export default function MediaPickerModal({ open, onClose, onSelect }: Props) {
                 <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
                     <div>
                         <h2 className="text-base font-semibold text-gray-900">Pick from Media</h2>
-                        <p className="text-xs text-gray-400 mt-0.5">Select an image from your media library</p>
+                        <p className="text-xs text-gray-400 mt-0.5">Select an image or upload a new one</p>
                     </div>
-                    <button
-                        onClick={onClose}
-                        className="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-                        </svg>
-                    </button>
+                    <div className="flex items-center gap-3">
+                        <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            ref={fileInputRef}
+                            onChange={handleUpload}
+                        />
+                        <button
+                            onClick={() => fileInputRef.current?.click()}
+                            disabled={uploading}
+                            className="text-xs font-medium text-blue-600 hover:bg-blue-50 px-3 py-1.5 rounded-md transition-colors disabled:opacity-50 border border-blue-200 cursor-pointer"
+                        >
+                            {uploading ? 'Uploading...' : 'Upload New'}
+                        </button>
+                        <button
+                            onClick={onClose}
+                            className="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 {/* Body */}
@@ -92,11 +137,10 @@ export default function MediaPickerModal({ open, onClose, onSelect }: Props) {
                                     key={item.id}
                                     type="button"
                                     onClick={() => setSelected(item.url)}
-                                    className={`relative aspect-square rounded-lg overflow-hidden border-2 transition-all duration-150 cursor-pointer focus:outline-none ${
-                                        selected === item.url
+                                    className={`relative aspect-square rounded-lg overflow-hidden border-2 transition-all duration-150 cursor-pointer focus:outline-none ${selected === item.url
                                             ? 'border-blue-500 ring-2 ring-blue-200'
                                             : 'border-transparent hover:border-gray-300'
-                                    }`}
+                                        }`}
                                 >
                                     <Image
                                         src={item.url}

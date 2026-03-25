@@ -1,7 +1,7 @@
 "use client"
 import React from 'react'
 import { useRouter } from 'next/navigation'
-import { createClient } from '../lib/supabase/client'
+import { createClient } from '../../src/lib/supabase/client'
 
 export default function LogoutButton() {
     const router = useRouter();

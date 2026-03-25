@@ -1,12 +1,18 @@
 import { createClient } from '@repo/supabase/server'
 import { WhatIsSumaksesSection } from '../../components/WhatIsSumaksesSection'
+import { PageSection } from '@repo/supabase/types'
+import NextImage from 'next/image'
+
 
 async function getContent(slug: string) {
     const supabase = await createClient()
     const { data } = await supabase.from('pages').select('sections').eq('slug', slug).eq('status', 'published').single()
-    const sections: Record<string, any> = {}
+    const sections: Record<string, { text?: string; items?: string[] }> = {}
     if (data?.sections) {
-        for (const s of data.sections as any[]) sections[s.key] = s.data
+        const pageSections = data.sections as unknown as PageSection[]
+        for (const s of pageSections) {
+            sections[s.key] = s.data as { text?: string; items?: string[] }
+        }
     }
     return sections
 }
@@ -58,6 +64,7 @@ export default async function Overview() {
                     <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-color1/10 blur-3xl" />
                     <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-color2/10 blur-3xl" />
                 </section>
+
 
                 <section className="grid w-full grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
                     <div className="flex h-full flex-col gap-3 rounded-xl border border-gray-300 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6">
