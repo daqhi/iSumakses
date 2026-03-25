@@ -3,6 +3,7 @@ import { WhatIsSumaksesSection } from '../../components/WhatIsSumaksesSection'
 import { PageSection } from '@repo/supabase/types'
 import NextImage from 'next/image'
 import { Metadata } from 'next'
+import { CheckCircle2, Target, Users, BookOpen, Rocket, Award } from 'lucide-react'
 
 export async function generateMetadata(): Promise<Metadata> {
     const content = await getContent('about/overview')
@@ -34,67 +35,75 @@ export default async function Overview() {
     const footnoteTitle = content.footnote_title?.text ?? 'Footnote Title'
     const footnote = content.footnote?.text ?? 'Footnote Text'
     const bodyText = content.body_a?.text ?? 'Nothing to see here...yet!'
-    const focusItems: string[] = content.focus_areas?.items ?? ['Digital Literacy Education', 'Online Safety & Security', 'Financial Management', 'Youth Leadership', 'Community Development']
     const approachItems: string[] = content.approach?.items ?? ['Community-first programs', 'Hands-on workshops', 'Industry partnerships', 'Inclusive learning', 'Peer mentorship']
-    const impactItems: string[] = content.impact?.items ?? ['500+ youth reached', '20+ programs completed', '10+ partner organizations', '5 years of impact', 'Nationwide presence']
 
     return (
-        <main className="w-full px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
-            <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 sm:gap-10 lg:gap-12">
-                <section className="flex flex-col items-center justify-center text-center">
-                    <h3 className="text-color2 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl lg:text-6xl">{heading}</h3>
-                    <p className="mt-2 max-w-4xl text-sm text-gray-600 sm:text-base md:text-lg">{subheading}</p>
+        <main className="w-full px-4 py-2 sm:px-6 sm:py-5 lg:px-5">
+            <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 sm:gap-12 lg:gap-15">
+                <section className="flex flex-col items-center justify-center text-center animate-in fade-in slide-in-from-top-10 duration-1000">
+                    <h1 className="text-color2 text-4xl font-black leading-[1.1] sm:text-5xl md:text-6xl lg:text-7xl">
+                        {heading}
+                    </h1>
+                    <p className="mt-2 max-w-3xl text-base text-gray-600 sm:text-lg md:text-xl leading-tight">
+                        {subheading}
+                    </p>
                 </section>
 
-                <section className="grid w-full grid-cols-1 items-start gap-6 md:gap-8 lg:grid-cols-2 lg:items-center">
-                    <img
-                        src="/images/herobannerpic.jpg"
-                        alt="About Us Image"
-                        className="h-56 w-full rounded-2xl object-cover sm:h-72 md:h-80 lg:h-full"
-                    />
+                <section className="grid w-full grid-cols-1 items-stretch gap-8 md:gap-12 lg:grid-cols-2 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-200 fill-mode-both">
+                    <div className="relative group overflow-hidden rounded-3xl shadow-2xl transition-all duration-500 hover:shadow-color1/20">
+                        <img
+                            src="/images/fallback-event.jpg"
+                            alt="About Us Image"
+                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+                            <p className="text-white font-medium text-lg">Building a smarter, digital generation.</p>
+                        </div>
+                    </div>
 
-                    <WhatIsSumaksesSection text={bodyText} />
+                    <div className="flex flex-col justify-center items-center">
+                        <WhatIsSumaksesSection text={bodyText} />
+                    </div>
                 </section>
 
-                <section className="relative overflow-hidden rounded-3xl bg-color1/5 px-6 py-12 sm:px-12 sm:py-16">
+                <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-color1/5 to-color2/5 px-6 py-10 sm:px-12 sm:py-20 animate-in fade-in zoom-in-95 duration-1000 delay-300 fill-mode-both">
+                    {/* Decorative elements */}
                     <img
                         src="/images/what-we-are-solving.png"
                         alt="Background Decorative"
-                        className="absolute bottom-0 left-0 w-32 opacity-100 sm:w-25 md:w-50 lg:w-60"
+                        className="absolute -bottom-1 -left-5 w-40 sm:w-48 opacity-20 pointer-events-none"
                     />
-                    <div className="relative z-10 mx-auto max-w-4xl text-center">
-                        <h2 className="text-color1 mb-4 text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
-                            {footnoteTitle}
-                        </h2>
-                        <div className="mx-auto mb-6 h-1 w-20 rounded-full bg-color1/30" />
-                        <p className="text-sm leading-relaxed text-gray-700 sm:text-base md:text-lg lg:text-xl">
-                            {footnote}
-                        </p>
-                    </div>
-                    {/* Decorative elements */}
-                    <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-color1/10 blur-3xl" />
-                    <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-color2/10 blur-3xl" />
-                </section>
+                    <div className="absolute -right-20 -top-20 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-color1/10 blur-[60px] sm:blur-[100px]" />
+                    <div className="absolute -bottom-20 -right-20 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-color2/10 blur-[60px] sm:blur-[100px]" />
+                    
+                    <div className="relative z-10 grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-12 items-center">
+                        <div className="lg:col-span-3 text-left">
+                            <h2 className="text-color1 mb-4 sm:mb-6 text-2xl font-black tracking-tight sm:text-4xl md:text-5xl leading-tight">
+                                {footnoteTitle}
+                            </h2>
+                            <p className="text-sm leading-relaxed text-gray-700 sm:text-lg md:text-xl opacity-90">
+                                {footnote}
+                            </p>
+                        </div>
 
-
-                <section className="grid w-full grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-                    <div className="flex h-full flex-col gap-3 rounded-xl border border-gray-300 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6">
-                        <p className="text-base font-bold sm:text-lg">Our Focus Areas</p>
-                        <ul className="list-disc list-inside text-sm text-gray-600 sm:text-base lg:text-lg">
-                            {focusItems.map((item, i) => <li key={i}>{item}</li>)}
-                        </ul>
-                    </div>
-                    <div className="flex h-full flex-col gap-3 rounded-xl border border-gray-300 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6">
-                        <p className="text-base font-bold sm:text-lg">Our Approach</p>
-                        <ul className="list-disc list-inside text-sm text-gray-600 sm:text-base lg:text-lg">
-                            {approachItems.map((item, i) => <li key={i}>{item}</li>)}
-                        </ul>
-                    </div>
-                    <div className="flex h-full flex-col gap-3 rounded-xl border border-gray-300 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6 md:col-span-2 lg:col-span-1">
-                        <p className="text-base font-bold sm:text-lg">Our Impact</p>
-                        <ul className="list-disc list-inside text-sm text-gray-600 sm:text-base lg:text-lg">
-                            {impactItems.map((item, i) => <li key={i}>{item}</li>)}
-                        </ul>
+                        <div className="lg:col-span-2">
+                            <div className="flex flex-col gap-4 sm:gap-6 rounded-3xl bg-white p-6 sm:p-8 shadow-xl shadow-gray-200/50 border border-gray-100 lg:hover:-translate-y-2 transition-transform duration-500">
+                                <div className="flex flex-col sm:flex items-center justify-center sm:items-center gap-3">
+                                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-color2/10 flex items-center justify-center text-color2">
+                                        <Rocket className="w-5 h-5 sm:w-6 sm:h-6" />
+                                    </div>
+                                    <p className="text-xl sm:text-2xl text-center sm:text-start leading-tight font-black text-gray-900">Our Approach</p>
+                                </div>
+                                <ul className="pl-2 sm:pl-4 space-y-2 sm:space-y-4">
+                                    {approachItems.map((item, i) => (
+                                        <li key={i} className="flex items-start gap-3 text-gray-600">
+                                            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-color1 mt-1 flex-shrink-0" />
+                                            <span className="text-xs sm:text-base font-medium leading-snug">{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </section>
             </div>

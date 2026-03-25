@@ -15,11 +15,12 @@ type Props = {
 export default function EditModal({ program, onClose, onSave, onDelete }: Props) {
     const [title, setTitle] = useState(program.title)
     const [slug, setSlug] = useState(program.slug)
+    const [participantNum, setParticipantNum] = useState(program.participant_num || '')
     const [description, setDescription] = useState(program.description)
     const [image, setImage] = useState(program.image)
     const [location, setLocation] = useState(program.location)
     const [startDate, setStartDate] = useState(program.start_date.substring(0, 16))
-    const [endDate, setEndDate] = useState(program.end_date.substring(0, 16))
+    const [endDate, setEndDate] = useState(program.end_date ? program.end_date.substring(0, 16) : '')
     const [registrationLink, setRegistrationLink] = useState(program.registration_link)
     const [isRegistrationOpen, setIsRegistrationOpen] = useState(program.is_registration_open ?? true)
     const [statusOverride, setStatusOverride] = useState<'upcoming' | 'past' | ''>(program.status_override || '')
@@ -28,11 +29,14 @@ export default function EditModal({ program, onClose, onSave, onDelete }: Props)
     const [pickerOpen, setPickerOpen] = useState(false)
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [isDeleting, setIsDeleting] = useState(false)
+    const [isUploading, setIsUploading] = useState(false)
     const [error, setError] = useState<string | null>(null)
+    const fileInputRef = React.useRef<HTMLInputElement>(null)
 
     useEffect(() => {
         setTitle(program.title)
         setSlug(program.slug)
+        setParticipantNum(program.participant_num || '')
         setDescription(program.description)
         setImage(program.image)
         setLocation(program.location)
@@ -45,12 +49,33 @@ export default function EditModal({ program, onClose, onSave, onDelete }: Props)
         setError(null)
     }, [program])
 
+    const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0]
+        if (!file) return
+
+        setIsUploading(true)
+        setError(null)
+        try {
+            const { createClient } = await import('@repo/supabase/client')
+            const { uploadMedia } = await import('@/src/lib/db/media')
+            const supabase = createClient()
+            const { data, error: uploadErr } = await uploadMedia(supabase, file)
+            if (uploadErr) throw uploadErr
+            if (data?.url) setImage(data.url)
+        } catch (err: unknown) {
+            setError((err as Error).message || 'Failed to upload image.')
+        } finally {
+            setIsUploading(false)
+            if (fileInputRef.current) fileInputRef.current.value = ''
+        }
+    }
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         setError(null)
 
-        if (!title.trim() || !slug.trim() || !startDate || !endDate) {
-            setError('Title, slug, start date, and end date are required.')
+        if (!title.trim() || !slug.trim() || !startDate) {
+            setError('Title, slug, and start date are required.')
             return
         }
 
@@ -60,11 +85,12 @@ export default function EditModal({ program, onClose, onSave, onDelete }: Props)
                 ...program,
                 title: title.trim(),
                 slug: slug.trim(),
+                participant_num: participantNum === '' ? null : Number(participantNum),
                 description: description.trim(),
                 image: image.trim(),
                 location: location.trim(),
                 start_date: new Date(startDate).toISOString(),
-                end_date: new Date(endDate).toISOString(),
+                end_date: endDate ? new Date(endDate).toISOString() : null,
                 registration_link: isRegistrationOpen ? registrationLink.trim() : '',
                 is_registration_open: isRegistrationOpen,
                 status_override: statusOverride === '' ? null : statusOverride,
@@ -132,13 +158,13 @@ export default function EditModal({ program, onClose, onSave, onDelete }: Props)
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">Slug <span className="text-red-500">*</span></label>
+                                <label className="block text-sm font-medium text-gray-700 mb-1">Number of Participants</label>
                                 <input
-                                    type="text"
-                                    required
-                                    value={slug}
-                                    onChange={(e) => setSlug(e.target.value)}
+                                    type="number"
+                                    value={participantNum}
+                                    onChange={(e) => setParticipantNum(e.target.value)}
                                     className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow font-mono text-gray-600"
+                                    min="0"
                                 />
                             </div>
                         </div>
@@ -178,16 +204,44 @@ export default function EditModal({ program, onClose, onSave, onDelete }: Props)
                                     </div>
                                 )}
                                 <div className="flex-1 flex flex-col gap-2 justify-center h-24">
-                                    <button
-                                        type="button"
-                                        onClick={() => setPickerOpen(true)}
-                                        className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 transition-colors w-fit"
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                        </svg>
-                                        Select from Media
-                                    </button>
+                                    <div className="flex flex-wrap gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => setPickerOpen(true)}
+                                            className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 transition-colors w-fit"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                            </svg>
+                                            Select from Media
+                                        </button>
+                                        <input
+                                            type="file"
+                                            accept="image/*"
+                                            className="hidden"
+                                            ref={fileInputRef}
+                                            onChange={handleFileUpload}
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => fileInputRef.current?.click()}
+                                            disabled={isUploading}
+                                            className="inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 font-medium shadow-sm ring-1 ring-gray-300 ring-inset hover:bg-gray-100 transition-colors w-fit"
+                                        >
+                                            {isUploading ? (
+                                                <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                                </svg>
+                                            ) : (
+                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                                </svg>
+                                            )}
+                                            {isUploading ? 'Uploading...' : 'Upload from PC'}
+                                        </button>
+                                    </div>
+                                    <p className="text-xs text-gray-500">Pick an image from the media library or upload a new one from your computer.</p>
                                 </div>
                             </div>
                         </div>
@@ -204,10 +258,9 @@ export default function EditModal({ program, onClose, onSave, onDelete }: Props)
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700 mb-1">End Date & Time <span className="text-red-500">*</span></label>
+                                <label className="block text-sm font-medium text-gray-700 mb-1">End Date & Time</label>
                                 <input
                                     type="datetime-local"
-                                    required
                                     value={endDate}
                                     onChange={(e) => setEndDate(e.target.value)}
                                     className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"

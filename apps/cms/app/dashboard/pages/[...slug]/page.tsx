@@ -58,16 +58,6 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
                 { key: 'items', label: 'Items', type: 'list', placeholder: 'Digital Literacy Education\nOnline Safety & Security\n...' },
             ]
         },
-        {
-            key: 'approach', label: 'Our Approach (one per line)', fields: [
-                { key: 'items', label: 'Items', type: 'list', placeholder: 'Community-first programs\n...' },
-            ]
-        },
-        {
-            key: 'impact', label: 'Our Impact (one per line)', fields: [
-                { key: 'items', label: 'Items', type: 'list', placeholder: '500+ youth reached\n...' },
-            ]
-        },
     ],
     'about/mission-vision': [
         {

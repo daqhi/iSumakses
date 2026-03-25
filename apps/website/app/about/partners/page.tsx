@@ -46,6 +46,11 @@ export default async function Partners() {
                     </div>
                 )}
             </div>
+            <div>
+                <p className="text-center text-gray-500 text-sm">
+                    Interested in partnering with us? <a href="/contact" className="text-color1 hover:underline">Contact us</a> to explore collaboration opportunities.
+                </p>
+            </div>
         </div>
     );
 }

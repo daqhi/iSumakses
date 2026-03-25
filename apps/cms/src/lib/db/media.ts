@@ -17,14 +17,16 @@ export async function uploadMedia(supabase: SupabaseClient, file: File) {
 
     if (error) return { data, error }
 
-    const { error: dbError } = await supabase.from('media').insert({
+    const publicUrl = supabase.storage.from('media').getPublicUrl(data.path).data.publicUrl;
+
+    const { data: dbData, error: dbError } = await supabase.from('media').insert({
         name: file.name,
         path: data.path,
-        url: supabase.storage.from('media').getPublicUrl(data.path).data.publicUrl,
+        url: publicUrl,
         mime_type: file.type,
-    })
+    }).select().single()
 
-    return { data, error: dbError }
+    return { data: dbData, error: dbError }
 }
 
 export async function deleteMedia(supabase: SupabaseClient, id: string) {
