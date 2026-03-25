@@ -26,6 +26,10 @@ export const metadata: Metadata = {
   },
 };
 
+import { PostHogProvider } from "./components/PostHogProvider";
+import { PostHogPageView } from "./components/PostHogPageView";
+import { Suspense } from "react";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -36,7 +40,12 @@ export default function RootLayout({
       <body
         className={`${axiforma.className} ${axiforma.variable} antialiased`}
       >
-        {children}
+        <PostHogProvider>
+          <Suspense fallback={null}>
+            <PostHogPageView />
+          </Suspense>
+          {children}
+        </PostHogProvider>
       </body>
     </html>
   );
