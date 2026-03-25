@@ -21,7 +21,7 @@ export function UpcomingEventCard({
     registrationLink?: string;
 }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const fallbackSrc = "/images/financial-literacy.jpg";
+    const fallbackSrc = "/images/fallback-event.jpg";
     const src = imageSrc && imageSrc.trim() !== '' ? imageSrc : fallbackSrc;
 
     return (
