@@ -7,6 +7,11 @@ import { Program } from "@repo/supabase/types"
 // However, typically you'd use @repo/supabase/server. For now, since @repo/supabase/client is available and often works in Server Components if it doesn't use hooks, it's ok.
 // Alternatively, we just use a Server Component.
 
+export const metadata = {
+    title: "Upcoming Programs | iSumakses",
+    description: "Register for our upcoming programs and start your journey to becoming digitally smart and financially equipped.",
+};
+
 export const revalidate = 60; // Keep it fresh
 
 export default async function Upcoming() {

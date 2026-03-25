@@ -35,6 +35,7 @@ const ANIMATION_CONFIG = { SMOOTH_TAU: 0.25, MIN_COPIES: 2, COPY_HEADROOM: 2 };
  * @property {string} [className]
  * @property {import('react').CSSProperties} [style]
  * @property {boolean} [useCustomRender]
+ * @property {(item: LogoLoopItem) => void} [onItemClick]
  */
 
 const toCssLength = value => (typeof value === 'number' ? `${value}px` : (value ?? undefined));
@@ -165,7 +166,8 @@ export const LogoLoop = memo(
     renderItem,
     ariaLabel = 'Partner logos',
     className,
-    style
+    style,
+    onItemClick
   }) => {
     const containerRef = useRef(null);
     const trackRef = useRef(null);
@@ -295,11 +297,14 @@ export const LogoLoop = memo(
             aria-label={itemAriaLabel || 'logo link'}
             target="_blank"
             rel="noreferrer noopener"
+            onClick={() => onItemClick?.(item)}
           >
             {content}
           </a>
         ) : (
-          content
+          <div onClick={() => onItemClick?.(item)} style={{ cursor: onItemClick ? 'pointer' : 'default' }}>
+            {content}
+          </div>
         );
         return (
           <li className="logoloop__item" key={key} role="listitem">

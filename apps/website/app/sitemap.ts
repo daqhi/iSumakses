@@ -12,12 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 1,
         },
         {
-            url: `${siteUrl}/about`,
-            lastModified: now,
-            changeFrequency: 'monthly',
-            priority: 0.9,
-        },
-        {
             url: `${siteUrl}/about/overview`,
             lastModified: now,
             changeFrequency: 'monthly',
@@ -48,16 +42,46 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.7,
         },
         {
-            url: `${siteUrl}/programs`,
+            url: `${siteUrl}/programs/upcoming`,
             lastModified: now,
             changeFrequency: 'weekly',
             priority: 0.9,
         },
         {
+            url: `${siteUrl}/programs/past`,
+            lastModified: now,
+            changeFrequency: 'weekly',
+            priority: 0.7,
+        },
+        {
+            url: `${siteUrl}/get-involved/join-us`,
+            lastModified: now,
+            changeFrequency: 'monthly',
+            priority: 0.9,
+        },
+        {
+            url: `${siteUrl}/get-involved/volunteer`,
+            lastModified: now,
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
+            url: `${siteUrl}/get-involved/partner-with-us`,
+            lastModified: now,
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
+            url: `${siteUrl}/get-involved/book-us`,
+            lastModified: now,
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
             url: `${siteUrl}/contact`,
             lastModified: now,
             changeFrequency: 'yearly',
-            priority: 0.8,
+            priority: 0.6,
         },
     ]
 }

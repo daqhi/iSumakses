@@ -2,6 +2,11 @@ import { OfficersCard } from "@/app/components/officersCard";
 import { createClient } from "@repo/supabase/client";
 import { Officer } from "@repo/supabase/types"
 
+export const metadata = {
+    title: "Our Leadership Team | iSumakses",
+    description: "Meet the dedicated individuals leading i-SUMAKSES towards our vision of empowered Filipino youth in the digital age.",
+}
+
 export const revalidate = 60; // Keep it fresh
 
 export default async function Officers() {

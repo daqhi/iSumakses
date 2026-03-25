@@ -2,6 +2,11 @@ import { PartnersCard } from "@/app/components/partnersCard";
 import { createClient } from "@repo/supabase/client";
 import { Partner } from "@repo/supabase/types"
 
+export const metadata = {
+    title: "Our Partners & Affiliations | iSumakses",
+    description: "We collaborate with leading organizations like DICT, Huawei, and ITU to amplify our impact on Filipino youth digital literacy.",
+}
+
 export const revalidate = 60; // Keep it fresh
 
 export default async function Partners() {

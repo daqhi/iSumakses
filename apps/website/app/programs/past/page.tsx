@@ -2,6 +2,11 @@ import { PastEventCard } from "@/app/components/pastEventCard"
 import { createClient } from "@repo/supabase/client"
 import { Program } from "@repo/supabase/types"
 
+export const metadata = {
+    title: "Previous Programs | iSumakses",
+    description: "Explore our past events and programs that have empowered youth to be digitally and financially savvy.",
+};
+
 export const revalidate = 60; // Keep it fresh
 
 export default async function Past() {

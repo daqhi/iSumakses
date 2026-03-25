@@ -1,15 +1,23 @@
 {
     "name": "iSumakses - Empowering Youth Digitally and Financially",
     "short_name": "iSumakses",
-    "description": "Empowering youth to become digitally smart and financially equipped — from practicing safe online habits to saving their first peso and sparking change in their communities.",
+    "description": "Empowering Filipino youth to be digitally smart and financially equipped.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#ffffff",
-    "theme_color": "#171717",
+    "theme_color": "#03B54C",
+    "orientation": "portrait",
+    "scope": "/",
     "icons": [
         {
             "src": "/branding/LOGO.png",
-            "sizes": "any",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/branding/LOGO.png",
+            "sizes": "512x512",
             "type": "image/png"
         }
     ]
