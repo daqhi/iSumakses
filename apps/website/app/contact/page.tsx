@@ -85,22 +85,6 @@ export default async function ContactPage() {
                             </span>
                         </div>
                     </div>
-
-                    <div className="mt-4 flex flex-col gap-3 rounded-xl bg-color2/5 p-4 sm:mt-5 sm:gap-4 sm:p-5 md:p-6">
-                        <h1 className="text-base font-semibold sm:text-lg">Office Hours</h1>
-                        <div className="flex justify-between gap-3 text-xs text-maingray sm:text-sm md:text-base">
-                            <p>Monday - Friday</p>
-                            <p>9:00 AM - 5:00 PM</p>
-                        </div>
-                        <div className="flex justify-between gap-3 text-xs text-maingray sm:text-sm md:text-base">
-                            <p>Saturday</p>
-                            <p>10:00 AM - 2:00 PM</p>
-                        </div>
-                        <div className="flex justify-between gap-3 text-xs text-maingray sm:text-sm md:text-base">
-                            <p>Sunday</p>
-                            <p>Closed</p>
-                        </div>
-                    </div>
                 </section>
 
                 <section className="w-full">

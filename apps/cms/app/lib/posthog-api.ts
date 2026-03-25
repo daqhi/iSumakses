@@ -22,6 +22,11 @@ export interface PostHogBreakdownResponse {
 }
 
 async function runHogQLQuery(query: string) {
+  if (!POSTHOG_API_KEY || !PROJECT_ID) {
+    console.warn('PostHog API key or Project ID missing, skipping query');
+    return { results: [] };
+  }
+
   const response = await fetch(`${BASE_URL}/${PROJECT_ID}/query/`, {
     method: 'POST',
     headers: {

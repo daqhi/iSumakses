@@ -82,12 +82,12 @@ export function Navbar() {
     };
 
     const getLinkClassName = (path: string, isActive: boolean, mobile = false) => {
-        const isCallToAction = path === '/get-involved/join-us';
+        const isCallToAction = path === '/get-involved/volunteer';
 
         if (isCallToAction) {
-            return `flex items-center justify-center px-4 py-1 rounded-full font-semibold text-white 
-                bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
-                transition-colors duration-200 ${mobile ? 'w-full text-sm' : ''}`;
+            return `flex items-center justify-center px-4 py-1.5 rounded-full font-bold text-white 
+                bg-blue-500 hover:bg-blue-600 shadow-md shadow-blue-500/20 active:scale-95
+                transition-all duration-200 ${mobile ? 'w-full text-sm' : ''}`;
         }
 
         return `px-4 py-2 text-sm font-medium rounded-full transition-all duration-200

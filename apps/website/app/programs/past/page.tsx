@@ -26,7 +26,10 @@ export default async function Past() {
     const pastEvents = (events as unknown as Program[] || []).filter((e) => {
         if (e.status_override === 'past') return true;
         if (e.status_override === 'upcoming') return false;
-        return (e.end_date || '') < now;
+        
+        // If no end_date, use start_date for comparison
+        const statusDate = e.end_date || e.start_date;
+        return statusDate < now;
     });
 
     return (
@@ -59,6 +62,7 @@ export default async function Past() {
                                 imageSrc={event.image}
                                 date={dateStr}
                                 location={event.location || 'Online'}
+                                participant={event.participant_num !== null ? `${event.participant_num} participants` : 'Participant number not specified'}
                             />
                         )
                     })

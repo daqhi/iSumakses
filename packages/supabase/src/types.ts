@@ -45,12 +45,13 @@ export interface Partner {
 export interface Program {
     id: string
     slug: string
+    participant_num: number | null
     title: string
     description: string
     image: string
     location: string
     start_date: string
-    end_date: string
+    end_date: string | null
     registration_link: string
     is_registration_open?: boolean
     status_override: 'upcoming' | 'past' | null
