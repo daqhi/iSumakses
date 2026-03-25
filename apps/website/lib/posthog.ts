@@ -1,14 +1,6 @@
-import { PostHog } from 'posthog-node'
+import posthog from 'posthog-js'
 
-let posthogClient: PostHog | null = null
-
-export function getPostHogClient(): PostHog {
-  if (!posthogClient) {
-    posthogClient = new PostHog(process.env.POSTHOG_KEY!, {
-      host: process.env.POSTHOG_HOST,
-      flushAt: 1,
-      flushInterval: 0,
-    })
-  }
-  return posthogClient
-}
+posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN!, {
+  api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+  defaults: '2026-01-30'
+})
