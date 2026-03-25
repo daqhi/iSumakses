@@ -44,11 +44,6 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
             ]
         },
         {
-            key: 'body_b', label: 'Body Paragraph 2', fields: [
-                { key: 'text', label: 'Text', type: 'textarea', placeholder: 'Second paragraph of the body text...' },
-            ]
-        },
-        {
             key: 'focus_areas', label: 'Our Focus Areas (one per line)', fields: [
                 { key: 'items', label: 'Items', type: 'list', placeholder: 'Digital Literacy Education\nOnline Safety & Security\n...' },
             ]
@@ -76,7 +71,7 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
             ]
         },
         {
-            key: 'mission_achieve', label: 'We Achieve This By (one per line)', fields: [
+            key: 'mission_achieve', label: 'Our Core Goals', fields: [
                 { key: 'items', label: 'Items', type: 'list', placeholder: 'Promoting safe digital behavior\n...' },
             ]
         },
@@ -504,8 +499,7 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
                                             />
                                         )}
                                         {field.type === 'list' && (
-                                            <div>
-                                                <p className="text-[10px] text-gray-400 mb-1">One item per line</p>
+                                            <div>   
                                                 <textarea
                                                     value={getFieldValue(section.key, field.key)}
                                                     onChange={e => updateField(section.key, field.key, e.target.value)}

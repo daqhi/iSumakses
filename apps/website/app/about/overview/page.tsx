@@ -22,8 +22,7 @@ export default async function Overview() {
 
     const heading = content.heading?.text ?? 'About i-SUMAKSES'
     const subheading = content.subheading?.text ?? 'Transforming lives through digital literacy and financial education since 2025'
-    const bodyA = content.body_a?.text ?? 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.'
-    const bodyB = content.body_b?.text ?? 'Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis.'
+    const bodyText = content.body_a?.text ?? 'Nothing to see here...yet!'
     const focusItems: string[] = content.focus_areas?.items ?? ['Digital Literacy Education', 'Online Safety & Security', 'Financial Management', 'Youth Leadership', 'Community Development']
     const approachItems: string[] = content.approach?.items ?? ['Community-first programs', 'Hands-on workshops', 'Industry partnerships', 'Inclusive learning', 'Peer mentorship']
     const impactItems: string[] = content.impact?.items ?? ['500+ youth reached', '20+ programs completed', '10+ partner organizations', '5 years of impact', 'Nationwide presence']
@@ -37,16 +36,33 @@ export default async function Overview() {
                 </section>
 
                 <section className="grid w-full grid-cols-1 items-start gap-6 md:gap-8 lg:grid-cols-2 lg:items-center">
-                    <div className="relative h-56 w-full sm:h-72 md:h-80 lg:h-[400px]">
-                        <NextImage
-                            src="/images/herobannerpic.jpg"
-                            alt="About Us Image"
-                            fill
-                            className="rounded-2xl object-cover shadow-lg"
-                        />
-                    </div>
+                    <img
+                        src="/images/herobannerpic.jpg"
+                        alt="About Us Image"
+                        className="h-56 w-full rounded-2xl object-cover sm:h-72 md:h-80 lg:h-full"
+                    />
+                    
+                    <WhatIsSumaksesSection text={bodyText}  />
+                </section>
 
-                    <WhatIsSumaksesSection bodyA={bodyA} bodyB={bodyB} />
+                <section className="relative overflow-hidden rounded-3xl bg-color1/5 px-6 py-12 sm:px-12 sm:py-16">
+                    <img 
+                        src="/images/what-we-are-solving.png" 
+                        alt="Background Decorative" 
+                        className="absolute bottom-0 left-0 w-32 opacity-100 sm:w-25 md:w-50 lg:w-60"
+                    />
+                    <div className="relative z-10 mx-auto max-w-4xl text-center">
+                        <h2 className="text-color1 mb-4 text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+                            WHAT WE'RE SOLVING
+                        </h2>
+                        <div className="mx-auto mb-6 h-1 w-20 rounded-full bg-color1/30" />
+                        <p className="text-sm leading-relaxed text-gray-700 sm:text-base md:text-lg lg:text-xl">
+                            Today’s youth are highly active in the digital space, yet many lack the awareness to navigate online risks and financial decisions safely. Online scam cases in the Philippines continue to rise, while the growing use of digital payments and platforms makes individuals more vulnerable to fraud and poor financial habits.
+                        </p>
+                    </div>
+                    {/* Decorative elements */}
+                    <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-color1/10 blur-3xl" />
+                    <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-color2/10 blur-3xl" />
                 </section>
 
 

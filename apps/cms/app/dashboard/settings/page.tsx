@@ -23,10 +23,11 @@ export default function SettingsPage() {
         tiktok: ''
     })
     const [stats, setStats] = useState({
-        youth_empowered: 2400,
-        programs_conducted: 25,
-        communities_reached: 10,
-        partners: 10
+        online_reach: 338000,
+        socmed_followers: 1600,
+        youth_empowered: 400,
+        programs_conducted: 12,
+        schools_reached: 12,
     })
     const [footer, setFooter] = useState({
         tagline: '',
@@ -66,10 +67,11 @@ export default function SettingsPage() {
             if (statsData && isMounted) {
                 const val = statsData.value as Record<string, number>;
                 setStats({
-                    youth_empowered: val.youth_empowered || 0,
-                    programs_conducted: val.programs_conducted || 0,
-                    communities_reached: val.communities_reached || 0,
-                    partners: val.partners || 0
+                    online_reach: statsData.value.online_reach || 0,
+                    socmed_followers: statsData.value.socmed_followers || 0,
+                    youth_empowered: statsData.value.youth_empowered || 0,
+                    programs_conducted: statsData.value.programs_conducted || 0,
+                    schools_reached: statsData.value.schools_reached || 0
                 })
             }
 
@@ -233,11 +235,29 @@ export default function SettingsPage() {
                         <div className="p-6 space-y-5">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Online Reach Through Digital Awareness Campaigns</label>
+                                    <input
+                                        type="number"
+                                        value={stats.online_reach}
+                                        onChange={(e) => setStats({...stats, online_reach: parseInt(e.target.value) || 0})}
+                                        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Social Media Followers</label>
+                                    <input
+                                        type="number"
+                                        value={stats.socmed_followers}
+                                        onChange={(e) => setStats({...stats, socmed_followers: parseInt(e.target.value) || 0})}
+                                        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
+                                    />
+                                </div>
+                                <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-1">Youth Empowered</label>
                                     <input
                                         type="number"
                                         value={stats.youth_empowered}
-                                        onChange={(e) => setStats({ ...stats, youth_empowered: parseInt(e.target.value) || 0 })}
+                                        onChange={(e) => setStats({...stats, youth_empowered: parseInt(e.target.value) || 0})}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                     />
                                 </div>
@@ -246,28 +266,20 @@ export default function SettingsPage() {
                                     <input
                                         type="number"
                                         value={stats.programs_conducted}
-                                        onChange={(e) => setStats({ ...stats, programs_conducted: parseInt(e.target.value) || 0 })}
+                                        onChange={(e) => setStats({...stats, programs_conducted: parseInt(e.target.value) || 0})}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Communities Reached</label>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Schools Reached</label>
                                     <input
                                         type="number"
-                                        value={stats.communities_reached}
-                                        onChange={(e) => setStats({ ...stats, communities_reached: parseInt(e.target.value) || 0 })}
+                                        value={stats.schools_reached}
+                                        onChange={(e) => setStats({...stats, schools_reached: parseInt(e.target.value) || 0})}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                     />
                                 </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Partner Organizations</label>
-                                    <input
-                                        type="number"
-                                        value={stats.partners}
-                                        onChange={(e) => setStats({ ...stats, partners: parseInt(e.target.value) || 0 })}
-                                        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
-                                    />
-                                </div>
+                            
                             </div>
                         </div>
                     </div>

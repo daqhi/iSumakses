@@ -34,12 +34,12 @@ export default async function PagesPage() {
         <div className="space-y-6 mr-4">
             <div className="flex items-center justify-between">
                 <Header title="Pages" description="Manage your website pages here." />
-                <Link
+                {/* <Link
                     href="/dashboard/pages/new"
                     className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors shadow-sm"
                 >
                     Add Page
-                </Link>
+                </Link> */}
             </div>
 
             {error && (

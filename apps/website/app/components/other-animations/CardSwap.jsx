@@ -27,14 +27,14 @@ const placeNow = (el, slot, skew) =>
   });
 
 const CardSwap = ({
-  width = 600,
-  height = 400,
+  width = 500,
+  height = 300,
   cardDistance = 60,
   verticalDistance = 70,
   delay = 5000,
   pauseOnHover = false,
   onCardClick,
-  skewAmount = 6,
+  skewAmount = 3,
   easing = 'elastic',
   children
 }) => {
