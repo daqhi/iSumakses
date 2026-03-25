@@ -19,6 +19,14 @@ export const metadata: Metadata = {
     default: "iSumakses CMS",
     template: "%s | iSumakses CMS",
   },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/branding/LOGO.png" },
+    ],
+    apple: "/branding/LOGO.png",
+  },
+
   description: "Content management system for iSumakses",
   robots: {
     index: false,
@@ -26,9 +34,6 @@ export const metadata: Metadata = {
   },
 };
 
-import { PostHogProvider } from "./components/PostHogProvider";
-import { PostHogPageView } from "./components/PostHogPageView";
-import { Suspense } from "react";
 
 export default function RootLayout({
   children,
@@ -40,12 +45,7 @@ export default function RootLayout({
       <body
         className={`${axiforma.className} ${axiforma.variable} antialiased`}
       >
-        <PostHogProvider>
-          <Suspense fallback={null}>
-            <PostHogPageView />
-          </Suspense>
-          {children}
-        </PostHogProvider>
+        {children}
       </body>
     </html>
   );

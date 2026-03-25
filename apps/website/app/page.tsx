@@ -4,6 +4,7 @@ import { createClient } from "@repo/supabase/client";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { usePostHog } from 'posthog-js/react'
 import NextImage from "next/image";
 import Grainient from "./components/other-animations/Grainient.jsx";
 import CardSwap, { Card } from "./components/other-animations/CardSwap.jsx";
@@ -26,39 +27,32 @@ export default function Home() {
 
 function HeroBanner() {
   const router = useRouter();
+  const posthog = usePostHog();
   const [cardSize, setCardSize] = useState({ width: 600, height: 380 });
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    const updateCardSize = () => {
-      // const isDesktopView = window.innerWidth >= 768;
+    const updateSize = () => {
+      setIsDesktop(window.innerWidth >= 1024);
 
       if (window.innerWidth >= 1536) {
         setCardSize({ width: 680, height: 440 });
         return;
       }
-
       if (window.innerWidth >= 1280) {
         setCardSize({ width: 620, height: 400 });
         return;
       }
-
       if (window.innerWidth >= 1024) {
         setCardSize({ width: 560, height: 360 });
         return;
       }
-
-      if (window.innerWidth >= 768) {
-        setCardSize({ width: 500, height: 320 });
-        return;
-      }
-
       setCardSize({ width: 500, height: 320 });
     };
-    
-    updateCardSize();
-    window.addEventListener("resize", updateCardSize);
 
-    return () => window.removeEventListener("resize", updateCardSize);
+    updateSize();
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
   }, []);
 
   return (
@@ -99,16 +93,22 @@ function HeroBanner() {
         </p>
 
         <div className="flex flex-wrap text-sm lg:text-base pt-5 gap-3 sm:gap-4 delay-300 animate-in fade-in slide-in-from-bottom-4 duration-1000 fill-mode-forwards">
-          <button 
+          <button
             className="bg-white text-color3 font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:bg-gray-100 transition duration-300"
-            onClick={() => router.push('/get-involved/join-us')}
+            onClick={() => {
+              posthog.capture('hero_join_movement_clicked')
+              router.push('/get-involved/join-us')
+            }}
           >
             Join the Movement
             <ArrowRight className="ml-2 inline h-5" strokeWidth={"2.5px"} />
           </button>
           <button
             className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl backdrop-blur-md hover:bg-[#ffffff33] hover:shadow-md transition duration-300"
-            onClick={() => router.push('/programs/upcoming')}
+            onClick={() => {
+              posthog.capture('hero_explore_programs_clicked')
+              router.push('/programs/upcoming')
+            }}
           >
             Explore Programs
           </button>
@@ -146,10 +146,10 @@ function HeroBanner() {
                 <img src="/images/community.jpg" alt="Hero Image" className="h-full w-full object-cover object-center" />
               </Card>
             </CardSwap>
-          </div>
-        </div >
-      </div >
-    </div >
+          )}
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -190,14 +190,14 @@ function Stats() {
     const fetchStats = async () => {
       const supabase = createClient();
       const { data } = await supabase.from('site_settings').select('value').eq('key', 'stats').single();
-      const value = data?.value as { youth_empowered?: number; programs_conducted?: number; communities_reached?: number; partners?: number } | null;
+      const value = data?.value as { online_reach?: number; socmed_followers?: number; schools_reached?: number; youth_empowered?: number; programs_conducted?: number; communities_reached?: number; partners?: number } | null;
       if (value) {
         setStats([
-          { label: "Online Reach Through Digital Awareness Campaigns", value: data.value.online_reached      || 338000, suffix: "+" },
-          { label: "Social Media Followers",  value: data.value.socmed_followers   || 1600,   suffix: "+" },
-          { label: "Youth Empowered Through Face-to-Face Learning", value: data.value.youth_empowered  || 400,   suffix: "+" },
-          { label: "Workshops and Community Engagements Conducted", value: data.value.programs_conducted || 12, suffix: "+" },
-          { label: "Schools Reached Across Iligan City", value: data.value.schools_reached || 12, suffix: "+" },
+          { label: "Online Reach Through Digital Awareness Campaigns", value: value.online_reach || 338000, suffix: "+" },
+          { label: "Social Media Followers", value: value.socmed_followers || 1600, suffix: "+" },
+          { label: "Youth Empowered Through Face-to-Face Learning", value: value.youth_empowered || 400, suffix: "+" },
+          { label: "Workshops and Community Engagements Conducted", value: value.programs_conducted || 12, suffix: "+" },
+          { label: "Schools Reached Across Iligan City", value: value.schools_reached || 12, suffix: "+" },
         ]);
       }
     };
@@ -211,7 +211,7 @@ function Stats() {
           <div className="sm:space-y-4">
             <h1 className="font-bold text-center lg:text-start ">Our IMPACT</h1>
             <h1 className="text-2xl font-black text-[#5CC860] md:text-5xl text-center lg:text-left leading-none">
-              Building Sakses <br className="hidden lg:block"/> Across Communities
+              Building Sakses <br className="hidden lg:block" /> Across Communities
             </h1>
           </div>
         </div>
@@ -255,6 +255,7 @@ function Stats() {
 
 // TO FIXX: ui and content
 function WhatWeDo() {
+  const posthog = usePostHog();
   const [cardSize, setCardSize] = useState({ height: "280px", width: "200px" });
   const [activeSlide, setActiveSlide] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
@@ -324,11 +325,15 @@ function WhatWeDo() {
   }, []);
 
   const goToPrevious = () => {
-    setActiveSlide((prev) => (prev === 0 ? cards.length - 1 : prev - 1));
+    const newSlide = activeSlide === 0 ? cards.length - 1 : activeSlide - 1;
+    posthog.capture('wwd_carousel_navigated', { direction: 'prev', slide_index: newSlide });
+    setActiveSlide(newSlide);
   };
 
   const goToNext = () => {
-    setActiveSlide((prev) => (prev === cards.length - 1 ? 0 : prev + 1));
+    const newSlide = activeSlide === cards.length - 1 ? 0 : activeSlide + 1;
+    posthog.capture('wwd_carousel_navigated', { direction: 'next', slide_index: newSlide });
+    setActiveSlide(newSlide);
   };
 
   const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
@@ -357,11 +362,13 @@ function WhatWeDo() {
   return (
     <div ref={sectionRef} className="relative overflow-hidden bg-gray-100 pb-12">
       <img src='/images/bg-img-2.jpg' alt="Background Pattern" className="pointer-events-none absolute right-0 top-0 object-cover opacity-20 sm:h-190 sm:w-screen md:h-140" />
-      
+
       <div className={`transition-all duration-1000 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
         <img src='/branding/LOGO.png' alt="iSumakses Logo" className="relative z-10 mx-auto h-28 w-auto sm:h-40 md:h-50" />
         <h2 className="relative z-10 px-4 text-color1 text-center text-2xl font-extrabold sm:text-6xl">THE 3 PILLARS</h2>
         <p className="relative z-10 mx-auto mt-2 max-w-2xl text-sm px-4 text-center text-gray-500 sm:text-xl"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
+        <h2 className="relative z-10 px-4 text-center text-2xl font-extrabold sm:text-4xl mt-6 uppercase">What We Do</h2>
+        <p className="relative z-10 mx-auto mt-2 max-w-2xl text-sm px-4 text-center text-gray-500 sm:text-xl">With i-SUMAKSES, Learning happens offline and face-to-face.</p>
       </div>
 
       {/* Mobile Carousel */}
@@ -396,59 +403,32 @@ function WhatWeDo() {
           <div className="flex justify-center items-center gap-4 mt-8">
             <button
               onClick={goToPrevious}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+              className="bg-color1 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
               aria-label="Previous slide"
             >
-              <TiltedCard
-                imageSrc={cards[activeSlide].src}
-                altText={cards[activeSlide].alt}
-                containerHeight={cardSize.height}
-                containerWidth={cardSize.width}
-                imageHeight={cardSize.height}
-                imageWidth={cardSize.width}
-                rotateAmplitude={7}
-                scaleOnHover={1.05}
-                showMobileWarning={false}
-                showTooltip={false}
-                displayOverlayContent={false}
-                overlayContent={
-                  <p className="tilted-card-demo-text">
-                    {cards[activeSlide].title}
-                  </p>
-                }
-              />
+              ←
+            </button>
+
+            <div className="flex gap-2">
+              {cards.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setActiveSlide(index)}
+                  className={`h-2 w-2 rounded-full transition-all duration-300 ${index === activeSlide ? "bg-color1 w-8" : "bg-gray-300"
+                    }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
             </div>
 
-            {/* Carousel Controls */}
-            <div className="flex justify-center items-center gap-4 mt-8">
-              <button
-                onClick={goToPrevious}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
-                aria-label="Previous slide"
-              >
-                ←
-              </button>
-
-              <div className="flex gap-2">
-                {cards.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setActiveSlide(index)}
-                    className={`h-2 w-2 rounded-full transition-all duration-300 ${index === activeSlide ? "bg-blue-600 w-8" : "bg-gray-300"
-                      }`}
-                    aria-label={`Go to slide ${index + 1}`}
-                  />
-                ))}
-              </div>
-
-              <button
-                onClick={goToNext}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
-                aria-label="Next slide"
-              >
-                →
-              </button>
-            </div>
+            <button
+              onClick={goToNext}
+              className="bg-color1 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+              aria-label="Next slide"
+            >
+              →
+            </button>
+          </div>
 
           <p className="text-center text-sm text-gray-500 mt-4">
             {activeSlide + 1} / {cards.length}
@@ -495,6 +475,7 @@ const imageLogos = [
 
 function Question() {
   const router = useRouter();
+  const posthog = usePostHog();
   return (
     <div className="bg-gradient-to-r from-color1 to-color2 py-10">
       <div style={{ height: '140px', position: 'relative', overflow: 'hidden' }}>
@@ -510,12 +491,13 @@ function Question() {
           fadeOut={false}
           fadeOutColor="#ffffff"
           ariaLabel="Technology partners"
+          onItemClick={(item) => posthog.capture('partner_logo_clicked', { partner_name: item.alt, target_url: item.href })}
         />
       </div>
 
 
       <div className="px-4 text-white sm:px-8">
-        <h1 className="text-center text-3xl font-bold sm:text-4xl">Ready to make a difference?</h1>
+        <h2 className="text-center text-3xl font-bold sm:text-4xl">Ready to make a difference?</h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-tight sm:text-lg">
           Join us in empowering youth and transforming communities across the Philippines.
           Step by step, we build a generation that is{' '}
@@ -526,13 +508,19 @@ function Question() {
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
           <button
             className="bg-white/90 text-color1 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
-            onClick={() => router.push('/get-involved/join-us')}
+            onClick={() => {
+              posthog.capture('section_join_us_clicked')
+              router.push('/get-involved/join-us')
+            }}
           >
             Join Us
           </button>
           <button
             className="bg-white/90 text-color3 font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition duration-300"
-            onClick={() => router.push('/get-involved/contact-us')}
+            onClick={() => {
+              posthog.capture('section_contact_us_clicked')
+              router.push('/get-involved/contact-us')
+            }}
           >
             Let's Collaborate
           </button>

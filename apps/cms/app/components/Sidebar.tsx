@@ -72,6 +72,7 @@ export default function Sidebar() {
                 <SidebarItemGroup
                     label="Site"
                     items={[
+                        { label: 'Form URLS', href: '/dashboard/forms', icon: <Mail size={ICON_SIZE} /> },
                         { label: 'FAQ', href: '/dashboard/contact', icon: <Mail size={ICON_SIZE} /> },
                     ]}
                 />

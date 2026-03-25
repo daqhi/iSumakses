@@ -16,56 +16,52 @@ export default function GetInvolvedLayout({
         //TO FIX: add hover animation to the nav links, and make the active link more visually distinct
         <main className="min-h-screen bg-white px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
             <div className="mx-auto flex w-full max-w-7xl flex-col items-center">
-            <MiniGetInvolvedLayout />
-            <div className="w-full max-w-5xl pb-8 sm:py-2">
-                <nav className="grid w-full grid-cols-1 gap-2 rounded-2xl bg-gradient-to-r from-color1 to-color2 p-2 text-white sm:grid-cols-2 sm:rounded-2xl md:flex md:flex-row md:gap-1 md:px-3 md:py-2 lg:rounded-full">
-                    <Link
-                        key="/get-involved/volunteer"
-                        href="/get-involved/volunteer"
-                        className={`flex-1 basis-0 rounded-full px-3 py-2 text-center text-sm transition-all hover:bg-white/80 hover:text-color2 sm:text-base md:px-4 md:py-1 md:text-base lg:px-5 lg:text-lg ${
-                            pathname === '/get-involved/volunteer' ? 'bg-white font-semibold text-color2 shadow-sm' : 'text-white'
-                        }`}
-                    >
-                       Volunteer
-                    </Link>
-                    <Link
-                        key="/get-involved/partner-with-us"
-                        href="/get-involved/partner-with-us"
-                        className={`flex-1 basis-0 rounded-full px-3 py-2 text-center text-sm transition-all hover:bg-white/80 hover:text-color2 sm:text-base md:px-4 md:py-1 md:text-base lg:px-5 lg:text-lg ${
-                            pathname === '/get-involved/partner-with-us' ? 'bg-white font-semibold text-color2 shadow-sm' : 'text-white'
-                        }`}
-                    >
-                        Collaborate with Us
-                    </Link>
-                    <Link
-                        key="/get-involved/book-us"
-                        href="/get-involved/book-us"
-                        className={`flex-1 basis-0 rounded-full px-3 py-2 text-center text-sm transition-all hover:bg-white/80 hover:text-color2 sm:text-base md:px-4 md:py-1 md:text-base lg:px-5 lg:text-lg ${
-                            pathname === '/get-involved/book-us' ? 'bg-white font-semibold text-color2 shadow-sm' : 'text-white'
-                        }`}
-                    >
-                        Invite Us
-                    </Link>
-                    <Link
-                        key="/get-involved/partner-with-us"
-                        href="/get-involved/partner-with-us"
-                        className={`flex-1 basis-0 rounded-full px-3 py-2 text-center text-sm transition-all hover:bg-white/80 hover:text-color2 sm:text-base md:px-4 md:py-1 md:text-base lg:px-5 lg:text-lg ${
-                            pathname === '/get-involved/partner-with-us' ? 'bg-white font-semibold text-color2 shadow-sm' : 'text-white'
-                        }`}
-                    >
-                        Support Us
-                    </Link>
-                </nav>
-            </div>
+                <MiniGetInvolvedLayout />
+                <div className="w-full max-w-5xl pb-8 sm:py-2">
+                    <nav className="grid w-full grid-cols-1 gap-2 rounded-2xl bg-gradient-to-r from-color1 to-color2 p-2 text-white sm:grid-cols-2 sm:rounded-2xl md:flex md:flex-row md:gap-1 md:px-3 md:py-2 lg:rounded-full">
+                        <Link
+                            key="/get-involved/volunteer"
+                            href="/get-involved/volunteer"
+                            className={`flex-1 basis-0 rounded-full px-3 py-2 text-center text-sm transition-all hover:bg-white/80 hover:text-color2 sm:text-base md:px-4 md:py-1 md:text-base lg:px-5 lg:text-lg ${pathname === '/get-involved/volunteer' ? 'bg-white font-semibold text-color2 shadow-sm' : 'text-white'
+                                }`}
+                        >
+                            Volunteer
+                        </Link>
+                        <Link
+                            key="/get-involved/partner-with-us"
+                            href="/get-involved/partner-with-us"
+                            className={`flex-1 basis-0 rounded-full px-3 py-2 text-center text-sm transition-all hover:bg-white/80 hover:text-color2 sm:text-base md:px-4 md:py-1 md:text-base lg:px-5 lg:text-lg ${pathname === '/get-involved/partner-with-us' ? 'bg-white font-semibold text-color2 shadow-sm' : 'text-white'
+                                }`}
+                        >
+                            Collaborate with Us
+                        </Link>
+                        <Link
+                            key="/get-involved/invite-us"
+                            href="/get-involved/invite-us"
+                            className={`flex-1 basis-0 rounded-full px-3 py-2 text-center text-sm transition-all hover:bg-white/80 hover:text-color2 sm:text-base md:px-4 md:py-1 md:text-base lg:px-5 lg:text-lg ${pathname === '/get-involved/invite-us' ? 'bg-white font-semibold text-color2 shadow-sm' : 'text-white'
+                                }`}
+                        >
+                            Invite Us
+                        </Link>
+                        <Link
+                            key="/get-involved/support-us"
+                            href="/get-involved/support-us"
+                            className={`flex-1 basis-0 rounded-full px-3 py-2 text-center text-sm transition-all hover:bg-white/80 hover:text-color2 sm:text-base md:px-4 md:py-1 md:text-base lg:px-5 lg:text-lg ${pathname === '/get-involved/support-us' ? 'bg-white font-semibold text-color2 shadow-sm' : 'text-white'
+                                }`}
+                        >
+                            Support Us
+                        </Link>
+                    </nav>
+                </div>
 
-            {children}
+                {children}
             </div>
         </main>
     );
 }
 
 
-function MiniGetInvolvedLayout (){
+function MiniGetInvolvedLayout() {
     return (
         <div className="w-full">
             <h1 className="text-center text-4xl font-bold text-color2 sm:text-5xl lg:text-6xl">Get Involved</h1>

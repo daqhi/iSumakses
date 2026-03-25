@@ -44,6 +44,16 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
             ]
         },
         {
+            key: 'footnote_title', label: 'Footnote Title', fields: [
+                { key: 'text', label: 'Text', type: 'text', placeholder: 'Footnote title...' },
+            ]
+        },
+        {
+            key: 'footnote', label: 'Footnote Body', fields: [
+                { key: 'text', label: 'Text', type: 'textarea', placeholder: 'Footnote text...' },
+            ]
+        },
+        {
             key: 'focus_areas', label: 'Our Focus Areas (one per line)', fields: [
                 { key: 'items', label: 'Items', type: 'list', placeholder: 'Digital Literacy Education\nOnline Safety & Security\n...' },
             ]
@@ -75,31 +85,6 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
                 { key: 'items', label: 'Items', type: 'list', placeholder: 'Promoting safe digital behavior\n...' },
             ]
         },
-    ],
-    'get-involved/join-us': [
-        {
-            key: 'header', label: 'Header Section', fields: [
-                { key: 'heading', label: 'Heading', type: 'text', placeholder: 'Become a Member' },
-                { key: 'subheading', label: 'Subheading', type: 'textarea', placeholder: 'Membership is free and open to all...' },
-            ]
-        },
-        {
-            key: 'benefits', label: 'Member Benefits', fields: [
-                { key: 'title', label: 'Section Title', type: 'text', placeholder: 'Member Benefits' },
-                { key: 'items', label: 'Benefits (one per line)', type: 'list', placeholder: 'Free access to all workshops\nPriority registration...' },
-            ]
-        },
-        {
-            key: 'requirements', label: 'Membership Requirements', fields: [
-                { key: 'title', label: 'Section Title', type: 'text', placeholder: 'Membership Requirements' },
-                { key: 'items', label: 'Requirements (one per line)', type: 'list', placeholder: 'Filipino youth aged 15-30\nPassion for learning...' },
-            ]
-        },
-        {
-            key: 'form', label: 'Form Section', fields: [
-                { key: 'title', label: 'Form Title', type: 'text', placeholder: 'Membership Application Form' },
-            ]
-        }
     ],
     'get-involved/volunteer': [
         {
@@ -139,10 +124,10 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
             ]
         }
     ],
-    'get-involved/book-us': [
+    'get-involved/invite-us': [
         {
             key: 'header', label: 'Header Section', fields: [
-                { key: 'heading', label: 'Heading', type: 'text', placeholder: 'Book Our Programs' },
+                { key: 'heading', label: 'Heading', type: 'text', placeholder: 'Invite i-SUMAKSES' },
                 { key: 'subheading', label: 'Subheading', type: 'textarea', placeholder: 'Invite i-SUMAKSES to conduct programs...' },
             ]
         },
@@ -162,6 +147,24 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
             key: 'category_3', label: 'Category 3', fields: [
                 { key: 'title', label: 'Title', type: 'text', placeholder: 'Leadership Development' },
                 { key: 'items', label: 'Items (one per line)', type: 'list', placeholder: 'Mental health programs\n...' },
+            ]
+        },
+        {
+            key: 'form', label: 'Form Section', fields: [
+                { key: 'title', label: 'Form Title', type: 'text', placeholder: 'Program Booking Form' },
+            ]
+        }
+    ],
+    'get-involved/support-us': [
+        {
+            key: 'header', label: 'Header Section', fields: [
+                { key: 'heading', label: 'Heading', type: 'text', placeholder: 'Support our Initiatives' },
+                { key: 'subheading', label: 'Subheading', type: 'textarea', placeholder: 'Partner with us through sponsorships...' },
+            ]
+        },
+        {
+            key: 'form', label: 'Form Section', fields: [
+                { key: 'title', label: 'Form Title', type: 'text', placeholder: 'Support Inquiry Form' },
             ]
         }
     ],
@@ -499,7 +502,7 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
                                             />
                                         )}
                                         {field.type === 'list' && (
-                                            <div>   
+                                            <div>
                                                 <textarea
                                                     value={getFieldValue(section.key, field.key)}
                                                     onChange={e => updateField(section.key, field.key, e.target.value)}

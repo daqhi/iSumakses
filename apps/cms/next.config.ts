@@ -20,6 +20,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return [
+      {
+        source: "/a/:path*",
+        destination: "https://us.i.posthog.com/:path*",
+      },
+      {
+        source: "/a/static/:path*",
+        destination: "https://us-assets.i.posthog.com/static/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

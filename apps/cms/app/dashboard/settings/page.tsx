@@ -67,11 +67,11 @@ export default function SettingsPage() {
             if (statsData && isMounted) {
                 const val = statsData.value as Record<string, number>;
                 setStats({
-                    online_reach: statsData.value.online_reach || 0,
-                    socmed_followers: statsData.value.socmed_followers || 0,
-                    youth_empowered: statsData.value.youth_empowered || 0,
-                    programs_conducted: statsData.value.programs_conducted || 0,
-                    schools_reached: statsData.value.schools_reached || 0
+                    online_reach: val.online_reach || 0,
+                    socmed_followers: val.socmed_followers || 0,
+                    youth_empowered: val.youth_empowered || 0,
+                    programs_conducted: val.programs_conducted || 0,
+                    schools_reached: val.schools_reached || 0
                 })
             }
 
@@ -239,7 +239,7 @@ export default function SettingsPage() {
                                     <input
                                         type="number"
                                         value={stats.online_reach}
-                                        onChange={(e) => setStats({...stats, online_reach: parseInt(e.target.value) || 0})}
+                                        onChange={(e) => setStats({ ...stats, online_reach: parseInt(e.target.value) || 0 })}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                     />
                                 </div>
@@ -248,7 +248,7 @@ export default function SettingsPage() {
                                     <input
                                         type="number"
                                         value={stats.socmed_followers}
-                                        onChange={(e) => setStats({...stats, socmed_followers: parseInt(e.target.value) || 0})}
+                                        onChange={(e) => setStats({ ...stats, socmed_followers: parseInt(e.target.value) || 0 })}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                     />
                                 </div>
@@ -257,7 +257,7 @@ export default function SettingsPage() {
                                     <input
                                         type="number"
                                         value={stats.youth_empowered}
-                                        onChange={(e) => setStats({...stats, youth_empowered: parseInt(e.target.value) || 0})}
+                                        onChange={(e) => setStats({ ...stats, youth_empowered: parseInt(e.target.value) || 0 })}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                     />
                                 </div>
@@ -266,7 +266,7 @@ export default function SettingsPage() {
                                     <input
                                         type="number"
                                         value={stats.programs_conducted}
-                                        onChange={(e) => setStats({...stats, programs_conducted: parseInt(e.target.value) || 0})}
+                                        onChange={(e) => setStats({ ...stats, programs_conducted: parseInt(e.target.value) || 0 })}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                     />
                                 </div>
@@ -275,11 +275,11 @@ export default function SettingsPage() {
                                     <input
                                         type="number"
                                         value={stats.schools_reached}
-                                        onChange={(e) => setStats({...stats, schools_reached: parseInt(e.target.value) || 0})}
+                                        onChange={(e) => setStats({ ...stats, schools_reached: parseInt(e.target.value) || 0 })}
                                         className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-shadow"
                                     />
                                 </div>
-                            
+
                             </div>
                         </div>
                     </div>

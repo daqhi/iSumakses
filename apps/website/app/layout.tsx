@@ -4,7 +4,6 @@ import "./globals.css";
 import { Navbar } from "./components/nav";
 import Footer from "./components/footer";
 import { PostHogProvider } from "./components/PostHogProvider";
-import { PostHogPageView } from "./components/PostHogPageView";
 import { Suspense } from "react";
 
 const geistMono = Geist_Mono({
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
     default: "iSumakses | Empowering Youth Digitally & Financially",
     template: "%s | iSumakses"
   },
-  description: "Empowering youth to become digitally smart and financially equipped — from practicing safe online habits to saving their first peso and sparking change in their communities.",
+  description: "Empowering Filipino youth to be digitally smart and financially equipped. Learn safe online habits and financial literacy to spark change in your community.",
   keywords: [
     "iSumakses",
     "youth empowerment",
@@ -45,14 +44,12 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "iSumakses | Empowering Youth Digitally & Financially",
-    description: "Empowering youth to become digitally smart and financially equipped — from practicing safe online habits to saving their first peso and sparking change in their communities.",
+    description: "Empowering Filipino youth to be digitally smart and financially equipped. Learn safe online habits and financial literacy to spark change in your community.",
     url: "/",
     siteName: "iSumakses",
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
+        url: "/branding/LOGO.png",
         alt: "iSumakses — Empowering Youth Digitally & Financially",
       },
     ],
@@ -62,8 +59,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "iSumakses | Empowering Youth Digitally & Financially",
-    description: "Empowering youth to become digitally smart and financially equipped — from practicing safe online habits to saving their first peso and sparking change in their communities.",
-    images: ["/og-image.png"],
+    description: "Empowering Filipino youth to be digitally smart and financially equipped. Learn safe online habits and financial literacy to spark change in your community.",
+    images: ["/branding/LOGO.png"],
   },
   robots: {
     index: true,
@@ -78,15 +75,29 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "iSumakses",
-  description: "Empowering youth to become digitally smart and financially equipped — from practicing safe online habits to saving their first peso and sparking change in their communities.",
-  url: siteUrl,
-  logo: `${siteUrl}/branding/LOGO.png`,
-  sameAs: [],
-};
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "iSumakses",
+    description: "Empowering Filipino youth to be digitally smart and financially equipped.",
+    url: siteUrl,
+    logo: `${siteUrl}/branding/LOGO.png`,
+    sameAs: [],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": siteUrl
+      }
+    ]
+  }
+];
 
 export default function RootLayout({
   children,
@@ -104,7 +115,6 @@ export default function RootLayout({
       <body className={`${geistMono.variable} antialiased`}>
         <PostHogProvider>
           <Suspense fallback={null}>
-            <PostHogPageView />
           </Suspense>
           <Navbar />
           {children}

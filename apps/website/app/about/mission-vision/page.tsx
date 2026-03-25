@@ -3,6 +3,15 @@ import EyeAnimation from "@/app/components/icon-animations/EyeAnimation"
 import TargetAnimation from "@/app/components/icon-animations/TargetAnimation"
 import HandshakeAnimation from '@/app/components/icon-animations/HandshakeAnimation'
 import { PageSection } from '@repo/supabase/types'
+import { Metadata } from 'next'
+
+export async function generateMetadata(): Promise<Metadata> {
+    const content = await getContent('about/mission-vision')
+    return {
+        title: "Mission & Vision | iSumakses",
+        description: content.vision?.text || "Building a generation of digitally smart and financially empowered youth.",
+    }
+}
 
 async function getContent(slug: string) {
     const supabase = await createClient()
