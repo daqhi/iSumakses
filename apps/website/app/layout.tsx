@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     siteName: "iSumakses",
     images: [
       {
-        url: "/branding/LOGO.png",
+        url: "/og-image.png",
         alt: "iSumakses — Empowering Youth Digitally & Financially",
       },
     ],
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "iSumakses | Empowering Youth Digitally & Financially",
     description: "Empowering Filipino youth to be digitally smart and financially equipped. Learn safe online habits and financial literacy to spark change in your community.",
-    images: ["/branding/LOGO.png"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
