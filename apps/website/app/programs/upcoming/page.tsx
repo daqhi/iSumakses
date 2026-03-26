@@ -31,7 +31,10 @@ export default async function Upcoming() {
     const upcomingEvents = (events as unknown as Program[] || []).filter((e) => {
         if (e.status_override === 'upcoming') return true;
         if (e.status_override === 'past') return false;
-        return (e.end_date || '') >= now;
+        
+        // If no end_date, use start_date for comparison
+        const statusDate = e.end_date || e.start_date;
+        return statusDate >= now;
     });
 
     return ( 
@@ -48,7 +51,6 @@ export default async function Upcoming() {
                 {upcomingEvents.length > 0 ? (
                     upcomingEvents.map((event) => {
                         const startDate = new Date(event.start_date);
-                        const endDate = new Date(event.end_date);
                         
                         const dateFormatter = new Intl.DateTimeFormat('en-US', { 
                             month: 'long', 
@@ -63,7 +65,12 @@ export default async function Upcoming() {
                         });
 
                         const dateStr = dateFormatter.format(startDate);
-                        const timeStr = `${timeFormatter.format(startDate)} - ${timeFormatter.format(endDate)}`;
+                        let timeStr = timeFormatter.format(startDate);
+
+                        if (event.end_date) {
+                            const endDate = new Date(event.end_date);
+                            timeStr += ` - ${timeFormatter.format(endDate)}`;
+                        }
                         
                         return (
                             <UpcomingEventCard

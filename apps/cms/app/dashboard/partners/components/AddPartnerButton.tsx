@@ -6,7 +6,7 @@ export default function AddPartnerButton() {
     return (
         <AddButton 
             title="Partner"
-            onClick={() => console.log("vibes")}
+            onClick={() => {}}
         />
     )
 }
