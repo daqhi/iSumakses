@@ -364,7 +364,7 @@ function WhatWeDo() {
       <img src='/images/bg-img-2.jpg' alt="Background Pattern" className="pointer-events-none absolute right-0 top-0 object-cover opacity-20 sm:h-190 sm:w-screen md:h-140" />
 
       <div className={`transition-all duration-1000 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
-        <img src='/branding/LOGO.png' alt="iSumakses Logo" className="relative z-10 mx-auto h-28 w-auto sm:h-40 md:h-50" />
+        <img src='/branding/LOGO.png' alt="i-Sumakses Logo" className="relative z-10 mx-auto h-28 w-auto sm:h-40 md:h-50" />
         <h2 className="relative z-10 px-4 text-color1 text-center text-2xl font-extrabold sm:text-6xl">THE 3 PILLARS</h2>
         <p className="relative z-10 mx-auto mt-2 max-w-2xl text-sm px-4 text-center text-gray-500 sm:text-xl"> With i-SUMAKSES, Learning happens offline and face-to-face.</p>
       </div>

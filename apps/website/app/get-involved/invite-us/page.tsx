@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
     return {
         title: "Invite Us",
-        description: header.subheading || "Invite iSumakses to conduct programs at your school, organization, or community.",
+        description: header.subheading || "Invite i-Sumakses to conduct programs at your school, organization, or community.",
     }
 }
 

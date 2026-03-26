@@ -29,7 +29,7 @@ export default async function Footer() {
     const phone = contact.phone || '+254 700 123 456'
     const address = contact.address || 'Iligan City, Philippines'
     const tagline = footer.tagline || 'Empowering youth to become digitally smart and financially equipped.'
-    const copyright = footer.copyright || `© ${new Date().getFullYear()} iSumakses. All rights reserved.`
+    const copyright = footer.copyright || `© ${new Date().getFullYear()} i-Sumakses. All rights reserved.`
 
     const facebookUrl = socials.facebook || 'https://www.facebook.com/isumakses'
     const instagramUrl = socials.instagram || 'https://www.instagram.com/isumakses'
@@ -42,10 +42,10 @@ export default async function Footer() {
                 <div className="w-full md:w-1/4">
                     <div className="flex flex-row items-center space-x-4">
                         <div className="relative h-12 sm:h-15 w-12 sm:w-15">
-                            <Image src='/branding/LOGO.png' alt="iSumakses Logo" fill className="object-contain" />
+                            <Image src='/branding/LOGO.png' alt="i-Sumakses Logo" fill className="object-contain" />
                         </div>
                         <div className="relative h-6 sm:h-7 w-24 sm:w-28">
-                            <Image src='/branding/LOGO-word.png' alt="iSumakses Logo" fill className="object-contain" />
+                            <Image src='/branding/LOGO-word.png' alt="i-Sumakses Logo" fill className="object-contain" />
                         </div>
                     </div>
                     <p className="text-xs sm:text-sm text-gray-300 mt-4">{tagline}</p>

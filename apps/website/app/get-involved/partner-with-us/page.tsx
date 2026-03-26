@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
     return {
         title: "Partner With Us",
-        description: header.subheading || "Collaborate with iSumakses to amplify our impact and reach more Filipino youth.",
+        description: header.subheading || "Collaborate with i-Sumakses to amplify our impact and reach more Filipino youth.",
     }
 }
 
