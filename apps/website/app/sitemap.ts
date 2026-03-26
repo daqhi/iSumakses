@@ -54,12 +54,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.7,
         },
         {
-            url: `${siteUrl}/get-involved/support-us`,
-            lastModified: now,
-            changeFrequency: 'monthly',
-            priority: 0.9,
-        },
-        {
             url: `${siteUrl}/get-involved/volunteer`,
             lastModified: now,
             changeFrequency: 'monthly',
@@ -73,6 +67,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
         {
             url: `${siteUrl}/get-involved/invite-us`,
+            lastModified: now,
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
+            url: `${siteUrl}/get-involved/support-us`,
             lastModified: now,
             changeFrequency: 'monthly',
             priority: 0.8,
