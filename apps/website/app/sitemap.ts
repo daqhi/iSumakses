@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3010'
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.isumakses.com'
     const now = new Date()
 
     return [
@@ -54,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.7,
         },
         {
-            url: `${siteUrl}/get-involved/join-us`,
+            url: `${siteUrl}/get-involved/support-us`,
             lastModified: now,
             changeFrequency: 'monthly',
             priority: 0.9,
@@ -72,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.8,
         },
         {
-            url: `${siteUrl}/get-involved/book-us`,
+            url: `${siteUrl}/get-involved/invite-us`,
             lastModified: now,
             changeFrequency: 'monthly',
             priority: 0.8,
