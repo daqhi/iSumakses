@@ -18,16 +18,26 @@ export interface Page {
 
 export type PageInput = Omit<Page, 'id' | 'created_at' | 'updated_at'>
 
+export interface Department {
+    id: string
+    name: string
+    sort_order: number
+    created_at: string
+    updated_at: string
+}
+
 export interface Officer {
     id: string
     name: string
     position: string
     photo: string
-    description: string
+    department_id: string | null
+    hierarchy_tier: number
     sort_order: number
     status: 'draft' | 'published' | 'archived'
     created_at: string
     updated_at: string
+    department?: Department
 }
 
 export interface Partner {

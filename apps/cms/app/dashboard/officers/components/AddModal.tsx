@@ -3,10 +3,11 @@
 import React, { useState, useRef } from 'react'
 import Image from 'next/image'
 import { SupabaseClient } from '@supabase/supabase-js'
-import type { Officer } from '@/src/lib/types'
+import type { Officer, Department } from '@/src/lib/types'
 import MediaPickerModal from './MediaPickerModal'
+import { listDepartments } from '@/src/lib/db/departments'
 
-type OfficerInput = Omit<Officer, 'id' | 'created_at' | 'updated_at'>
+type OfficerInput = Omit<Officer, 'id' | 'created_at' | 'updated_at' | 'department'>
 
 type Props = {
     open: boolean
@@ -16,13 +17,25 @@ type Props = {
 }
 
 export default function AddModal({ open, onClose, supabase, onAdd }: Props) {
-    const [form, setForm] = useState({ name: '', position: '', description: '', sort_order: 1, status: 'published' as 'draft' | 'published' | 'archived' })
+    const [form, setForm] = useState({ name: '', position: '', department_id: '' as string, hierarchy_tier: 1, sort_order: 1, status: 'published' as 'draft' | 'published' | 'archived' })
+    const [departments, setDepartments] = useState<Department[]>([])
     const [photoPreview, setPhotoPreview] = useState('')
     const [photoFile, setPhotoFile] = useState<File | null>(null)
     const [uploading, setUploading] = useState(false)
     const [uploadError, setUploadError] = useState<string | null>(null)
     const [mediaPickerOpen, setMediaPickerOpen] = useState(false)
     const fileInputRef = useRef<HTMLInputElement>(null)
+
+    React.useEffect(() => {
+        if (open) {
+            listDepartments(supabase).then(({ data }) => {
+                setDepartments(data || [])
+                if (data && data.length > 0 && !form.department_id) {
+                    setForm(f => ({ ...f, department_id: data[0].id }))
+                }
+            })
+        }
+    }, [open, supabase, form.department_id])
 
     if (!open) return null
 
@@ -66,7 +79,7 @@ export default function AddModal({ open, onClose, supabase, onAdd }: Props) {
 
         onAdd({ ...form, photo: photoUrl })
         // reset
-        setForm({ name: '', position: '', description: '', sort_order: 1, status: 'published' })
+        setForm({ name: '', position: '', department_id: departments[0]?.id || '', hierarchy_tier: 1, sort_order: 1, status: 'published' })
         setPhotoPreview('')
         setPhotoFile(null)
         onClose()
@@ -170,17 +183,35 @@ export default function AddModal({ open, onClose, supabase, onAdd }: Props) {
                             />
                         </div>
 
-                        {/* Description */}
+                        {/* Department */}
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                            <textarea
+                            <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                            <select
                                 required
-                                rows={3}
-                                value={form.description}
-                                onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
-                                placeholder="Brief description of their role..."
-                                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                                value={form.department_id}
+                                onChange={e => setForm(f => ({ ...f, department_id: e.target.value }))}
+                                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            >
+                                <option value="" disabled>Select Department</option>
+                                {departments.map(dept => (
+                                    <option key={dept.id} value={dept.id}>{dept.name}</option>
+                                ))}
+                            </select>
+                        </div>
+
+                        {/* Hierarchy Tier */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">Hierarchy Tier (Rank)</label>
+                            <input
+                                type="number"
+                                min={1}
+                                required
+                                value={form.hierarchy_tier}
+                                onChange={e => setForm(f => ({ ...f, hierarchy_tier: Number(e.target.value) }))}
+                                placeholder="1 (Director), 2 (Deputy), etc."
+                                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                             />
+                            <p className="text-[10px] text-gray-400 mt-1">Lower numbers appear first within the department.</p>
                         </div>
 
                         {/* Status + Sort Order */}

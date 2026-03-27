@@ -8,11 +8,12 @@ export async function listOfficers(supabase: SupabaseClient) {
     return { data: data as Officer[], error }
 }
 
-export async function listOfficersBySortOrder(supabase: SupabaseClient){
+export async function listOfficersBySortOrder(supabase: SupabaseClient) {
     const { data, error } = await supabase
         .from('officers')
-        .select('*')
-        .order('sort_order')
+        .select('*, department:departments(*)')
+        .order('sort_order', { referencedTable: 'departments', ascending: true })
+        .order('hierarchy_tier', { ascending: true })
     return { data: data as Officer[], error }
 }
 
@@ -25,21 +26,21 @@ export async function getOfficerById(supabase: SupabaseClient, id: string) {
     return { data: data as Officer | null, error }
 }
 
-export async function createOfficer(supabase: SupabaseClient, input: Omit<Officer, 'id' | 'created_at' | 'updated_at'>) {
+export async function createOfficer(supabase: SupabaseClient, input: Omit<Officer, 'id' | 'created_at' | 'updated_at' | 'department'>) {
     const { data, error } = await supabase
         .from('officers')
         .insert(input)
-        .select()
+        .select('*, department:departments(*)')
         .single()
     return { data: data as Officer | null, error }
 }
 
-export async function updateOfficer( supabase: SupabaseClient, id: string, input: Partial<Omit<Officer, 'id' | 'created_at' | 'updated_at'>>) {
+export async function updateOfficer(supabase: SupabaseClient, id: string, input: Partial<Omit<Officer, 'id' | 'created_at' | 'updated_at' | 'department'>>) {
     const { data, error } = await supabase
         .from('officers')
         .update(input)
         .eq('id', id)
-        .select()
+        .select('*, department:departments(*)')
         .single()
     return { data: data as Officer | null, error }
 }

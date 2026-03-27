@@ -3,12 +3,10 @@ import NextImage from 'next/image';
 export function OfficersCard({
     name,
     position,
-    description,
     imageSrc,
 }: {
     name: string;
     position: string;
-    description: string;
     imageSrc?: string;
 }) {
     const fallbackSrc = "/images/defaultphoto.jpg";

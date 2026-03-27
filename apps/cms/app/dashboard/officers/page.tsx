@@ -13,6 +13,7 @@ import {
     updateOfficer,
     deleteOfficer,
 } from '@/src/lib/db/officers'
+import DepartmentsManagement from './components/DepartmentsManagement'
 import type { Officer } from '@/src/lib/types'
 
 export default function OfficersPage() {
@@ -22,6 +23,7 @@ export default function OfficersPage() {
     const [mutationError, setMutationError] = useState<string | null>(null)
     const [addOpen, setAddOpen] = useState(false)
     const [editTarget, setEditTarget] = useState<Officer | null>(null)
+    const [refreshKey, setRefreshKey] = useState(0)
     const supabase = createClient()
 
 
@@ -45,7 +47,7 @@ export default function OfficersPage() {
 
         load()
         return () => { isMounted = false }
-    }, [supabase])
+    }, [supabase, refreshKey])
 
     const handleAdd = async (input: Omit<Officer, 'id' | 'created_at' | 'updated_at'>) => {
         setMutationError(null)
@@ -86,6 +88,11 @@ export default function OfficersPage() {
                 <Header title="Officers" description="Manage your organization's officers here." />
                 <AddButton onClick={() => setAddOpen(true)} title='Officer' />
             </div>
+
+            <DepartmentsManagement 
+                supabase={supabase} 
+                onUpdate={() => setRefreshKey(prev => prev + 1)} 
+            />
 
             {loadError && (
                 <div className="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">

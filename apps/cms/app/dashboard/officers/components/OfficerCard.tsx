@@ -25,12 +25,19 @@ export default function OfficerCard({ officer, onEdit }: Props) {
             <div className="flex-1 w-full">
                 <p className="text-base font-semibold text-gray-900 leading-tight">{officer.name}</p>
                 <p className="text-sm text-blue-600 font-medium mt-0.5">{officer.position}</p>
-                <span className={`inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                    officer.status === 'published' ? 'bg-green-100 text-green-700' : officer.status === 'draft' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-500'
-                }`}>
-                    {officer.status}
-                </span>
-                <p className="text-xs text-gray-400 mt-2 line-clamp-2 w-full">{officer.description}</p>
+                
+                <div className="flex flex-wrap justify-center gap-1.5 mt-2">
+                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium ${
+                        officer.status === 'published' ? 'bg-green-100 text-green-700' : officer.status === 'draft' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-500'
+                    }`}>
+                        {officer.status}
+                    </span>
+                    {officer.department && (
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-blue-50 text-blue-600 border border-blue-100">
+                            {officer.department.name}
+                        </span>
+                    )}
+                </div>
             </div>
 
             <button
