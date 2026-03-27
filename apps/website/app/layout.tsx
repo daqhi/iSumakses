@@ -16,12 +16,12 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3010';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "iSumakses | Empowering Youth Digitally & Financially",
-    template: "%s | iSumakses"
+    default: "i-Sumakses | Empowering Youth Digitally & Financially",
+    template: "%s | i-Sumakses"
   },
   description: "Empowering Filipino youth to be digitally smart and financially equipped. Learn safe online habits and financial literacy to spark change in your community.",
   keywords: [
-    "iSumakses",
+    "i-Sumakses",
     "youth empowerment",
     "digital literacy",
     "financial literacy",
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
     "community development",
     "youth programs",
   ],
-  authors: [{ name: "iSumakses" }],
-  creator: "iSumakses",
-  publisher: "iSumakses",
+  authors: [{ name: "i-Sumakses" }],
+  creator: "i-Sumakses",
+  publisher: "i-Sumakses",
   alternates: {
     canonical: "/",
   },
@@ -43,14 +43,14 @@ export const metadata: Metadata = {
     apple: "/branding/LOGO.png",
   },
   openGraph: {
-    title: "iSumakses | Empowering Youth Digitally & Financially",
+    title: "i-Sumakses | Empowering Youth Digitally & Financially",
     description: "Empowering Filipino youth to be digitally smart and financially equipped. Learn safe online habits and financial literacy to spark change in your community.",
     url: "/",
-    siteName: "iSumakses",
+    siteName: "i-Sumakses",
     images: [
       {
-        url: "/branding/LOGO.png",
-        alt: "iSumakses — Empowering Youth Digitally & Financially",
+        url: "https://www.isumakses.com/og-image.png",
+        alt: "i-Sumakses — Empowering Youth Digitally & Financially",
       },
     ],
     locale: "en_PH",
@@ -58,9 +58,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "iSumakses | Empowering Youth Digitally & Financially",
+    title: "i-Sumakses | Empowering Youth Digitally & Financially",
     description: "Empowering Filipino youth to be digitally smart and financially equipped. Learn safe online habits and financial literacy to spark change in your community.",
-    images: ["/branding/LOGO.png"],
+    images: ["https://www.isumakses.com/og-image.png"],
   },
   robots: {
     index: true,
@@ -79,7 +79,7 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "iSumakses",
+    name: "i-Sumakses",
     description: "Empowering Filipino youth to be digitally smart and financially equipped.",
     url: siteUrl,
     logo: `${siteUrl}/branding/LOGO.png`,

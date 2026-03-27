@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
     return {
         title: "Volunteer Opportunities",
-        description: header.subheading || "Make a difference by sharing your time, skills, and passion. Volunteer with iSumakses today.",
+        description: header.subheading || "Make a difference by sharing your time, skills, and passion. Volunteer with i-Sumakses today.",
     }
 }
 
