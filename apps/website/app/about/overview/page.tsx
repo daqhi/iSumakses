@@ -41,7 +41,7 @@ export default async function Overview() {
         <main className="w-full px-4 py-2 sm:px-6 sm:py-5 lg:px-5">
             <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 sm:gap-12 lg:gap-15">
                 <section className="flex flex-col items-center justify-center text-center animate-in fade-in slide-in-from-top-10 duration-1000">
-                    <h1 className="text-color2 text-4xl font-black leading-[1.1] sm:text-5xl md:text-6xl lg:text-7xl">
+                    <h1 className="text-color2 text-4xl font-black pt-4 leading-[1.1] sm:text-5xl md:text-6xl lg:text-7xl">
                         {heading}
                     </h1>
                     <p className="mt-2 max-w-3xl text-base text-gray-600 sm:text-lg md:text-xl leading-tight">
@@ -52,7 +52,7 @@ export default async function Overview() {
                 <section className="grid w-full grid-cols-1 items-stretch gap-8 md:gap-12 lg:grid-cols-2 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-200 fill-mode-both">
                     <div className="relative group overflow-hidden rounded-3xl shadow-2xl transition-all duration-500 hover:shadow-color1/20">
                         <img
-                            src="/images/fallback-event.jpg"
+                            src="/images/about-us.png"
                             alt="About Us Image"
                             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
