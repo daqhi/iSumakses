@@ -58,8 +58,8 @@ export default function AddModal({ open, onClose, onAdd }: Props) {
         e.preventDefault()
         setError(null)
 
-        if (!title.trim() || !slug.trim() || !startDate) {
-            setError('Title, slug, and start date are required.')
+        if (!title.trim() || !startDate) {
+            setError('Title and start date are required.')
             return
         }
 
@@ -67,7 +67,7 @@ export default function AddModal({ open, onClose, onAdd }: Props) {
         try {
             await onAdd({
                 title: title.trim(),
-                slug: slug.trim(),
+                slug: slug.trim() || generateSlug(title.trim()),
                 participant_num: participantNum === '' ? null : Number(participantNum),
                 description: description.trim(),
                 image: image.trim(),

@@ -1,6 +1,7 @@
 "use client";
 
 import { createClient } from "@repo/supabase/client";
+import { Program } from "@repo/supabase/types";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -10,6 +11,7 @@ import CardSwap, { Card } from "./components/other-animations/CardSwap.jsx";
 import LogoLoop from "./components/other-animations/LogoLoop.jsx";
 import TiltedCard from "./components/other-animations/TiltedCard.jsx";
 import "./globals.css";
+import Upcoming from "./programs/upcoming/page.js";
 
 
 export default function Home() {
@@ -18,6 +20,7 @@ export default function Home() {
       <HeroBanner />
       <Stats />
       <WhatWeDo />
+      <UpcomingPrograms />
       <Question />
     </div>
   );
@@ -186,26 +189,26 @@ function Stats() {
   }, []);
 
     return (
-    <div ref={sectionRef} className="bg-slate-50 py-12 md:py-20 lg:py-24 overflow-hidden relative border-y border-slate-100">
+    <div ref={sectionRef} className="bg-gray-50/50 py-12 md:py-20 lg:py-24 overflow-hidden relative border-y border-slate-100">
       <div className={`max-w-7xl mx-auto space-x-10 px-4 sm:px-6 lg:px-8 transition-all duration-1000 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Header Section */}
           <div className="lg:col-span-4 space-y-4 md:space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-slate-200 rounded-full shadow-sm">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-color1 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-color1"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-color3 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-color3"></span>
               </span>
               <span className="text-xs font-bold text-slate-600 uppercase tracking-widest">Our Impact</span>
             </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-color1 leading-[1.1]">
-              Building <span className="">Sakses</span> Across Communities
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 leading-[1.1]">
+              Building <span className="text-color3">Sakses</span> Across Communities
             </h2>
           </div>
 
           {/* Stats Grid */}
           <div className="lg:col-span-8">
-            <div className="bg-white rounded-[1.5rem] md:rounded-[2.5rem] p-6 sm:p-8 md:p-12 shadow-xl shadow-slate-200/50 border border-slate-100">
+            <div className="bg-gradient-to-tr from-white via-white to-[#00A5FF]/5 rounded-[1.5rem] md:rounded-[2.5rem] p-6 sm:p-8 md:p-12 border border-slate-100">
               {/* Primary Stats */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-12 mb-8 md:mb-12 relative">
                 {stats.slice(0, 2).map((stat, index) => (
@@ -219,11 +222,11 @@ function Stats() {
                   </div>
                 ))}
                 {/* Vertical Divider */}
-                <div className="hidden sm:block absolute left-1/2 top-0 bottom-0 w-px bg-slate-100"></div>
+                <div className="hidden sm:block absolute left-1/2 top-0 bottom-0 w-px bg-slate-200"></div>
               </div>
 
               {/* Secondary Stats */}
-              <div className="pt-8 md:pt-10 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
+              <div className="pt-8 md:pt-10 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
                 {stats.slice(2).map((stat, index) => (
                   <div key={index} className="space-y-1 text-center sm:text-left">
                     <div className="text-2xl md:text-3xl font-black text-color3">
@@ -454,9 +457,19 @@ function WhatWeDo() {
             onTouchStart={handleTouchStart} 
             onTouchEnd={handleTouchEnd}
           >
-            <div className="group bg-white rounded-xl p-5 shadow-xl shadow-slate-100/50 border border-slate-50">
-              <div className="relative overflow-hidden rounded-xl mb-6">
+            <div className="group bg-white rounded-xl p-5 shadow-xl shadow-slate-100/50 border border-slate-50 relative overflow-hidden">
+              {/* Pillar Number Background Element */}
+              <div className="absolute -top-4 -right-4 text-7xl font-black text-slate-100/50 group-hover:text-color1/10 transition-colors duration-500 select-none pointer-events-none">
+                0{activeSlide + 1}
+              </div>
+              
+              <div className="relative overflow-hidden rounded-xl mb-6 relative z-10">
                 <div className="relative grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out">
+                  <div className="absolute top-2 left-2 z-20">
+                    <span className="bg-color1 text-white text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest shadow-lg">
+                      Pillar 0{activeSlide + 1}
+                    </span>
+                  </div>
                   <CardImageCarousel 
                     images={cards[activeSlide].images} 
                     alt={cards[activeSlide].alt}
@@ -466,7 +479,7 @@ function WhatWeDo() {
                   <div className="absolute inset-0 bg-gradient-to-t from-color1/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                 </div>
               </div>
-              <div className="px-1">
+              <div className="px-1 relative z-10">
                 <h3 className="text-xl font-black text-slate-900 mb-2">{cards[activeSlide].title}</h3>
                 <p className="text-slate-600 text-base leading-relaxed">{cards[activeSlide].desc}</p>
                 <div className="mt-1 flex items-center text-color1 font-bold">
@@ -507,9 +520,19 @@ function WhatWeDo() {
       ) : (
         <div className={`relative z-10 mx-auto max-w-7xl px-6 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 transition-all duration-1000 delay-500 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'}`}>
           {cards.map((card, index) => (
-            <div key={index} className="group bg-white rounded-xl lg:rounded-2xl p-5 lg:p-6 shadow-xl shadow-slate-100/50 border border-slate-50 hover:shadow-2xl hover:shadow-slate-200/60 transition-all duration-500">
+            <div key={index} className="group relative bg-white rounded-xl lg:rounded-4xl p-5 lg:p-6 shadow-xl shadow-slate-100/50 border-4 border-maingray hover:border-color1 border-dashed hover:shadow-2xl hover:shadow-slate-200/60 hover:scale-[1.03] transition-all duration-500 overflow-hidden">
+              {/* Pillar Number Background Element */}
+              <div className="absolute -top-6 -right-6 text-9xl font-black text-slate-100/50 group-hover:text-color1/10 transition-colors duration-500 select-none pointer-events-none">
+                0{index + 1}
+              </div>
+              
               <div className="relative overflow-hidden rounded-xl lg:rounded-2xl mb-6 lg:mb-8">
-                <div className="relative grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out">
+                <div className="relative group-hover:grayscale-0 transition-all duration-700 ease-in-out">
+                  <div className="absolute top-3 left-3 z-20">
+                    <span className="bg-color1 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
+                      Pillar 0{index + 1}
+                    </span>
+                  </div>
                   <CardImageCarousel 
                     images={card.images} 
                     alt={card.alt}
@@ -520,7 +543,7 @@ function WhatWeDo() {
                   <div className="absolute inset-0 bg-gradient-to-t from-color1/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                 </div>
               </div>
-              <div className="px-1 lg:px-2">
+              <div className="px-1 lg:px-2 relative z-10">
                 <h3 className="text-xl lg:text-2xl font-black text-slate-900 mb-2 lg:mb-3 group-hover:text-color1 transition-colors">{card.title}</h3>
                 <p className="text-slate-600 text-base lg:text-lg leading-relaxed">{card.desc}</p>
                 <div className="mt-1 lg:mt-2 flex items-center text-color1 font-bold group/btn cursor-pointer">
@@ -575,13 +598,14 @@ function Question() {
   }, []);
 
   return (
-    <div className="bg-[#f8fafc] py-16 md:py-20 lg:py-24 border-t border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="relative py-16 md:py-20 lg:py-24 border-t border-gray-100 overflow-hidden">
+      <img src="/images/pillar-bg.jpg" alt="Partners Background" className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center mb-2 md:mb-5">
           <div className="flex items-center gap-3 mb-4">
-            <div className="h-px w-8 bg-slate-300"></div>
-            <span className="text-slate-500 font-bold tracking-widest text-xs sm:text-sm uppercase">Our Partners</span>
-            <div className="h-px w-8 bg-slate-300"></div>
+            <div className="h-px w-8 bg-color3"></div>
+            <span className="text-color3 font-bold tracking-widest text-xs sm:text-sm uppercase">Our Partners</span>
+            <div className="h-px w-8 bg-color3"></div>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-tight">
             Backed by Global Leaders in <br className="hidden md:block" /> Digital Transformation
@@ -624,34 +648,50 @@ function Question() {
           </div>
         </div>
 
-        <div className="bg-white rounded-[1.5rem] md:rounded-[2rem] p-6 sm:p-10 md:p-16 shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col items-center text-center">
-          <div className="h-1.5 w-12 bg-color1/20 rounded-full mb-8"></div>
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-4 md:mb-6">Ready to make a difference?</h3>
-          <p className="max-w-2xl text-slate-600 text-base sm:text-lg md:text-xl leading-relaxed mb-8 md:mb-10">
-            Join us in empowering youth and transforming communities across the Philippines. 
-            We build a generation that is <span className="text-color1 font-bold underline decoration-color4/30 decoration-4 underline-offset-4">digitally aware</span>, 
-            <span className="text-color1 font-bold underline decoration-color4/30 decoration-4 underline-offset-4"> scam proof</span>, and <span className="text-color1 font-bold underline decoration-color4/30 decoration-4 underline-offset-4">smart with money</span>.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <button
-              className="w-full sm:w-auto bg-color1 text-white font-bold py-4 px-10 rounded-2xl hover:bg-green-700 hover:shadow-lg transition-all duration-300 text-lg"
-              onClick={() => {
-                posthog.capture('section_join_us_clicked')
-                router.push('/get-involved/partner-with-us')
-              }}
-            >
-              Join the Movement
-            </button>
-            <button
-              className="w-full sm:w-auto bg-slate-50 text-slate-900 border border-slate-200 font-bold py-4 px-10 rounded-2xl hover:bg-white hover:border-color1 hover:text-color1 transition-all duration-300 text-lg"
-              onClick={() => {
-                posthog.capture('section_contact_us_clicked')
-                router.push('/get-involved/contact-us')
-              }}
-            >
-              Let's Collaborate
-            </button>
+        <div className="relative group overflow-hidden rounded-[1.5rem] md:rounded-[2rem] p-8 sm:p-12 md:p-16 lg:p-24 shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col items-center text-center min-h-[400px] md:min-h-[500px] justify-center">
+          {/* Background Image Similar to Hero */}
+          <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 bg-color3/40 sm:bg-color3/30 z-10" />
+            <img 
+              src='/images/herobanner.jpg' 
+              alt="Section Background" 
+              className="h-full w-full object-cover pointer-events-none opacity-80 sm:opacity-90 group-hover:scale-110 transition-transform duration-[2000ms]" 
+            />
+          </div>
+
+          <div className="relative z-20 flex flex-col items-center w-full max-w-4xl">
+            {/* <div className="h-1 sm:h-1.5 w-10 sm:w-12 bg-white/30 rounded-full mb-6 sm:mb-8 md:mb-10"></div> */}
+            <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white mb-4 sm:mb-6 md:mb-8 leading-tight">
+              Ready to make a difference?
+            </h3>
+            <p className="w-full text-white/95 text-xs sm:text-base md:text-xl lg:text-2xl leading-relaxed mb-8 sm:mb-10 md:mb-12 px-2 sm:px-4">
+              Join us in empowering youth and transforming communities across the Philippines. 
+              We build a generation that is <br className="hidden sm:block" />
+              <span className="text-color4 font-bold underline decoration-white/40 decoration-2 sm:decoration-4 underline-offset-4">digitally aware</span>, 
+              <span className="text-color4 font-bold underline decoration-white/40 decoration-2 sm:decoration-4 underline-offset-4"> scam proof</span>, and 
+              <span className="text-color4 font-bold underline decoration-white/40 decoration-2 sm:decoration-4 underline-offset-4"> smart with money</span>.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto">
+              <button
+                className="w-full sm:w-auto text-sm md:text-base bg-white text-color3 font-bold py-2 sm:py-4 md:py-5 px-8 md:px-12 rounded-xl md:rounded-2xl hover:bg-gray-100 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 text-base md:text-lg lg:text-xl"
+                onClick={() => {
+                  posthog.capture('section_join_us_clicked')
+                  router.push('/get-involved/partner-with-us')
+                }}
+              >
+                Join the Movement
+              </button>
+              <button
+                className="w-full sm:w-auto bg-white/5 text-sm md:text-base backdrop-blur-md py-2 sm:py-4 text-white border-2 border-white/80 font-bold py-4 md:py-5 px-8 md:px-12 rounded-xl md:rounded-2xl hover:bg-white/20 hover:border-white transition-all duration-300 text-base md:text-lg lg:text-xl"
+                onClick={() => {
+                  posthog.capture('section_contact_us_clicked')
+                  router.push('/get-involved/contact-us')
+                }}
+              >
+                Let's Collaborate
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -690,3 +730,190 @@ function CountUp({ end, suffix, startOn }: { end: number; suffix?: string; start
   return <span>{count.toLocaleString()}{suffix ?? ""}</span>;
 }
 
+
+
+function UpcomingPrograms() {
+  const router = useRouter();
+  const [isVisible, setIsVisible] = useState(false);
+  const [realPrograms, setRealPrograms] = useState<Program[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const cardsPerPage = 6; // Set to 6 per page (3x2 grid)
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const fetchPrograms = async () => {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase
+          .from('programs')
+          .select('*')
+          .eq('status_override', 'upcoming')
+          .order('start_date', { ascending: true }); // Sort by closest date
+
+        if (error) {
+          console.error('Error fetching programs:', error);
+        } else {
+          setRealPrograms(data || []);
+        }
+      } catch (err) {
+        console.error('Unexpected error:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPrograms();
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const displayPrograms = realPrograms.length > 0 ? realPrograms.map(p => ({
+    date: p.start_date ? new Date(p.start_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'TBA',
+    title: p.title,
+    description: p.description,
+    location: p.location || 'Iligan City',
+    tag: p.status_override === 'upcoming' ? 'Upcoming' : 'Event',
+    image: p.image || "https://picsum.photos/seed/event1/800/600", //fallback photo
+    isRegistrationOpen: p.is_registration_open,
+    registrationLink: p.registration_link,
+    id: p.id
+  })) : [];
+
+  const totalPages = Math.ceil(displayPrograms.length / cardsPerPage);
+  const currentPrograms = displayPrograms.slice((currentPage - 1) * cardsPerPage, currentPage * cardsPerPage);
+
+  if (!loading && realPrograms.length === 0) {
+    return null; // Don't show the section if no upcoming events
+  }
+
+  return (
+    <section ref={sectionRef} className="relative py-0 overflow-hidden bg-slate-50">
+      <div className={`transition-all duration-1000 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
+        <div className="flex flex-col lg:flex-row min-h-[600px]">
+          {/* Left Side: Header Info (1/4 - 1/3 width) */}
+          <div className="lg:w-1/3 xl:w-1/3 pt-12 pb-12 px-8 lg:px-12 bg-color3 flex flex-col justify-center">
+            <div className="relative z-10">
+              <div className="flex items-center gap-3 mb-6">
+                <span className="h-1 w-8 bg-white rounded-full"></span>
+                <span className="text-white font-bold tracking-wider text-xs uppercase">Mark Your Calendars</span>
+              </div>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight mb-5">
+                Upcoming Programs & Engagements
+              </h2>
+              <p className="text-white mb-8 text-base lg:text-lg leading-relaxed max-w-sm">
+                Join our mission to empower the next generation. Explore our scheduled workshops and community events.
+              </p>
+              <button 
+                onClick={() => router.push('/programs/upcoming')}
+                className="inline-flex px-4 border-2 border-white rounded-lg p-3 items-center gap-2 text-white bg-white/30 font-bold hover:text-color3 hover:bg-white transition-colors group text-base"
+              >
+                View All Events
+                <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+              </button>
+            </div>
+          </div>
+
+          {/* Right Side: Grid & Pagination */}
+          <div className="lg:w-2/3 xl:w-2/3 py-12 px-6 sm:px-10 lg:px-12 bg-white">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+              {currentPrograms.map((event, index) => (
+                <div 
+                  key={index} 
+                  className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-200/50 border border-slate-100 transition-all duration-300 flex flex-col"
+                >
+                  <div className="aspect-[16/10] overflow-hidden relative">
+                    <img 
+                      src={event.image} 
+                      alt={event.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-lg shadow-sm z-10 text-center">
+                      <span className="block text-base font-black text-slate-900 leading-none">{event.date.split(' ')[1]}</span>
+                      <span className="block text-[9px] font-bold text-slate-500 uppercase">{event.date.split(' ')[0]}</span>
+                    </div>
+                  </div>
+                  
+                  <div className="p-4 flex flex-col flex-grow">
+                    <div className="flex flex-row justify-between items-start mb-2">
+                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-color1 transition-colors line-clamp-1 mb-1.5">
+                        {event.title}
+                      </h3>
+                      <div className="mb-2">
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold ${
+                          event.isRegistrationOpen
+                            ? 'bg-green-50/80 text-green-700'
+                            : 'bg-red-50/80 text-red-700'
+                        }`}>
+                          <span className={`w-1 h-1 rounded-full mr-1 ${
+                            event.isRegistrationOpen ? 'bg-green-500 animate-pulse' : 'bg-red-500'
+                          }`}></span>
+                          {event.isRegistrationOpen ? 'Registration Open' : 'Registration Closed'}
+                        </span>
+                      </div>
+                    </div>
+                    <p className="text-slate-500 text-xs leading-relaxed line-clamp-2 mb-4 flex-grow">
+                      {event.description}
+                    </p>
+                    
+                    <button 
+                      onClick={() => event.registrationLink && window.open(event.registrationLink, '_blank')}
+                      disabled={!event.isRegistrationOpen || !event.registrationLink}
+                      className={`w-full py-2 border rounded-xl font-bold transition-all duration-200 flex items-center justify-center gap-2 text-xs ${
+                        event.isRegistrationOpen && event.registrationLink
+                          ? 'bg-slate-900 border-slate-900 text-white hover:bg-color1 hover:border-color1' 
+                          : 'bg-slate-50 border-slate-100 text-slate-400 cursor-not-allowed'
+                      }`}
+                    >
+                      {!event.registrationLink ? 'Coming Soon' : (event.isRegistrationOpen ? 'Register Now' : 'Closed')}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Pagination Controls */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-center gap-3 mt-8">
+                <button 
+                  onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                  disabled={currentPage === 1}
+                  className="p-2 rounded-full border border-slate-200 text-slate-400 hover:border-color1 hover:text-color1 disabled:opacity-20 transition-all"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <div className="flex gap-1.5">
+                  {[...Array(totalPages)].map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setCurrentPage(i + 1)}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${currentPage === i + 1 ? "w-6 bg-color1" : "w-1.5 bg-slate-200"}`}
+                    />
+                  ))}
+                </div>
+                <button 
+                  onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                  disabled={currentPage === totalPages}
+                  className="p-2 rounded-full border border-slate-200 text-slate-400 hover:border-color1 hover:text-color1 disabled:opacity-20 transition-all"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
