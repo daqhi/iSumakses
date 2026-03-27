@@ -14,7 +14,7 @@ const navItems = {
         name: 'About',
     },
     '/programs/upcoming': {
-        name: 'Programs',
+        name: 'Our Impact',
     },
     '/contact': {
         name: 'Contact',

@@ -74,8 +74,8 @@ export default function EditModal({ program, onClose, onSave, onDelete }: Props)
         e.preventDefault()
         setError(null)
 
-        if (!title.trim() || !slug.trim() || !startDate) {
-            setError('Title, slug, and start date are required.')
+        if (!title.trim() || !startDate) {
+            setError('Title and start date are required.')
             return
         }
 
@@ -84,7 +84,7 @@ export default function EditModal({ program, onClose, onSave, onDelete }: Props)
             await onSave({
                 ...program,
                 title: title.trim(),
-                slug: slug.trim(),
+                slug: slug.trim() || generateSlug(title.trim()),
                 participant_num: participantNum === '' ? null : Number(participantNum),
                 description: description.trim(),
                 image: image.trim(),
@@ -118,6 +118,10 @@ export default function EditModal({ program, onClose, onSave, onDelete }: Props)
             setError((err as Error).message || 'An unexpected error occurred while deleting.')
             setIsDeleting(false)
         }
+    }
+
+    const generateSlug = (text: string) => {
+        return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
     }
 
     return (
