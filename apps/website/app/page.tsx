@@ -436,11 +436,11 @@ function WhatWeDo() {
               </div>
               <div className="h-8 w-px bg-slate-200 hidden sm:block"></div>
               <div className="flex flex-col items-start px-4 py-1.5">
-                <span className="text-color1 font-black tracking-widest text-[10px] sm:text-base uppercase">The 3 Pillars</span>
+                <span className="text-color3 font-black tracking-widest text-[10px] sm:text-base uppercase">The 3 Pillars</span>
               </div>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-black text-slate-900 leading-[1.1] tracking-tight">
-              Empowering the Next <br className="hidden sm:block" /> <span className="text-color1">Digital Natives</span>
+              Empowering the Next <br className="hidden sm:block" /> <span className="text-color3">Digital Natives</span>
             </h2>
           </div>
         </div>
@@ -459,14 +459,14 @@ function WhatWeDo() {
           >
             <div className="group bg-white rounded-xl p-5 shadow-xl shadow-slate-100/50 border border-slate-50 relative overflow-hidden">
               {/* Pillar Number Background Element */}
-              <div className="absolute -top-4 -right-4 text-7xl font-black text-slate-100/50 group-hover:text-color1/10 transition-colors duration-500 select-none pointer-events-none">
+              <div className="absolute -top-4 -right-4 text-7xl font-black text-slate-100/50 group-hover:text-color3/10 transition-colors duration-500 select-none pointer-events-none">
                 0{activeSlide + 1}
               </div>
               
               <div className="relative overflow-hidden rounded-xl mb-6 relative z-10">
                 <div className="relative grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out">
                   <div className="absolute top-2 left-2 z-20">
-                    <span className="bg-color1 text-white text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest shadow-lg">
+                    <span className="bg-color3 text-white text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest shadow-lg">
                       Pillar 0{activeSlide + 1}
                     </span>
                   </div>
@@ -476,13 +476,13 @@ function WhatWeDo() {
                     height={cardSize.height}
                     width={cardSize.width}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-color1/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-color3/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                 </div>
               </div>
               <div className="px-1 relative z-10">
                 <h3 className="text-xl font-black text-slate-900 mb-2">{cards[activeSlide].title}</h3>
                 <p className="text-slate-600 text-base leading-relaxed">{cards[activeSlide].desc}</p>
-                <div className="mt-1 flex items-center text-color1 font-bold">
+                <div className="mt-1 flex items-center text-color3 font-bold">
                   <button 
                     onClick={() => {
                       if (cards[activeSlide].link.startsWith('http')) {
@@ -491,7 +491,7 @@ function WhatWeDo() {
                         router.push(cards[activeSlide].link);
                       }
                     }} 
-                    className="flex flex-row mt-4 text-color1 font-bold group/btn cursor-pointer"
+                    className="flex flex-row mt-4 text-color3 font-bold group/btn cursor-pointer"
                   >
                     Learn More
                     <ArrowRight className="ml-2 h-5 w-5 transform group-hover/btn:translate-x-1 transition-transform" />
@@ -502,16 +502,16 @@ function WhatWeDo() {
           </div>
 
           <div className="flex justify-center items-center gap-4 sm:gap-6 mt-10">
-            <button onClick={goToPrevious} className="h-12 w-12 sm:h-14 sm:w-14 flex items-center justify-center bg-white border border-slate-200 text-slate-900 rounded-full hover:border-color1 hover:text-color1 transition-all shadow-sm">
+            <button onClick={goToPrevious} className="h-12 w-12 sm:h-14 sm:w-14 flex items-center justify-center bg-white border border-slate-200 text-slate-900 rounded-full hover:border-color3 hover:text-color3 transition-all shadow-sm">
               <span className="sr-only">Previous</span>
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" /></svg>
             </button>
             <div className="flex gap-2 sm:gap-2.5">
               {cards.map((_, index) => (
-                <button key={index} onClick={() => setActiveSlide(index)} className={`h-1.5 rounded-full transition-all duration-500 ${index === activeSlide ? "bg-color1 w-8 sm:w-10" : "bg-slate-200 w-3 sm:w-4"}`} />
+                <button key={index} onClick={() => setActiveSlide(index)} className={`h-1.5 rounded-full transition-all duration-500 ${index === activeSlide ? "bg-color3 w-8 sm:w-10" : "bg-slate-200 w-3 sm:w-4"}`} />
               ))}
             </div>
-            <button onClick={goToNext} className="h-12 w-12 sm:h-14 sm:w-14 flex items-center justify-center bg-color1 text-white rounded-full hover:bg-green-700 transition-all shadow-md shadow-green-100">
+            <button onClick={goToNext} className="h-12 w-12 sm:h-14 sm:w-14 flex items-center justify-center bg-color3 text-white rounded-full hover:bg-green-700 transition-all shadow-md shadow-green-100">
               <span className="sr-only">Next</span>
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
             </button>
@@ -520,16 +520,16 @@ function WhatWeDo() {
       ) : (
         <div className={`relative z-10 mx-auto max-w-7xl px-6 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 transition-all duration-1000 delay-500 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'}`}>
           {cards.map((card, index) => (
-            <div key={index} className="group relative bg-white rounded-xl lg:rounded-4xl p-5 lg:p-6 shadow-xl shadow-slate-100/50 border-4 border-maingray hover:border-color1 border-dashed hover:shadow-2xl hover:shadow-slate-200/60 hover:scale-[1.03] transition-all duration-500 overflow-hidden">
+            <div key={index} className="group relative bg-white rounded-xl lg:rounded-4xl p-5 lg:p-6 shadow-xl shadow-slate-100/50 border-4 border-maingray hover:border-color3 border-dashed hover:shadow-2xl hover:shadow-slate-200/60 hover:scale-[1.03] transition-all duration-500 overflow-hidden">
               {/* Pillar Number Background Element */}
-              <div className="absolute -top-6 -right-6 text-9xl font-black text-slate-100/50 group-hover:text-color1/10 transition-colors duration-500 select-none pointer-events-none">
+              <div className="absolute -top-6 -right-6 text-9xl font-black text-slate-100/50 group-hover:text-color3/10 transition-colors duration-500 select-none pointer-events-none">
                 0{index + 1}
               </div>
               
               <div className="relative overflow-hidden rounded-xl lg:rounded-2xl mb-6 lg:mb-8">
                 <div className="relative group-hover:grayscale-0 transition-all duration-700 ease-in-out">
                   <div className="absolute top-3 left-3 z-20">
-                    <span className="bg-color1 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
+                    <span className="bg-color3 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
                       Pillar 0{index + 1}
                     </span>
                   </div>
@@ -540,13 +540,13 @@ function WhatWeDo() {
                     width="100%"
                     tiltRotate={8}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-color1/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-color3/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                 </div>
               </div>
               <div className="px-1 lg:px-2 relative z-10">
-                <h3 className="text-xl lg:text-2xl font-black text-slate-900 mb-2 lg:mb-3 group-hover:text-color1 transition-colors">{card.title}</h3>
+                <h3 className="text-xl lg:text-2xl font-black text-slate-900 mb-2 lg:mb-3 group-hover:text-color3 transition-colors">{card.title}</h3>
                 <p className="text-slate-600 text-base lg:text-lg leading-relaxed">{card.desc}</p>
-                <div className="mt-1 lg:mt-2 flex items-center text-color1 font-bold group/btn cursor-pointer">
+                <div className="mt-1 lg:mt-2 flex items-center text-color3 font-bold group/btn cursor-pointer">
                   <button 
                     onClick={() => {
                       if (card.link.startsWith('http')) {
@@ -555,7 +555,7 @@ function WhatWeDo() {
                         router.push(card.link);
                       }
                     }} 
-                    className=" flex flex-row mt-4 text-color1 font-bold group/btn cursor-pointer"
+                    className=" flex flex-row mt-4 text-color3 font-bold group/btn cursor-pointer"
                   >
                     Learn More
                     <ArrowRight className="ml-2 h-5 w-5 transform group-hover/btn:translate-x-1 transition-transform" />
@@ -624,7 +624,7 @@ function Question() {
               hoverSpeed={0}
               scaleOnHover
               fadeOut={true}
-              fadeOutColor="#f8fafc"
+              fadeOutColor="#ffffff"
               ariaLabel="Strategic Partners"
               onItemClick={(item) => posthog.capture('partner_logo_clicked', { partner_name: item.alt, target_url: item.href })}
             />
@@ -641,7 +641,7 @@ function Question() {
               hoverSpeed={0}
               scaleOnHover
               fadeOut={true}
-              fadeOutColor="#f8fafc"
+              fadeOutColor="#ffffff"
               ariaLabel="Ecosystem Partners"
               onItemClick={(item) => posthog.capture('partner_logo_clicked', { partner_name: item.alt, target_url: item.href })}
             />
@@ -847,7 +847,7 @@ function UpcomingPrograms() {
                   
                   <div className="p-4 flex flex-col flex-grow">
                     <div className="flex flex-row justify-between items-start mb-2">
-                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-color1 transition-colors line-clamp-1 mb-1.5">
+                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-color3 transition-colors line-clamp-1 mb-1.5">
                         {event.title}
                       </h3>
                       <div className="mb-2">
@@ -872,7 +872,7 @@ function UpcomingPrograms() {
                       disabled={!event.isRegistrationOpen || !event.registrationLink}
                       className={`w-full py-2 border rounded-xl font-bold transition-all duration-200 flex items-center justify-center gap-2 text-xs ${
                         event.isRegistrationOpen && event.registrationLink
-                          ? 'bg-slate-900 border-slate-900 text-white hover:bg-color1 hover:border-color1' 
+                          ? 'bg-slate-900 border-slate-900 text-white hover:bg-color3 hover:border-color3' 
                           : 'bg-slate-50 border-slate-100 text-slate-400 cursor-not-allowed'
                       }`}
                     >
@@ -889,7 +889,7 @@ function UpcomingPrograms() {
                 <button 
                   onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="p-2 rounded-full border border-slate-200 text-slate-400 hover:border-color1 hover:text-color1 disabled:opacity-20 transition-all"
+                  className="p-2 rounded-full border border-slate-200 text-slate-400 hover:border-color3 hover:text-color3 disabled:opacity-20 transition-all"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" /></svg>
                 </button>
@@ -898,14 +898,14 @@ function UpcomingPrograms() {
                     <button
                       key={i}
                       onClick={() => setCurrentPage(i + 1)}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${currentPage === i + 1 ? "w-6 bg-color1" : "w-1.5 bg-slate-200"}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${currentPage === i + 1 ? "w-6 bg-color3" : "w-1.5 bg-slate-200"}`}
                     />
                   ))}
                 </div>
                 <button 
                   onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                   disabled={currentPage === totalPages}
-                  className="p-2 rounded-full border border-slate-200 text-slate-400 hover:border-color1 hover:text-color1 disabled:opacity-20 transition-all"
+                  className="p-2 rounded-full border border-slate-200 text-slate-400 hover:border-color3 hover:text-color3 disabled:opacity-20 transition-all"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
                 </button>
