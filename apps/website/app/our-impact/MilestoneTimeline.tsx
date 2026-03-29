@@ -385,8 +385,12 @@ export default function MilestoneTimeline({
             <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
                 {events.length === 0 ? <EmptyState /> : (
                     <div className="relative">
-                        <div className="absolute left-3.5 top-0 bottom-0 w-px bg-gradient-to-b from-color3/60 via-color3/20 to-transparent lg:hidden" />
-                        <div className="hidden lg:block absolute left-1/2 -translate-x-px top-0 bottom-0 w-px bg-gradient-to-b from-color3/60 via-color3/20 to-transparent" />
+                        {/* MOBILE LINE - Increased width and opacity for Vercel visibility */}
+                        <div className="absolute left-[13px] top-0 bottom-0 w-0.5 bg-gradient-to-b from-color3/80 via-color3/30 to-transparent lg:hidden z-0" />
+                        
+                        {/* DESKTOP LINE - Increased width and opacity for Vercel visibility */}
+                        <div className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-color3/80 via-color3/30 to-transparent z-0" />
+                        
                         <div className="space-y-10 lg:space-y-14">
                             {grouped.map((group) => (
                                 <div key={group.year}>
