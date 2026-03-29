@@ -1,0 +1,53 @@
+import { createClient } from "@repo/supabase/server";
+import { Program } from "@repo/supabase/types";
+import MilestoneTimeline from "./MilestoneTimeline";
+import { DEFAULT_OUR_IMPACT_CONTENT } from "../../lib/constants/default-content";
+
+export default async function OurImpactPage() {
+    const supabase = await createClient();
+    const now = new Date().toISOString();
+    
+    // 1. Fetch Page Header Content from CMS
+    const { data: pageData } = await supabase
+        .from('pages')
+        .select('sections')
+        .eq('slug', 'our-impact')
+        .eq('status', 'published')
+        .single();
+
+    // 2. Fetch milestones
+    const { data, error } = await supabase
+        .from("programs")
+        .select("*")
+        .eq("status", "published")
+        .order("start_date", { ascending: false });
+
+    if (error) {
+        console.error("Error fetching milestones:", error);
+    }
+
+    const pastEvents = (data as Program[] || []).filter((e) => {
+        if (e.status_override === "past") return true;
+        if (e.status_override === "upcoming") return false;
+        return (e.end_date || e.start_date) < now;
+    });
+
+    // Helper to extract section data with a default fallback
+    const getSection = (key: string, fallback: any) => {
+        const section = pageData?.sections?.find((s: any) => s.key === key);
+        return section?.data || fallback;
+    };
+
+    const headerContent = getSection('header', DEFAULT_OUR_IMPACT_CONTENT.header);
+    const heroContent = getSection('hero', DEFAULT_OUR_IMPACT_CONTENT.hero);
+    const approachContent = getSection('approach', DEFAULT_OUR_IMPACT_CONTENT.approach);
+
+    return (
+        <MilestoneTimeline 
+            initialEvents={pastEvents} 
+            headerContent={headerContent}
+            heroContent={heroContent}
+            approachContent={approachContent}
+        />
+    );
+}

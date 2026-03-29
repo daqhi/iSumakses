@@ -1,5 +1,5 @@
 import { OfficersCard } from "@/app/components/officersCard";
-import { createClient } from "@repo/supabase/client";
+import { createClient } from "@repo/supabase/server";
 import { Officer, Department } from "@repo/supabase/types"
 
 export const metadata = {
@@ -10,7 +10,7 @@ export const metadata = {
 export const revalidate = 60; // Keep it fresh
 
 export default async function Officers() {
-    const supabase = createClient();
+    const supabase = await createClient();
 
     // Fetch published officers with department info
     const { data } = await supabase

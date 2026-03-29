@@ -1,7 +1,7 @@
 
 import { Handshake, MessageSquare, ChevronRight } from "lucide-react";
 import { PartnersCard } from "@/app/components/partnersCard";
-import { createClient } from "@repo/supabase/client";
+import { createClient } from "@repo/supabase/server";
 import { Partner } from "@repo/supabase/types"
 
 export const revalidate = 60; // Keep it fresh
@@ -12,8 +12,8 @@ export const metadata = {
 }
 
 export default async function Partners() {
-    const supabase = createClient();
-    
+    const supabase = await createClient();
+
     // Fetch published partners
     const { data } = await supabase
         .from('partners')
@@ -32,7 +32,7 @@ export default async function Partners() {
                     We collaborate with leading organizations to amplify our impact on Filipino youth digital literacy.
                 </p>
             </div>
-            
+
             {/* Partners Grid */}
             <div className="w-full max-w-7xl mx-auto px-4 sm:px-10 py-16 md:py-24">
                 {activePartners.length > 0 ? (
@@ -56,21 +56,21 @@ export default async function Partners() {
 
             {/* Enhanced CTA Section */}
             <div className="w-full max-w-5xl mx-auto px-4 pb-20">
-                <div className="bg-slate-900 rounded-[2rem] p-8 md:p-16 text-center relative overflow-hidden group shadow-2xl shadow-slate-200">
+                <div className="rounded-3xl bg-gradient-to-br from-color1/5 to-color2/5 px-6 py-10 sm:px-12 sm:py-20 animate-in fade-in zoom-in-95 duration-1000 delay-300 fill-mode-both">
                     {/* Background decoration */}
                     <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-color1/20 rounded-full blur-3xl opacity-50 group-hover:scale-110 transition-transform duration-700" />
                     <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-64 h-64 bg-color4/10 rounded-full blur-3xl opacity-50 group-hover:scale-110 transition-transform duration-700" />
-                    
+
                     <div className="relative z-10 flex flex-col items-center">
                         <MessageSquare className="w-10 h-10 text-color1 mb-6" />
-                        <h3 className="text-2xl md:text-3xl font-black text-white mb-4">
+                        <h3 className="text-2xl md:text-3xl font-black text-color1 mb-4">
                             Interested in partnering with us?
                         </h3>
                         <p className="text-slate-400 md:text-lg max-w-2xl mb-10">
                             Join our growing ecosystem of organizations dedicated to digital literacy. Let&apos;s explore how we can collaborate to create lasting community impact.
                         </p>
-                        <a 
-                            href="/contact" 
+                        <a
+                            href="/contact"
                             className="inline-flex items-center px-8 py-4 bg-color1 hover:bg-green-700 text-white font-bold rounded-2xl transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-green-500/20 active:scale-95"
                         >
                             Contact Us

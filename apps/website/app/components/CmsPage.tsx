@@ -1,10 +1,10 @@
-import { createClient } from "@repo/supabase/client"
+import { createClient } from "@repo/supabase/server"
 import { PageSection } from "@repo/supabase/types"
 
 export const revalidate = 60; // Keep dynamic but fast
 
 export default async function CmsPage({ slug, fallbackTitle }: { slug: string, fallbackTitle: string }) {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data: page } = await supabase.from('pages').select('*').eq('slug', slug).eq('status', 'published').single();
     
     if (!page) {

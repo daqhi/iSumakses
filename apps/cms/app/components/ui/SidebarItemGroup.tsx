@@ -9,6 +9,7 @@ export type SidebarItem = {
     label: string
     href: string
     icon?: ReactNode
+    exact?: boolean
 }
 
 type SidebarItemGroupProps = {
@@ -20,7 +21,10 @@ type SidebarItemGroupProps = {
 export default function SidebarItemGroup({ label, items, defaultOpen = true }: SidebarItemGroupProps) {
     const [isOpen, setIsOpen] = useState(defaultOpen)
     const pathname = usePathname()
-    const hasActiveChild = items.some((item) => pathname === item.href || pathname.startsWith(item.href + '/'))
+    const hasActiveChild = items.some((item) => {
+        if (item.exact) return pathname === item.href
+        return pathname === item.href || pathname.startsWith(item.href + '/')
+    })
 
     return (
         <div>
@@ -41,7 +45,9 @@ export default function SidebarItemGroup({ label, items, defaultOpen = true }: S
             )}
             <div className={`flex flex-col gap-0.5 overflow-hidden transition-all duration-200 ease-in-out ${isOpen ? 'max-h-96 opacity-100 mt-0.5' : 'max-h-0 opacity-0'}`}>
                 {items.map((item) => {
-                    const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
+                    const isActive = item.exact 
+                        ? pathname === item.href 
+                        : (pathname === item.href || pathname.startsWith(item.href + '/'))
                     return (
                         <Link
                             key={item.href}

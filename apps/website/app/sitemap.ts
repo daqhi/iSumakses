@@ -42,16 +42,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.7,
         },
         {
-            url: `${siteUrl}/programs/upcoming`,
+            url: `${siteUrl}/our-impact`,
             lastModified: now,
             changeFrequency: 'weekly',
             priority: 0.9,
-        },
-        {
-            url: `${siteUrl}/programs/past`,
-            lastModified: now,
-            changeFrequency: 'weekly',
-            priority: 0.7,
         },
         {
             url: `${siteUrl}/get-involved/volunteer`,

@@ -13,7 +13,7 @@ const navItems = {
     '/about/overview': {
         name: 'About',
     },
-    '/programs/upcoming': {
+    '/our-impact': {
         name: 'Our Impact',
     },
     '/contact': {

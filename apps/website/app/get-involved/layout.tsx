@@ -14,7 +14,7 @@ export default function GetInvolvedLayout({
 
     return (
         //TO FIX: add hover animation to the nav links, and make the active link more visually distinct
-        <main className="min-h-screen bg-white px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
+        <main className="min-h-screen px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
             <div className="mx-auto flex w-full max-w-7xl flex-col items-center">
                 {/* <MiniGetInvolvedLayout /> */}
                 <div className="w-full max-w-5xl sm:py-2">

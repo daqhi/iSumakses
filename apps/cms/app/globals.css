@@ -20,14 +20,17 @@
 } */
 
 body {
-  background-color: var(--background);
+  background-color: #ffffff;
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+
+
 /* Ensure default elements use the foreground/background */
 @layer base {
+
   html,
   button,
   input,

@@ -43,8 +43,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${axiforma.className} ${axiforma.variable} antialiased`}
+        className={`${axiforma.className} ${axiforma.variable} antialiased min-h-screen relative`}
       >
+        <div 
+          className="absolute inset-0 pointer-events-none -z-10"
+          style={{
+            backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)), url('/logo.svg')`,
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition: 'center top',
+            backgroundSize: 'auto 500vmin',
+          }}
+        />
         {children}
       </body>
     </html>

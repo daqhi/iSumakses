@@ -5,13 +5,14 @@ import { Navbar } from "./components/nav";
 import Footer from "./components/footer";
 import { PostHogProvider } from "./components/PostHogProvider";
 import { Suspense } from "react";
+import { LogoBackground } from "./components/LogoBackground";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3010';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.isumakses.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -22,6 +23,9 @@ export const metadata: Metadata = {
   description: "Empowering Filipino youth to be digitally smart and financially equipped. Learn safe online habits and financial literacy to spark change in your community.",
   keywords: [
     "i-Sumakses",
+    "isumakses",
+    "i sumakses",
+    "youth empowerment",
     "youth empowerment",
     "digital literacy",
     "financial literacy",
@@ -80,6 +84,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "i-Sumakses",
+    alternateName: ["isumakses", "i sumakses"],
     description: "Empowering Filipino youth to be digitally smart and financially equipped.",
     url: siteUrl,
     logo: `${siteUrl}/branding/LOGO.png`,
@@ -112,7 +117,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${geistMono.variable} antialiased`}>
+      <body className={`${geistMono.variable} antialiased min-h-screen relative`}>
+        <LogoBackground />
+
         <PostHogProvider>
           <Suspense fallback={null}>
           </Suspense>

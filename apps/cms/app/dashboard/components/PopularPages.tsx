@@ -3,7 +3,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { ExternalLink } from 'lucide-react'
 
-const WEBSITE_URL = process.env.NEXT_PUBLIC_WEBSITE_URL || 'http://localhost:3010'
+const WEBSITE_URL = process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://www.isumakses.com'
 
 interface PopularPagesProps {
   data?: {
@@ -66,9 +66,9 @@ export default function PopularPages({ data }: PopularPagesProps) {
                   <ExternalLink size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                 </p>
                 <div className="flex items-center gap-2 mt-0.5">
-                    <p className="text-[10px] text-gray-400">Visitors: {page.visitors.toLocaleString()}</p>
-                    <span className="w-1 h-1 rounded-full bg-gray-200" />
-                    <p className="text-[10px] text-gray-400">Views: {page.views.toLocaleString()}</p>
+                  <p className="text-[10px] text-gray-400">Visitors: {page.visitors.toLocaleString()}</p>
+                  <span className="w-1 h-1 rounded-full bg-gray-200" />
+                  <p className="text-[10px] text-gray-400">Views: {page.views.toLocaleString()}</p>
                 </div>
               </div>
             </div>

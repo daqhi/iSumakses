@@ -6,12 +6,12 @@ import { createClient } from '@repo/supabase/client'
 import { getPageBySlug, updatePage, createPage, deletePage } from '@/src/lib/db/pages'
 import type { PageSection, Status } from '@/src/lib/types'
 import RichTextEditor from '../components/RichTextEditor'
+import MediaPickerModal from '../components/MediaPickerModal'
+import { FileText, ImageIcon } from 'lucide-react'
 
 // ─── Section field schema ────────────────────────────────────────────────────
-// For each page slug, define what fields are editable in the CMS panel.
-// The website pages read these exact keys from the `sections` array in Supabase.
 
-type FieldType = 'text' | 'textarea' | 'richtext' | 'list'
+type FieldType = 'text' | 'textarea' | 'richtext' | 'list' | 'image'
 
 interface FieldSchema {
     key: string
@@ -27,6 +27,110 @@ interface SectionSchema {
 }
 
 const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
+    'home': [
+        {
+            key: 'hero', label: 'Hero Banner', fields: [
+                { key: 'heading', label: 'Heading', type: 'text', placeholder: 'Step by Step to Digital and Financial Sakses' },
+                { key: 'subheading', label: 'Subheading', type: 'textarea', placeholder: 'i-SUMAKSES empowers youth...' },
+                { key: 'cta_text', label: 'CTA Button Text', type: 'text', placeholder: 'Join the Movement' },
+                { key: 'cta_link', label: 'CTA Button Link', type: 'text', placeholder: '/get-involved/join-us' },
+                { key: 'image1', label: 'Carousel Image 1', type: 'image' },
+                { key: 'image2', label: 'Carousel Image 2', type: 'image' },
+                { key: 'image3', label: 'Carousel Image 3', type: 'image' },
+            ]
+        },
+        {
+            key: 'stats', label: 'Impact Statistics', fields: [
+                { key: 'online_reach', label: 'Online Reach', type: 'text', placeholder: '2400000' },
+                { key: 'followers', label: 'Social Media Followers', type: 'text', placeholder: '15000' },
+                { key: 'workshop_participants', label: 'Workshop Participants', type: 'text', placeholder: '3500' },
+                { key: 'communities', label: 'Communities Reached', type: 'text', placeholder: '45' },
+            ]
+        },
+        {
+            key: 'what_we_do', label: 'Pillar 1: Social Media', fields: [
+                { key: 'p1_title', label: 'Title', type: 'text' },
+                { key: 'p1_desc', label: 'Description', type: 'textarea' },
+                { key: 'p1_link', label: 'Link', type: 'text' },
+                { key: 'p1_image1', label: 'Image 1', type: 'image' },
+                { key: 'p1_image2', label: 'Image 2', type: 'image' },
+                { key: 'p1_image3', label: 'Image 3', type: 'image' },
+            ]
+        },
+        {
+            key: 'what_we_do_2', label: 'Pillar 2: Workshops', fields: [
+                { key: 'p2_title', label: 'Title', type: 'text' },
+                { key: 'p2_desc', label: 'Description', type: 'textarea' },
+                { key: 'p2_link', label: 'Link', type: 'text' },
+                { key: 'p2_image1', label: 'Image 1', type: 'image' },
+                { key: 'p2_image2', label: 'Image 2', type: 'image' },
+                { key: 'p2_image3', label: 'Image 3', type: 'image' },
+            ]
+        },
+        {
+            key: 'what_we_do_3', label: 'Pillar 3: Partnerships', fields: [
+                { key: 'p3_title', label: 'Title', type: 'text' },
+                { key: 'p3_desc', label: 'Description', type: 'textarea' },
+                { key: 'p3_link', label: 'Link', type: 'text' },
+                { key: 'p3_image1', label: 'Image 1', type: 'image' },
+                { key: 'p3_image2', label: 'Image 2', type: 'image' },
+                { key: 'p3_image3', label: 'Image 3', type: 'image' },
+            ]
+        },
+        {
+            key: 'partners', label: 'Partners Section Header', fields: [
+                { key: 'heading', label: 'Heading', type: 'text', placeholder: 'Backed by Global Leaders...' },
+            ]
+        },
+        {
+            key: 'footer_cta', label: 'Bottom CTA Section', fields: [
+                { key: 'title', label: 'Title', type: 'text', placeholder: 'Ready to make a difference?' },
+                { key: 'text', label: 'Text Content', type: 'textarea' },
+            ]
+        }
+    ],
+    'our-impact': [
+        {
+            key: 'header', label: 'Page Header', fields: [
+                { key: 'title', label: 'Title', type: 'text' },
+                { key: 'subtitle', label: 'Subtitle', type: 'textarea' },
+            ]
+        },
+        {
+            key: 'hero', label: 'Impact Hero', fields: [
+                { key: 'hero_bg', label: 'Background Image', type: 'image' },
+                { key: 'hero_label', label: 'Hero Small Label', type: 'text' },
+                { key: 'hero_heading_white', label: 'Heading (White Text)', type: 'text' },
+                { key: 'hero_heading_accent', label: 'Heading (Accent Text)', type: 'text' },
+                { key: 'hero_description', label: 'Hero Description', type: 'textarea' },
+                { key: 'hero_subline', label: 'Hero Subline (Bold)', type: 'text' },
+            ]
+        },
+        {
+            key: 'approach', label: 'Our Approach (3 Pillars)', fields: [
+                { key: 'approach_label', label: 'Section Label', type: 'text' },
+                { key: 'approach_heading', label: 'Section Heading', type: 'text' },
+                { key: 'approach_heading_accent', label: 'Heading Accent', type: 'text' },
+                
+                { key: 'p1_title', label: 'Pillar 1 Title', type: 'text' },
+                { key: 'p1_body', label: 'Pillar 1 Body', type: 'textarea' },
+                
+                { key: 'p2_title', label: 'Pillar 2 Title', type: 'text' },
+                { key: 'p2_body', label: 'Pillar 2 Body', type: 'textarea' },
+                
+                { key: 'p3_title', label: 'Pillar 3 Title', type: 'text' },
+                { key: 'p3_body', label: 'Pillar 3 Body', type: 'textarea' },
+            ]
+        }
+    ],
+    'contact': [
+        {
+            key: 'header', label: 'Header Section', fields: [
+                { key: 'title', label: 'Title', type: 'text', placeholder: 'Get in Touch' },
+                { key: 'subtitle', label: 'Subtitle', type: 'textarea' }
+            ]
+        }
+    ],
     'about/overview': [
         {
             key: 'heading', label: 'Page Heading', fields: [
@@ -158,7 +262,6 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
             ]
         }
     ],
-    // default generic sections for all other pages
     '__default__': [
         {
             key: 'content', label: 'Page Content', fields: [
@@ -207,31 +310,29 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
     const [isDirty, setIsDirty] = useState(false)
     const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
     const [pageId, setPageId] = useState<string | null>(null)
-    const [previewKey, setPreviewKey] = useState(0) // bump to reload iframe
+    const [previewKey, setPreviewKey] = useState(0)
 
-    // Meta fields
+    const [isImagePickerOpen, setIsImagePickerOpen] = useState(false)
+    const [activeImageField, setActiveImageField] = useState<{ sectionKey: string, fieldKey: string } | null>(null)
+
     const [title, setTitle] = useState('')
     const [slug, setSlug] = useState('')
     const [status, setStatus] = useState<Status>('draft')
-
-    // Section data keyed by section key
     const [sectionData, setSectionData] = useState<Record<string, Record<string, unknown>>>({})
     const iframeRef = useRef<HTMLIFrameElement>(null)
+    const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({})
 
     const handleIframeLoad = () => {
         if (!iframeRef.current) return
         try {
             const doc = iframeRef.current.contentDocument || iframeRef.current.contentWindow?.document
             if (!doc) return
-
             doc.addEventListener("click", (e) => {
                 const target = e.target as HTMLElement
-                if (target.tagName === "A" || target.closest('a')) {
-                    e.preventDefault()
-                }
+                if (target.tagName === "A" || target.closest('a')) e.preventDefault()
             })
         } catch (err) {
-            console.warn("Could not attach click listener to iframe (likely cross-origin restriction):", err)
+            console.warn("Iframe access denied:", err)
         }
     }
 
@@ -277,12 +378,27 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
         return (val as string) ?? ''
     }
 
+    const scrollToSection = (key: string) => {
+        sectionRefs.current[key]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+
     const handleSave = async () => {
         setIsSaving(true)
         setMessage(null)
         try {
             const sections = dataToSections(schema, sectionData)
             const input = { title, slug, status, sections }
+
+            if (slugParams === 'home' && sectionData.stats) {
+                const statsValue = {
+                    online_reach: Number(sectionData.stats.online_reach) || 0,
+                    socmed_followers: Number(sectionData.stats.followers) || 0, // sync with global key naming
+                    youth_empowered: Number(sectionData.stats.workshop_participants) || 0,
+                    programs_conducted: Number(sectionData.stats.communities) || 0,
+                }
+                await supabase.from('site_settings').upsert({ key: 'stats', value: statsValue })
+            }
+
             if (isNew) {
                 const { error } = await createPage(supabase, input)
                 if (error) throw error
@@ -294,33 +410,19 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
                 if (error) throw error
                 setMessage({ type: 'success', text: 'Saved!' })
                 setIsDirty(false)
-                setPreviewKey(k => k + 1) // Reload iframe to reflect changes
+                setPreviewKey(k => k + 1)
                 setTimeout(() => setMessage(null), 3000)
             }
-        } catch (err: unknown) {
-            setMessage({ type: 'error', text: (err as Error).message || 'Failed to save.' })
+        } catch (err: any) {
+            setMessage({ type: 'error', text: err.message || 'Failed to save.' })
         } finally {
             setIsSaving(false)
         }
     }
 
-    const handleDelete = async () => {
-        if (!pageId || isNew || !window.confirm('Delete this page?')) return
-        setIsSaving(true)
-        try {
-            const { error } = await deletePage(supabase, pageId)
-            if (error) throw error
-            router.push('/dashboard/pages')
-        } catch (err: unknown) {
-            setMessage({ type: 'error', text: (err as Error).message || 'Failed to delete.' })
-            setIsSaving(false)
-        }
-    }
-
-    const toggleStatus = async () => {
-        const next: Status = status === 'published' ? 'draft' : 'published'
-        setStatus(next)
-        markDirty()
+    const openImagePicker = (sectionKey: string, fieldKey: string) => {
+        setActiveImageField({ sectionKey, fieldKey })
+        setIsImagePickerOpen(true)
     }
 
     if (isLoading) {
@@ -331,185 +433,109 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                     </svg>
-                    Loading page...
+                    Loading...
                 </div>
             </div>
         )
     }
 
-    const previewUrl = isNew ? null : `${WEBSITE_BASE_URL}/${slugParams}?preview=true`
+    const previewUrl = isNew ? null : `${WEBSITE_BASE_URL}/${slugParams === 'home' ? '' : slugParams}${slugParams === 'home' ? '?' : '&'}preview=true`
 
     return (
         <div className="flex flex-col h-[calc(100vh-64px)] overflow-hidden">
-            {/* Top Bar */}
+            <MediaPickerModal open={isImagePickerOpen} onClose={() => setIsImagePickerOpen(false)} onSelect={(u) => activeImageField && updateField(activeImageField.sectionKey, activeImageField.fieldKey, u)} />
+
             <div className="flex items-center justify-between px-5 py-3 border-b border-gray-200 bg-white shrink-0 gap-4">
                 <div className="flex items-center gap-3 min-w-0">
-                    <button
-                        onClick={() => router.push('/dashboard/pages')}
-                        className="text-gray-500 hover:text-gray-800 transition-colors p-1 rounded-lg hover:bg-gray-100 cursor-pointer"
-                        title="Back to pages"
-                    >
-                        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                        </svg>
+                    <button onClick={() => router.push('/dashboard/pages')} className="text-gray-500 hover:text-gray-800 p-1 rounded-lg hover:bg-gray-100 cursor-pointer">
+                        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
                     </button>
                     <div className="min-w-0">
-                        <input
-                            value={title}
-                            onChange={e => { setTitle(e.target.value); markDirty() }}
-                            className="text-base font-semibold text-gray-900 bg-transparent border-none outline-none w-full truncate focus:ring-1 focus:ring-blue-200 rounded px-1"
-                            placeholder="Page title"
-                        />
+                        <input value={title} onChange={e => { setTitle(e.target.value); markDirty() }} className="text-base font-semibold text-gray-900 bg-transparent border-none outline-none w-full truncate focus:ring-1 focus:ring-blue-200 rounded px-1" />
                         <p className="text-xs text-gray-400 font-mono px-1">/{slug}</p>
                     </div>
                 </div>
-
                 <div className="flex items-center gap-2 shrink-0">
-                    {/* Status toggle */}
-                    <button
-                        onClick={toggleStatus}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${STATUS_STYLES[status]}`}
-                    >
-                        <span className={`h-1.5 w-1.5 rounded-full ${status === 'published' ? 'bg-green-500' : status === 'draft' ? 'bg-amber-500' : 'bg-gray-400'}`} />
-                        {status === 'published' ? 'Published' : status === 'draft' ? 'Draft' : 'Archived'}
-                        <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 opacity-60" fill="currentColor">
-                            <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                        </svg>
+                    <button onClick={() => { setStatus(status === 'published' ? 'draft' : 'published'); markDirty() }} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${STATUS_STYLES[status]}`}>
+                        <span className={`h-1.5 w-1.5 rounded-full ${status === 'published' ? 'bg-green-500' : 'bg-amber-500'}`} />
+                        {status.toUpperCase()}
                     </button>
-
-                    {isDirty && (
-                        <span className="text-xs text-amber-600 font-medium px-2">Unsaved changes</span>
-                    )}
-
-                    {message && (
-                        <span className={`text-xs font-medium px-2 ${message.type === 'error' ? 'text-red-600' : 'text-green-600'}`}>
-                            {message.text}
-                        </span>
-                    )}
-
-                    {!isNew && (
-                        <button
-                            onClick={handleDelete}
-                            disabled={isSaving}
-                            className="px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
-                        >
-                            Delete
-                        </button>
-                    )}
-
-                    {previewUrl && (
-                        <a
-                            href={previewUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="px-3 py-1.5 text-xs font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-                        >
-                            Open ↗
-                        </a>
-                    )}
-
-                    <button
-                        onClick={handleSave}
-                        disabled={isSaving}
-                        className="px-4 py-1.5 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 cursor-pointer"
-                    >
+                    {isDirty && <span className="text-xs text-amber-600 font-medium px-2">Unsaved</span>}
+                    {message && <span className={`text-xs font-medium px-2 ${message.type === 'error' ? 'text-red-600' : 'text-green-600'}`}>{message.text}</span>}
+                    <button onClick={handleSave} disabled={isSaving} className="px-4 py-1.5 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 cursor-pointer">
                         {isSaving ? 'Saving…' : 'Save'}
                     </button>
                 </div>
             </div>
 
-            {/* Split view */}
             <div className="flex flex-1 overflow-hidden">
-                {/* Left: Website preview iframe */}
                 {!isNew && previewUrl ? (
-                    <div className="flex-1 bg-gray-100 border-r border-gray-200 overflow-hidden relative">
-                        <div className="absolute top-2 left-3 text-xs text-gray-400 font-medium z-10 bg-white/80 backdrop-blur px-2 py-0.5 rounded-full">
-                            Live Preview (refreshes on Save)
-                        </div>
-                        <iframe
-                            key={previewKey}
-                            ref={iframeRef}
-                            src={previewUrl}
-                            onLoad={handleIframeLoad}
-                            className="w-full h-full border-none scale-[0.85] origin-top-left"
-                            style={{ width: '118%', height: '118%' }}
-                            title="Page Preview"
-                            sandbox="allow-scripts allow-same-origin"
-                        />
+                    <div className="flex-1 bg-gray-100 border-r border-gray-200 overflow-hidden relative group">
+                        <div className="absolute top-2 left-3 text-[10px] font-black uppercase tracking-widest text-gray-400 z-10 bg-white/80 backdrop-blur px-2.5 py-1 rounded-full shadow-sm">Live Preview</div>
+                        <iframe key={previewKey} ref={iframeRef} src={previewUrl} onLoad={handleIframeLoad} className="w-full h-full border-none scale-[0.9] origin-top-left translate-x-4 translate-y-4" style={{ width: '111%', height: '111%' }} title="Preview" />
                     </div>
                 ) : (
-                    <div className="flex-1 bg-gray-50 border-r border-gray-200 flex items-center justify-center">
-                        <div className="text-center text-gray-400">
-                            <svg className="h-16 w-16 mx-auto mb-3 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
-                            <p className="text-sm font-medium">Save the page first to enable live preview</p>
+                    <div className="flex-1 bg-gray-50 border-r border-gray-200 flex items-center justify-center text-center p-12">
+                        <div className="max-w-xs space-y-4">
+                            <div className="h-16 w-16 bg-white rounded-2xl shadow-sm border border-gray-200 flex items-center justify-center mx-auto text-gray-300"><FileText size={32} /></div>
+                            <p className="text-sm font-semibold text-gray-900">Preview Unavailable</p>
+                            <p className="text-xs text-gray-400">Save this page to initialize the live preview system.</p>
                         </div>
                     </div>
                 )}
 
-                {/* Right: Section editor panel */}
-                <div className="w-[400px] shrink-0 flex flex-col overflow-hidden bg-white">
-                    <div className="px-4 py-3 border-b border-gray-100 bg-gray-50">
-                        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Page Sections</p>
-                        <p className="text-xs text-gray-400 mt-0.5">Edit the text content of each section</p>
+                <div className="w-[480px] shrink-0 flex flex-col overflow-hidden bg-white border-l border-gray-100">
+                    {/* Secondary Navigation (TOC) */}
+                    <div className="flex items-center gap-1.5 px-4 py-2 bg-gray-50 border-b border-gray-100 overflow-x-auto no-scrollbar">
+                        {schema.map(s => (
+                            <button
+                                key={s.key}
+                                onClick={() => scrollToSection(s.key)}
+                                className="whitespace-nowrap px-2.5 py-1 rounded-md text-[10px] font-bold text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-all uppercase tracking-wider cursor-pointer"
+                            >
+                                {s.label}
+                            </button>
+                        ))}
                     </div>
 
-                    <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
-                        {/* Slug field (only for new pages) */}
+                    <div className="flex-1 overflow-y-auto px-6 py-6 space-y-8 pb-32">
                         {isNew && (
-                            <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
-                                <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">Page Slug</label>
-                                <input
-                                    value={slug}
-                                    onChange={e => { setSlug(e.target.value); markDirty() }}
-                                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm font-mono focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
-                                    placeholder="e.g. about/overview"
-                                />
+                            <div className="space-y-2">
+                                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-[.2em]">Route Path (Slug)</label>
+                                <input value={slug} onChange={e => { setSlug(e.target.value); markDirty() }} className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm font-mono focus:border-blue-500 focus:outline-none bg-gray-50" placeholder="e.g. products/latest" />
                             </div>
                         )}
 
                         {schema.map(section => (
-                            <div key={section.key} className="bg-gray-50 rounded-xl p-4 border border-gray-200 space-y-3">
-                                <p className="text-xs font-semibold text-gray-600 uppercase tracking-wider">{section.label}</p>
-                                {section.fields.map(field => (
-                                    <div key={field.key}>
-                                        {field.type === 'text' && (
-                                            <input
-                                                value={getFieldValue(section.key, field.key)}
-                                                onChange={e => updateField(section.key, field.key, e.target.value)}
-                                                placeholder={field.placeholder}
-                                                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
-                                            />
-                                        )}
-                                        {field.type === 'textarea' && (
-                                            <textarea
-                                                value={getFieldValue(section.key, field.key)}
-                                                onChange={e => updateField(section.key, field.key, e.target.value)}
-                                                placeholder={field.placeholder}
-                                                rows={4}
-                                                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none"
-                                            />
-                                        )}
-                                        {field.type === 'list' && (
-                                            <div>
-                                                <textarea
-                                                    value={getFieldValue(section.key, field.key)}
-                                                    onChange={e => updateField(section.key, field.key, e.target.value)}
-                                                    placeholder={field.placeholder}
-                                                    rows={5}
-                                                    className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none font-mono"
-                                                />
-                                            </div>
-                                        )}
-                                        {field.type === 'richtext' && (
-                                            <RichTextEditor
-                                                value={getFieldValue(section.key, field.key)}
-                                                onChange={html => updateField(section.key, field.key, html)}
-                                            />
-                                        )}
-                                    </div>
-                                ))}
+                            <div key={section.key} ref={el => { sectionRefs.current[section.key] = el }} className="space-y-4 scroll-mt-20">
+                                <div className="flex items-center justify-between border-b border-gray-100 pb-2">
+                                    <h3 className="text-xs font-black text-gray-900 uppercase tracking-widest">{section.label}</h3>
+                                    {section.key === 'stats' && (
+                                        <button onClick={() => router.push('/dashboard/settings')} className="text-[10px] font-bold text-blue-600 hover:underline">Manage Global Stats ↗</button>
+                                    )}
+                                </div>
+                                <div className="space-y-5">
+                                    {section.fields.map(field => (
+                                        <div key={field.key} className="space-y-1.5">
+                                            <label className="block text-[10px] font-black text-gray-400 uppercase tracking-widest">{field.label}</label>
+                                            {field.type === 'text' && <input value={getFieldValue(section.key, field.key)} onChange={e => updateField(section.key, field.key, e.target.value)} placeholder={field.placeholder} className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none transition-all hover:border-gray-300" />}
+                                            {field.type === 'textarea' && <textarea value={getFieldValue(section.key, field.key)} onChange={e => updateField(section.key, field.key, e.target.value)} placeholder={field.placeholder} rows={3} className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none transition-all hover:border-gray-300 resize-none font-medium" />}
+                                            {field.type === 'list' && <textarea value={getFieldValue(section.key, field.key)} onChange={e => updateField(section.key, field.key, e.target.value)} placeholder={field.placeholder} rows={5} className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-xs font-mono focus:border-blue-500 focus:outline-none bg-gray-50" />}
+                                            {field.type === 'image' && (
+                                                <div className="flex items-center gap-4 p-3 bg-gray-50 rounded-2xl border border-dashed border-gray-200 group">
+                                                    <div className="h-20 w-20 bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden flex items-center justify-center shrink-0">
+                                                        {getFieldValue(section.key, field.key) ? <img src={getFieldValue(section.key, field.key)} className="w-full h-full object-cover" /> : <ImageIcon className="text-gray-200" />}
+                                                    </div>
+                                                    <div className="flex-1 min-w-0 space-y-2">
+                                                        <input value={getFieldValue(section.key, field.key)} onChange={e => updateField(section.key, field.key, e.target.value)} className="w-full bg-transparent text-[11px] font-mono text-gray-500 border-none truncate focus:ring-0 p-0" placeholder="Image URL..." />
+                                                        <button onClick={() => openImagePicker(section.key, field.key)} className="px-3 py-1.5 bg-white text-[10px] font-bold text-gray-900 border border-gray-200 rounded-lg hover:bg-gray-50 shadow-sm transition-all uppercase tracking-wider cursor-pointer">Pick from Media</button>
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {field.type === 'richtext' && <div className="rounded-xl border border-gray-200 overflow-hidden"><RichTextEditor value={getFieldValue(section.key, field.key)} onChange={h => updateField(section.key, field.key, h)} /></div>}
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         ))}
                     </div>

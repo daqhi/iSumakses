@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background: #ffffff;
+  background: transparent;
   position: relative;
   overflow: hidden;
 }
@@ -285,7 +285,7 @@
 
 /* ─── Responsive ─── */
 @media (max-width: 480px) {
-  .card {}
+
 
   .logoImg {
     height: 24px;

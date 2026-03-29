@@ -66,46 +66,7 @@ export default async function Overview() {
                     </div>
                 </section>
 
-                <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-color1/5 to-color2/5 px-6 py-10 sm:px-12 sm:py-20 animate-in fade-in zoom-in-95 duration-1000 delay-300 fill-mode-both">
-                    {/* Decorative elements */}
-                    <img
-                        src="/images/what-we-are-solving.png"
-                        alt="Background Decorative"
-                        className="absolute -bottom-1 -left-5 w-40 sm:w-48 opacity-20 pointer-events-none"
-                    />
-                    <div className="absolute -right-20 -top-20 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-color1/10 blur-[60px] sm:blur-[100px]" />
-                    <div className="absolute -bottom-20 -right-20 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-color2/10 blur-[60px] sm:blur-[100px]" />
-                    
-                    <div className="relative z-10 grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-12 items-center">
-                        <div className="lg:col-span-3 text-left">
-                            <h2 className="text-color1 mb-4 sm:mb-6 text-2xl font-black tracking-tight sm:text-4xl md:text-5xl leading-tight">
-                                {footnoteTitle}
-                            </h2>
-                            <p className="text-sm leading-relaxed text-gray-700 sm:text-lg md:text-xl opacity-90">
-                                {footnote}
-                            </p>
-                        </div>
 
-                        <div className="lg:col-span-2">
-                            <div className="flex flex-col gap-4 sm:gap-6 rounded-3xl bg-white p-6 sm:p-8 shadow-xl shadow-gray-200/50 border border-gray-100 lg:hover:-translate-y-2 transition-transform duration-500">
-                                <div className="flex flex-col sm:flex items-center justify-center sm:items-center gap-3">
-                                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-color2/10 flex items-center justify-center text-color2">
-                                        <Rocket className="w-5 h-5 sm:w-6 sm:h-6" />
-                                    </div>
-                                    <p className="text-xl sm:text-2xl text-center sm:text-start leading-tight font-black text-gray-900">Our Approach</p>
-                                </div>
-                                <ul className="pl-2 sm:pl-4 space-y-2 sm:space-y-4">
-                                    {approachItems.map((item, i) => (
-                                        <li key={i} className="flex items-start gap-3 text-gray-600">
-                                            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-color1 mt-1 flex-shrink-0" />
-                                            <span className="text-xs sm:text-base font-medium leading-snug">{item}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
             </div>
         </main>
     )

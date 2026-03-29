@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSidebar } from '@/src/contexts/SidebarContext'
 import SidebarItemGroup from './ui/SidebarItemGroup'
+import LogoutButton from '../dashboard/LogoutButton'
 import {
     LayoutDashboard,
     FileText,
@@ -14,6 +15,8 @@ import {
     Handshake,
     Mail,
     Settings,
+    Home,
+    Phone,
 } from 'lucide-react'
 
 const ICON_SIZE = 18
@@ -53,11 +56,20 @@ export default function Sidebar() {
                 </Link>
 
                 <SidebarItemGroup
-                    label="Content"
+                    label="Core Pages"
                     items={[
-                        { label: 'Pages', href: '/dashboard/pages', icon: <FileText size={ICON_SIZE} /> },
-                        { label: 'Events', href: '/dashboard/events', icon: <Calendar size={ICON_SIZE} /> },
-                        { label: 'Media', href: '/dashboard/media', icon: <ImageIcon size={ICON_SIZE} /> },
+                        { label: 'Homepage', href: '/dashboard/pages/home', icon: <Home size={ICON_SIZE} /> },
+                        { label: 'Our Impact', href: '/dashboard/pages/our-impact', icon: <Calendar size={ICON_SIZE} /> },
+                        { label: 'Contact Us', href: '/dashboard/pages/contact', icon: <Phone size={ICON_SIZE} /> },
+                    ]}
+                />
+
+                <SidebarItemGroup
+                    label="Content Library"
+                    items={[
+                        { label: 'All Pages', href: '/dashboard/pages', icon: <FileText size={ICON_SIZE} />, exact: true },
+                        { label: 'Events Registry', href: '/dashboard/events', icon: <Calendar size={ICON_SIZE} /> },
+                        { label: 'Media Assets', href: '/dashboard/media', icon: <ImageIcon size={ICON_SIZE} /> },
                     ]}
                 />
 
@@ -70,21 +82,29 @@ export default function Sidebar() {
                 />
 
                 <SidebarItemGroup
-                    label="Site"
+                    label="Site Support"
                     items={[
                         { label: 'Form URLS', href: '/dashboard/forms', icon: <Mail size={ICON_SIZE} /> },
-                        { label: 'FAQ', href: '/dashboard/contact', icon: <Mail size={ICON_SIZE} /> },
+                        { label: 'FAQ Manager', href: '/dashboard/contact', icon: <Mail size={ICON_SIZE} /> },
                     ]}
                 />
 
                 <SidebarItemGroup
                     label="System"
                     items={[
+                        { label: 'Global Settings', href: '/dashboard/settings', icon: <Settings size={ICON_SIZE} /> },
                         { label: 'Users', href: '/dashboard/users', icon: <Users size={ICON_SIZE} /> },
-                        { label: 'Settings', href: '/dashboard/settings', icon: <Settings size={ICON_SIZE} /> },
                     ]}
                 />
             </nav>
+
+            {/* Sidebar Footer — Persistent Logout */}
+            <div className="p-4 border-t border-gray-100 bg-gray-50/30">
+                <LogoutButton />
+                <div className="mt-3 px-4">
+                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">iSumakses v2.1.0</p>
+                </div>
+            </div>
         </aside>
     )
 }
