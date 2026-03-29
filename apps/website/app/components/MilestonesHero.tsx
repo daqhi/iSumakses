@@ -111,7 +111,8 @@ export function MilestonesHero({
                 <div className="absolute inset-0 z-0">
                     <img
                         src={hero.hero_bg || "/images/milestones-banner.png"}
-                        alt="Hero Background"
+                        alt={hero.hero_heading_white || "i-SUMAKSES Impact Hero"}
+                        title={hero.hero_heading_white || "Youth empowerment and digital literacy initiatives"}
                         className="h-full w-full object-cover pointer-events-none"
                     />
                     <div className="absolute inset-0 bg-[#00a4ff]/70" />

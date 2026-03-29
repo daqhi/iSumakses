@@ -7,20 +7,23 @@ export default async function OurImpactPage() {
     const supabase = await createClient();
     const now = new Date().toISOString();
     
-    // 1. Fetch Page Header Content from CMS
-    const { data: pageData } = await supabase
-        .from('pages')
-        .select('sections')
-        .eq('slug', 'our-impact')
-        .eq('status', 'published')
-        .single();
+    // Parallel fetch for page content and programs
+    const [pageResult, programsResult] = await Promise.all([
+        supabase
+            .from('pages')
+            .select('sections')
+            .eq('slug', 'our-impact')
+            .eq('status', 'published')
+            .single(),
+        supabase
+            .from("programs")
+            .select("*")
+            .eq("status", "published")
+            .order("start_date", { ascending: false })
+    ]);
 
-    // 2. Fetch milestones
-    const { data, error } = await supabase
-        .from("programs")
-        .select("*")
-        .eq("status", "published")
-        .order("start_date", { ascending: false });
+    const pageData = pageResult.data;
+    const { data, error } = programsResult;
 
     if (error) {
         console.error("Error fetching milestones:", error);

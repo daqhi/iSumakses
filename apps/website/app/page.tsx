@@ -8,20 +8,23 @@ import { DEFAULT_HOME_CONTENT } from "../lib/constants/default-content";
 export default async function Home() {
   const supabase = await createClient();
 
-  // 1. Fetch Homepage Content from the 'pages' table
-  const { data: pageData } = await supabase
-    .from('pages')
-    .select('sections')
-    .eq('slug', 'home')
-    .eq('status', 'published')
-    .single();
+  // Parallel fetch for homepage content and site settings
+  const [pageResult, siteResult] = await Promise.all([
+    supabase
+      .from('pages')
+      .select('sections')
+      .eq('slug', 'home')
+      .eq('status', 'published')
+      .single(),
+    supabase
+      .from('site_settings')
+      .select('value')
+      .eq('key', 'stats')
+      .single()
+  ]);
 
-  // 2. Fetch Global Stats from 'site_settings'
-  const { data: statsData } = await supabase
-    .from('site_settings')
-    .select('value')
-    .eq('key', 'stats')
-    .single();
+  const pageData = pageResult.data;
+  const statsData = siteResult.data;
 
   // Helper to extract section data with a default fallback
   const getSection = (key: string, fallback: any) => {

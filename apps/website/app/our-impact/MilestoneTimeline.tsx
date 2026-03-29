@@ -75,6 +75,7 @@ function MilestoneModal({ event, onClose }: { event: Program; onClose: () => voi
                     <img
                         src={event.image || "/images/fallback-event.jpg"}
                         alt={event.title}
+                        title={event.title}
                         className="absolute inset-0 w-full h-full object-cover"
                     />
                     {/* Gradient overlay — heavy at bottom so title reads over it */}
@@ -262,6 +263,7 @@ function MilestoneCardContent({ event, monthStr, dayStr, yearStr, align, onClick
                 <img 
                     src={event.image || "/images/fallback-event.jpg"} 
                     alt={event.title} 
+                    title={`i-SUMAKSES Milestone: ${event.title}`}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                 />
                 {/* Date pill */}
