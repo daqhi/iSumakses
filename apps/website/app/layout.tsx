@@ -17,8 +17,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.isumakses.com';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "i-Sumakses | Empowering Youth Digitally & Financially",
-    template: "%s | i-Sumakses"
+    default: "i-SUMAKSES | Empowering Youth Digitally & Financially",
+    template: "%s | i-SUMAKSES"
   },
   description: "Empowering Filipino youth to be digitally smart and financially equipped. Learn safe online habits and financial literacy to spark change in your community.",
   keywords: [
@@ -51,11 +51,11 @@ export const metadata: Metadata = {
     title: "i-Sumakses | Empowering Youth Digitally & Financially",
     description: "Empowering Filipino youth to be digitally smart and financially equipped. Learn safe online habits and financial literacy to spark change in your community.",
     url: "/",
-    siteName: "i-Sumakses",
+    siteName: "i-SUMAKSES",
     images: [
       {
         url: "https://www.isumakses.com/og-image.png",
-        alt: "i-Sumakses — Empowering Youth Digitally & Financially",
+        alt: "i-SUMAKSES — Empowering Youth Digitally & Financially",
       },
     ],
     locale: "en_PH",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "i-Sumakses | Empowering Youth Digitally & Financially",
+    title: "i-SUMAKSES | Empowering Youth Digitally & Financially",
     description: "Empowering Filipino youth to be digitally smart and financially equipped. Learn safe online habits and financial literacy to spark change in your community.",
     images: ["https://www.isumakses.com/og-image.png"],
   },
@@ -84,8 +84,8 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "i-Sumakses",
-    "alternateName": ["isumakses", "i sumakses", "i-SUMAKSES", "i-Sumakses"],
+    "name": "i-SUMAKSES",
+    "alternateName": ["isumakses", "i sumakses", "i-Sumakses"],
     "url": siteUrl,
   },
   {

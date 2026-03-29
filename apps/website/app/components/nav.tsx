@@ -121,7 +121,7 @@ export function Navbar() {
                             <div className="relative h-8 w-32">
                                 <NextImage
                                     src="/branding/LOGO-word.png"
-                                    alt="i-Sumakses Logo"
+                                    alt="i-SUMAKSES Logo"
                                     fill
                                     className="object-contain"
                                 />
