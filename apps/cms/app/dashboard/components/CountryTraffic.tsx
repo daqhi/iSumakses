@@ -27,7 +27,7 @@ export default function CountryTraffic({ data }: CountryTrafficProps) {
         try {
             const displayNames = new Intl.DisplayNames(['en'], { type: 'region' });
             return displayNames.of(code) || code;
-        } catch (e) {
+        } catch {
             return code;
         }
     }

@@ -4,14 +4,13 @@
 import React from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '../../src/lib/supabase/client'
-import { LogOut, User as UserIcon } from 'lucide-react'
+import { LogOut } from 'lucide-react'
 import { useAuth } from '../../src/contexts/AuthContext'
 
 export default function LogoutButton() {
     const router = useRouter();
     const { user } = useAuth();
     const userEmail = user?.email || 'Administrator';
-    const initial = userEmail.charAt(0).toUpperCase();
 
     const handleLogout = async () => {
         const supabase = createClient();

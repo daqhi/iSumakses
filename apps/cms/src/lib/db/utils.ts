@@ -15,7 +15,7 @@ export async function shiftSortOrders(
     table: string,
     oldOrder: number | null,
     newOrder: number,
-    filters: Record<string, any> = {},
+    filters: Record<string, string | number | boolean | null | undefined> = {},
     orderColumn: string = 'sort_order'
 ) {
     // 1. Determine the range of affected items
@@ -28,47 +28,44 @@ export async function shiftSortOrders(
         }
     })
 
-    const { data: items, error: fetchError } = await query
-    if (fetchError || !items) return
+    const { data, error: fetchError } = await query
+    if (fetchError || !data) return
 
-    const updates: Promise<any>[] = []
+    const items = data as unknown as (Record<string, unknown> & { id: string })[]
+    const updates: Promise<void>[] = []
 
     if (oldOrder === null) {
         // CASE: CREATING NEW ITEM at newOrder
-        // Shift all items >= newOrder up by 1
         items.forEach(item => {
-            const currentOrder = item[orderColumn]
+            const currentOrder = item[orderColumn] as number
             if (currentOrder >= newOrder) {
-                updates.push(
-                    supabase.from(table).update({ [orderColumn]: currentOrder + 1 }).eq('id', item.id)
-                )
+                updates.push((async () => {
+                    await supabase.from(table).update({ [orderColumn]: currentOrder + 1 }).eq('id', item.id)
+                })())
             }
         })
     } else if (newOrder < oldOrder) {
-        // CASE: MOVING UP (e.g. 9 to 2)
-        // Shift all items between newOrder and oldOrder-1 UP by 1
+        // CASE: MOVING UP
         items.forEach(item => {
-            const currentOrder = item[orderColumn]
+            const currentOrder = item[orderColumn] as number
             if (currentOrder >= newOrder && currentOrder < oldOrder) {
-                updates.push(
-                    supabase.from(table).update({ [orderColumn]: currentOrder + 1 }).eq('id', item.id)
-                )
+                updates.push((async () => {
+                    await supabase.from(table).update({ [orderColumn]: currentOrder + 1 }).eq('id', item.id)
+                })())
             }
         })
     } else if (newOrder > oldOrder) {
-        // CASE: MOVING DOWN (e.g. 2 to 5)
-        // Shift all items between oldOrder+1 and newOrder DOWN by 1
+        // CASE: MOVING DOWN
         items.forEach(item => {
-            const currentOrder = item[orderColumn]
+            const currentOrder = item[orderColumn] as number
             if (currentOrder > oldOrder && currentOrder <= newOrder) {
-                updates.push(
-                    supabase.from(table).update({ [orderColumn]: currentOrder - 1 }).eq('id', item.id)
-                )
+                updates.push((async () => {
+                    await supabase.from(table).update({ [orderColumn]: currentOrder - 1 }).eq('id', item.id)
+                })())
             }
         })
     }
 
-    // Run updates concurrently
     if (updates.length > 0) {
         await Promise.all(updates)
     }
@@ -76,18 +73,12 @@ export async function shiftSortOrders(
 
 /**
  * Collapses the gap left after an item is deleted.
- * 
- * @param supabase The Supabase client
- * @param table The table name
- * @param deletedOrder The sort_order of the deleted item
- * @param filters Optional column filters (e.g. { department_id: '...' })
- * @param orderColumn The name of the order column
  */
 export async function collapseSortOrders(
     supabase: SupabaseClient,
     table: string,
     deletedOrder: number,
-    filters: Record<string, any> = {},
+    filters: Record<string, string | number | boolean | null | undefined> = {},
     orderColumn: string = 'sort_order'
 ) {
     let query = supabase.from(table).select(`id, ${orderColumn}`)
@@ -98,17 +89,18 @@ export async function collapseSortOrders(
         }
     })
 
-    const { data: items, error: fetchError } = await query
-    if (fetchError || !items) return
+    const { data, error: fetchError } = await query
+    if (fetchError || !data) return
 
-    const updates: Promise<any>[] = []
+    const items = data as unknown as (Record<string, unknown> & { id: string })[]
+    const updates: Promise<void>[] = []
 
     items.forEach(item => {
-        const currentOrder = item[orderColumn]
+        const currentOrder = item[orderColumn] as number
         if (currentOrder > deletedOrder) {
-            updates.push(
-                supabase.from(table).update({ [orderColumn]: currentOrder - 1 }).eq('id', item.id)
-            )
+            updates.push((async () => {
+                await supabase.from(table).update({ [orderColumn]: currentOrder - 1 }).eq('id', item.id)
+            })())
         }
     })
 

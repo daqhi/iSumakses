@@ -51,8 +51,9 @@ export default function FormsManagementPage() {
             await upsertSetting(supabase, 'form_urls', formUrls)
             setMessage({ type: 'success', text: 'Form URLs saved successfully.' })
             setTimeout(() => setMessage(null), 3000)
-        } catch (err: any) {
-            setMessage({ type: 'error', text: err.message || 'Failed to save form URLs.' })
+        } catch (err: unknown) {
+            const error = err as Error
+            setMessage({ type: 'error', text: error.message || 'Failed to save form URLs.' })
         } finally {
             setIsSaving(false)
         }

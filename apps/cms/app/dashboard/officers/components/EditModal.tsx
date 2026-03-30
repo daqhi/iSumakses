@@ -16,9 +16,16 @@ type Props = {
 }
 
 export default function EditModal({ officer, onClose, supabase, onSave, onDelete }: Props) {
-    const [form, setForm] = useState({ name: '', position: '', department_id: '' as string, hierarchy_tier: 1, sort_order: 1, status: 'published' as 'draft' | 'published' | 'archived' })
+    const [form, setForm] = useState({ 
+        name: officer?.name || '', 
+        position: officer?.position || '', 
+        department_id: (officer?.department_id || '') as string, 
+        hierarchy_tier: officer?.hierarchy_tier || 1, 
+        sort_order: officer?.sort_order || 1, 
+        status: (officer?.status || 'published') as 'draft' | 'published' | 'archived' 
+    })
     const [departments, setDepartments] = useState<Department[]>([])
-    const [photoPreview, setPhotoPreview] = useState('')
+    const [photoPreview, setPhotoPreview] = useState(officer?.photo || '')
     const [photoFile, setPhotoFile] = useState<File | null>(null)
     const [uploading, setUploading] = useState(false)
     const [uploadError, setUploadError] = useState<string | null>(null)
@@ -30,22 +37,6 @@ export default function EditModal({ officer, onClose, supabase, onSave, onDelete
             setDepartments(data || [])
         })
     }, [supabase])
-
-    useEffect(() => {
-        if (officer) {
-            setForm({
-                name: officer.name,
-                position: officer.position,
-                department_id: officer.department_id || '',
-                hierarchy_tier: officer.hierarchy_tier || 1,
-                sort_order: officer.sort_order,
-                status: officer.status,
-            })
-            setPhotoPreview(officer.photo)
-            setPhotoFile(null)
-            setUploadError(null)
-        }
-    }, [officer])
 
     if (!officer) return null
 
@@ -86,8 +77,9 @@ export default function EditModal({ officer, onClose, supabase, onSave, onDelete
             setUploading(false)
         }
 
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const { department, ...cleanOfficer } = officer as any
+        const cleanOfficer = { ...officer } as Record<string, unknown>
+        delete cleanOfficer.department
+        
         onSave({ ...cleanOfficer, ...form, photo: photoUrl } as Officer)
         onClose()
     }
@@ -96,7 +88,7 @@ export default function EditModal({ officer, onClose, supabase, onSave, onDelete
         <>
             <div className="fixed inset-0 z-50 flex items-center justify-center">
                 <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-                <div className="relative bg-white rounded-xl shadow-xl w-full max-w-md mx-4 p-6">
+                <div className="relative bg-white rounded-xl shadow-xl w-full max-w-md mx-4 p-6 overflow-y-auto max-h-[90vh]">
                     <div className="flex items-center justify-between mb-5">
                         <h2 className="text-lg font-semibold text-gray-900">Edit Officer</h2>
                         <button

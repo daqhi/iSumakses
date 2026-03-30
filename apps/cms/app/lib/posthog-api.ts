@@ -103,7 +103,7 @@ export async function getPostHogBreakdown(
   `);
 
   return {
-    results: data.results.map(([breakdown_value, visitors, views, sessions]: any[]) => ({
+    results: data.results.map(([breakdown_value, visitors, views, sessions]: [string, number, number, number]) => ({
       breakdown_value,
       visitors,
       views,

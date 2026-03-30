@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState, use, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 import { createClient } from '@repo/supabase/client'
-import { getPageBySlug, updatePage, createPage, deletePage } from '@/src/lib/db/pages'
+import { getPageBySlug, updatePage, createPage } from '@/src/lib/db/pages'
 import type { PageSection, Status } from '@/src/lib/types'
 import RichTextEditor from '../components/RichTextEditor'
 import MediaPickerModal from '../components/MediaPickerModal'
@@ -327,12 +328,12 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
         try {
             const doc = iframeRef.current.contentDocument || iframeRef.current.contentWindow?.document
             if (!doc) return
-            doc.addEventListener("click", (e) => {
+            doc.addEventListener('click', (e) => {
                 const target = e.target as HTMLElement
-                if (target.tagName === "A" || target.closest('a')) e.preventDefault()
+                if (target.tagName === 'A' || target.closest('a')) e.preventDefault()
             })
         } catch (err) {
-            console.warn("Iframe access denied:", err)
+            console.warn('Iframe access denied:', err)
         }
     }
 
@@ -413,8 +414,9 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
                 setPreviewKey(k => k + 1)
                 setTimeout(() => setMessage(null), 3000)
             }
-        } catch (err: any) {
-            setMessage({ type: 'error', text: err.message || 'Failed to save.' })
+        } catch (err: unknown) {
+            const error = err as Error
+            setMessage({ type: 'error', text: error.message || 'Failed to save.' })
         } finally {
             setIsSaving(false)
         }
@@ -524,7 +526,7 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
                                             {field.type === 'image' && (
                                                 <div className="flex items-center gap-4 p-3 bg-gray-50 rounded-2xl border border-dashed border-gray-200 group">
                                                     <div className="h-20 w-20 bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden flex items-center justify-center shrink-0">
-                                                        {getFieldValue(section.key, field.key) ? <img src={getFieldValue(section.key, field.key)} className="w-full h-full object-cover" /> : <ImageIcon className="text-gray-200" />}
+                                                        {getFieldValue(section.key, field.key) ? <Image src={getFieldValue(section.key, field.key)} alt={field.label} width={80} height={80} className="w-full h-full object-cover" unoptimized /> : <ImageIcon className="text-gray-200" />}
                                                     </div>
                                                     <div className="flex-1 min-w-0 space-y-2">
                                                         <input value={getFieldValue(section.key, field.key)} onChange={e => updateField(section.key, field.key, e.target.value)} className="w-full bg-transparent text-[11px] font-mono text-gray-500 border-none truncate focus:ring-0 p-0" placeholder="Image URL..." />

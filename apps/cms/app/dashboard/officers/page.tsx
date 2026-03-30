@@ -59,7 +59,7 @@ export default function OfficersPage() {
 
     const handleSave = async (updated: Officer) => {
         setMutationError(null)
-        const { id, department, ...input } = updated as any
+        const { id, ...input } = updated as Officer
         const { data, error } = await updateOfficer(supabase, id, input)
         if (error || !data) {
             setMutationError(error?.message ?? 'Failed to update officer.')
@@ -187,6 +187,7 @@ export default function OfficersPage() {
                 onAdd={handleAdd}
             />
             <EditModal
+                key={editTarget?.id || 'none'}
                 officer={editTarget}
                 onClose={() => setEditTarget(null)}
                 supabase={supabase}

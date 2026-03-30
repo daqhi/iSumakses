@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { Plus, Pencil, Trash2, X, Check, ArrowUp, ArrowDown } from 'lucide-react'
+import { Plus, Pencil, Trash2, X, Check } from 'lucide-react'
 import { SupabaseClient } from '@supabase/supabase-js'
 import { Department } from '@repo/supabase/types'
 import { 
@@ -30,28 +30,33 @@ export default function DepartmentsManagement({ supabase, onUpdate }: Department
     const [editSortOrder, setEditSortOrder] = useState(0)
 
     useEffect(() => {
-        loadDepartments()
-    }, [])
-
-    const loadDepartments = async () => {
-        setIsLoading(true)
-        const { data, error } = await listDepartments(supabase)
-        if (error) {
-            setError(error.message)
-        } else {
-            setDepartments(data || [])
+        let isMounted = true
+        
+        const load = async () => {
+            setIsLoading(true)
+            const { data, error: fetchError } = await listDepartments(supabase)
+            if (!isMounted) return
+            
+            if (fetchError) {
+                setError(fetchError.message)
+            } else {
+                setDepartments(data || [])
+            }
+            setIsLoading(false)
         }
-        setIsLoading(false)
-    }
+        
+        load()
+        return () => { isMounted = false }
+    }, [supabase])
 
     const handleAdd = async () => {
         if (!newName.trim()) return
-        const { data, error } = await createDepartment(supabase, {
+        const { data, error: addError } = await createDepartment(supabase, {
             name: newName,
             sort_order: newSortOrder
         })
-        if (error) {
-            setError(error.message)
+        if (addError) {
+            setError(addError.message)
         } else {
             setDepartments(prev => [...prev, data!].sort((a, b) => a.sort_order - b.sort_order))
             setNewName('')
@@ -63,12 +68,12 @@ export default function DepartmentsManagement({ supabase, onUpdate }: Department
 
     const handleUpdate = async (id: string) => {
         if (!editName.trim()) return
-        const { data, error } = await updateDepartment(supabase, id, {
+        const { data, error: updateError } = await updateDepartment(supabase, id, {
             name: editName,
             sort_order: editSortOrder
         })
-        if (error) {
-            setError(error.message)
+        if (updateError) {
+            setError(updateError.message)
         } else {
             setDepartments(prev => 
                 prev.map(d => d.id === id ? data! : d).sort((a, b) => a.sort_order - b.sort_order)
@@ -80,9 +85,9 @@ export default function DepartmentsManagement({ supabase, onUpdate }: Department
 
     const handleDelete = async (id: string) => {
         if (!confirm('Are you sure you want to delete this department? Officers in this department will no longer have a department associated.')) return
-        const { error } = await deleteDepartment(supabase, id)
-        if (error) {
-            setError(error.message)
+        const { error: deleteError } = await deleteDepartment(supabase, id)
+        if (deleteError) {
+            setError(deleteError.message)
         } else {
             setDepartments(prev => prev.filter(d => d.id !== id))
             onUpdate?.()
