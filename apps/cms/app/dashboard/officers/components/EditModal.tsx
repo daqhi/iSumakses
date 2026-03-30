@@ -86,7 +86,9 @@ export default function EditModal({ officer, onClose, supabase, onSave, onDelete
             setUploading(false)
         }
 
-        onSave({ ...officer, ...form, photo: photoUrl } as Officer)
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const { department, ...cleanOfficer } = officer as any
+        onSave({ ...cleanOfficer, ...form, photo: photoUrl } as Officer)
         onClose()
     }
 

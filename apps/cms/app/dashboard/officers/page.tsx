@@ -14,7 +14,7 @@ import {
     deleteOfficer,
 } from '@/src/lib/db/officers'
 import DepartmentsManagement from './components/DepartmentsManagement'
-import type { Officer } from '@/src/lib/types'
+import type { Officer, Department } from '@/src/lib/types'
 
 export default function OfficersPage() {
     const [officers, setOfficers] = useState<Officer[]>([])
@@ -25,8 +25,6 @@ export default function OfficersPage() {
     const [editTarget, setEditTarget] = useState<Officer | null>(null)
     const [refreshKey, setRefreshKey] = useState(0)
     const supabase = createClient()
-
-
 
     useEffect(() => {
         let isMounted = true
@@ -49,27 +47,25 @@ export default function OfficersPage() {
         return () => { isMounted = false }
     }, [supabase, refreshKey])
 
-    const handleAdd = async (input: Omit<Officer, 'id' | 'created_at' | 'updated_at'>) => {
+    const handleAdd = async (input: Omit<Officer, 'id' | 'created_at' | 'updated_at' | 'department'>) => {
         setMutationError(null)
         const { data, error } = await createOfficer(supabase, input)
         if (error || !data) {
             setMutationError(error?.message ?? 'Failed to add officer.')
             return
         }
-        setOfficers(prev => [...prev, data].sort((a, b) => a.sort_order - b.sort_order))
+        setRefreshKey(prev => prev + 1) // Refresh to apply reordering shifts
     }
 
     const handleSave = async (updated: Officer) => {
         setMutationError(null)
-        const { id, ...input } = updated
+        const { id, department, ...input } = updated as any
         const { data, error } = await updateOfficer(supabase, id, input)
         if (error || !data) {
             setMutationError(error?.message ?? 'Failed to update officer.')
             return
         }
-        setOfficers(prev =>
-            prev.map(o => o.id === data.id ? data : o).sort((a, b) => a.sort_order - b.sort_order)
-        )
+        setRefreshKey(prev => prev + 1) // Refresh to apply reordering shifts
     }
 
     const handleDelete = async (id: string) => {
@@ -79,13 +75,31 @@ export default function OfficersPage() {
             setMutationError(error.message)
             return
         }
-        setOfficers(prev => prev.filter(o => o.id !== id))
+        setRefreshKey(prev => prev + 1) // Refresh to apply reordering shifts
     }
 
+    // Grouping logic
+    const grouped: Record<string, { department: Department; members: Officer[] }> = {}
+    const unassigned: Officer[] = []
+
+    officers.forEach(o => {
+        if (o.department) {
+            if (!grouped[o.department.id]) {
+                grouped[o.department.id] = { department: o.department, members: [] }
+            }
+            grouped[o.department.id].members.push(o)
+        } else {
+            unassigned.push(o)
+        }
+    })
+
+    // Sort the groups by department.sort_order
+    const sortedGroups = Object.values(grouped).sort((a, b) => (a.department.sort_order || 0) - (b.department.sort_order || 0))
+
     return (
-        <div className="space-y-6 mr-4">
+        <div className="space-y-6 mr-4 pb-20">
             <div className="flex items-center justify-between gap-4 py-2">
-                <Header title="Officers" description="Manage your organization's officers here." />
+                <Header title="Officers" description="Manage your organization's officers here. Sort by Department and Rank." />
                 <AddButton onClick={() => setAddOpen(true)} title='Officer' />
             </div>
 
@@ -127,14 +141,42 @@ export default function OfficersPage() {
                     <p className="text-xs mt-1">Click &quot;Add Officer&quot; to get started.</p>
                 </div>
             ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                    {officers.map(officer => (
-                        <OfficerCard
-                            key={officer.id}
-                            officer={officer}
-                            onEdit={setEditTarget}
-                        />
+                <div className="space-y-12">
+                    {sortedGroups.map(({ department, members }) => (
+                        <section key={department.id} className="space-y-4">
+                            <div className="flex items-center gap-3">
+                                <h3 className="text-base font-bold text-gray-800 uppercase tracking-wider">{department.name}</h3>
+                                <div className="h-px flex-1 bg-gray-100" />
+                            </div>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                                {members.map(officer => (
+                                    <OfficerCard
+                                        key={officer.id}
+                                        officer={officer}
+                                        onEdit={setEditTarget}
+                                    />
+                                ))}
+                            </div>
+                        </section>
                     ))}
+
+                    {unassigned.length > 0 && (
+                        <section className="space-y-4">
+                            <div className="flex items-center gap-3">
+                                <h3 className="text-base font-bold text-gray-500 uppercase tracking-wider">Unassigned</h3>
+                                <div className="h-px flex-1 bg-gray-100" />
+                            </div>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                                {unassigned.map(officer => (
+                                    <OfficerCard
+                                        key={officer.id}
+                                        officer={officer}
+                                        onEdit={setEditTarget}
+                                    />
+                                ))}
+                            </div>
+                        </section>
+                    )}
                 </div>
             )}
 

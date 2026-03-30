@@ -37,6 +37,9 @@ export default function OfficerCard({ officer, onEdit }: Props) {
                             {officer.department.name}
                         </span>
                     )}
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-purple-50 text-purple-600 border border-purple-100">
+                        Rank {officer.hierarchy_tier}
+                    </span>
                 </div>
             </div>
 
