@@ -441,7 +441,7 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
         )
     }
 
-    const previewUrl = isNew ? null : `${WEBSITE_BASE_URL}/${slugParams === 'home' ? '' : slugParams}${slugParams === 'home' ? '?' : '&'}preview=true`
+    const previewUrl = isNew ? null : `${WEBSITE_BASE_URL}/${slugParams === 'home' ? '' : slugParams}?preview=true`
 
     return (
         <div className="flex flex-col h-[calc(100vh-64px)] overflow-hidden">
