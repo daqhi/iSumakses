@@ -16,16 +16,17 @@ const geistMono = Geist_Mono({
 
 const axiforma = localFont({
   src: [
-    { path: "../public/fonts/Axiforma-Thin.woff2", weight: "100", style: "normal" },
-    { path: "../public/fonts/Axiforma-Light.woff2", weight: "300", style: "normal" },
-    { path: "../public/fonts/Axiforma-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../public/fonts/Axiforma-Medium.woff2", weight: "500", style: "normal" },
-    { path: "../public/fonts/Axiforma-SemiBold.woff2", weight: "600", style: "normal" },
-    { path: "../public/fonts/Axiforma-Bold.woff2", weight: "700", style: "normal" },
-    { path: "../public/fonts/Axiforma-ExtraBold.woff2", weight: "800", style: "normal" },
-    { path: "../public/fonts/Axiforma-Heavy.woff2", weight: "900", style: "normal" },
+    { path: "./fonts/Axiforma-Thin.woff2", weight: "100", style: "normal" },
+    { path: "./fonts/Axiforma-Light.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/Axiforma-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Axiforma-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Axiforma-SemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Axiforma-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/Axiforma-ExtraBold.woff2", weight: "800", style: "normal" },
+    { path: "./fonts/Axiforma-Heavy.woff2", weight: "900", style: "normal" },
   ],
   variable: "--font-axiforma",
+  display: 'swap',
 });
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.isumakses.com').replace(/^http:\/\//i, 'https://');
@@ -148,18 +149,20 @@ export default function RootLayout({
       <body className={`${axiforma.variable} ${geistMono.variable} antialiased min-h-screen relative`}>
         <LogoBackground />
 
-        <PostHogProvider>
-          <Suspense fallback={null}>
-            <RouteProgressBar />
-          </Suspense>
-          <Navbar />
-          <main className="relative z-0">
-            <Suspense fallback={<div className="h-[20vh]" />}>
-              {children}
+        <Suspense fallback={null}>
+          <PostHogProvider>
+            <Suspense fallback={null}>
+              <RouteProgressBar />
             </Suspense>
-          </main>
-          <Footer />
-        </PostHogProvider>
+            <Navbar />
+            <main className="relative z-0">
+              <Suspense fallback={<div className="h-[20vh]" />}>
+                {children}
+              </Suspense>
+            </main>
+            <Footer />
+          </PostHogProvider>
+        </Suspense>
       </body>
     </html>
   );

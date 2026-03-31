@@ -34,7 +34,7 @@ async function runHogQLQuery(query: string) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ query: { kind: 'HogQLQuery', query } }),
-    next: { revalidate: 300 },
+
   });
 
   if (!response.ok) {
@@ -119,6 +119,7 @@ export interface PostHogChartDataPoint {
 }
 
 export async function getPostHogChartData(): Promise<PostHogChartDataPoint[]> {
+
   if (!POSTHOG_API_KEY || !PROJECT_ID) {
     throw new Error('PostHog API Key or Project ID is missing')
   }
@@ -145,7 +146,7 @@ export async function getPostHogChartData(): Promise<PostHogChartDataPoint[]> {
         `
       }
     }),
-    next: { revalidate: 300 },
+
   })
 
   if (!response.ok) {

@@ -1,0 +1,9 @@
+app/about/overview/page.tsx:46:export const revalidate = 300; // 5 minutes
+app/about/partners/page.tsx:7:export const revalidate = 60; // Keep it fresh
+app/components/CmsPage.tsx:4:export const revalidate = 60; // Keep dynamic but fast
+app/components/footer.tsx:8:export const revalidate = 60
+app/contact/page.tsx:6:export const revalidate = 60;
+app/get-involved/invite-us/page.tsx:18:export const revalidate = 300; // 5 minutes
+app/get-involved/partner-with-us/page.tsx:18:export const revalidate = 300; // 5 minutes
+app/get-involved/support-us/page.tsx:18:export const revalidate = 300; // 5 minutes
+app/get-involved/volunteer/page.tsx:18:export const revalidate = 300; // 5 minutes
