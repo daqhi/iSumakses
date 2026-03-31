@@ -86,6 +86,7 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
             key: 'footer_cta', label: 'Bottom CTA Section', fields: [
                 { key: 'title', label: 'Title', type: 'text', placeholder: 'Ready to make a difference?' },
                 { key: 'text', label: 'Text Content', type: 'textarea' },
+                { key: "img", label: "Background Image", type: "image" },
             ]
         }
     ],
