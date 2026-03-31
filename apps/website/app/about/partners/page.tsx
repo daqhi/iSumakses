@@ -15,22 +15,41 @@ export default async function Partners() {
     const supabase = await createClient();
 
     // Fetch published partners
-    const { data } = await supabase
-        .from('partners')
-        .select('*')
-        .eq('status', 'published')
-        .order('sort_order', { ascending: true });
+    const [partnersRes, pageRes] = await Promise.all([
+        supabase
+            .from('partners')
+            .select('*')
+            .eq('status', 'published')
+            .order('sort_order', { ascending: true }),
+        supabase
+            .from('pages')
+            .select('sections')
+            .eq('slug', 'about/partners')
+            .eq('status', 'published')
+            .single()
+    ]);
 
-    const activePartners = (data as unknown as Partner[]) || [];
+    const activePartners = (partnersRes.data as unknown as Partner[]) || [];
+    
+    // Helper to safely extract CMS content
+    const getSection = (key: string, fallback: any) => {
+        const section = pageRes.data?.sections?.find((s: any) => s.key === key);
+        return section?.data || fallback;
+    };
 
-    // Filter tier 1 partners (Huawei and ITU)
-    const tier1Names = ['huawei', 'itu', 'international telecommunication union'];
-    const tier1Partners = activePartners.filter(p => 
-        tier1Names.some(name => p.name.toLowerCase().includes(name))
-    );
-    const tier2Partners = activePartners.filter(p => 
-        !tier1Names.some(name => p.name.toLowerCase().includes(name))
-    );
+    const headerContent = getSection('header', { 
+        heading: "Our Partners & Affiliations", 
+        subheading: "We collaborate with global leaders and local organizations to amplify our impact on Filipino youth digital literacy." 
+    });
+
+    const ctaContent = getSection('cta', {
+        title: "Join the Ecosystem.",
+        description: "Join our growing network of organizations dedicated to digital and financial empowerment. Let's explore how we can collaborate to create lasting community impact."
+    });
+
+    // Group partners by tier natively from the database schema
+    const tier1Partners = activePartners.filter(p => p.tier === 1);
+    const tier2Partners = activePartners.filter(p => p.tier === 2 || !p.tier);
 
     return (
         <div className="flex w-full flex-col items-center overflow-hidden">
@@ -41,10 +60,10 @@ export default async function Partners() {
                     <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Collaborative Ecosystem</span>
                 </div>
                 <h1 className="text-slate-900 text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight">
-                    Our <span className="text-color2">Partners</span> & Affiliations
+                    {headerContent.heading}
                 </h1>
                 <p className="text-slate-500 font-medium text-lg max-w-2xl leading-relaxed">
-                    We collaborate with global leaders and local organizations to amplify our impact on Filipino youth digital literacy.
+                    {headerContent.subheading}
                 </p>
             </div>
 
@@ -125,11 +144,11 @@ export default async function Partners() {
                         </div>
                         
                         <h3 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-6">
-                            Join the <span className="text-color2">Ecosystem.</span>
+                            {ctaContent.title}
                         </h3>
                         
-                        <p className="text-slate-500 font-medium text-lg max-w-2xl mb-12 leading-relaxed">
-                            Join our growing network of organizations dedicated to digital and financial empowerment. Let&apos;s explore how we can collaborate to create lasting community impact.
+                        <p className="text-slate-500 font-medium text-lg max-w-2xl mb-12 leading-relaxed whitespace-pre-line">
+                            {ctaContent.description}
                         </p>
                         
                         <a

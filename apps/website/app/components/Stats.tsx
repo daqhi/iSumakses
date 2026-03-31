@@ -12,9 +12,12 @@ interface StatsProps {
     communities_reached?: number;
     partners?: number;
   } | null;
+  content?: {
+    description?: string;
+  };
 }
 
-export default function Stats({ initialStats }: StatsProps) {
+export default function Stats({ initialStats, content }: StatsProps) {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -60,6 +63,11 @@ export default function Stats({ initialStats }: StatsProps) {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 leading-[1.1]">
               Building <span className="text-color3">Sakses</span> Across Communities
             </h2>
+            {content?.description && (
+              <p className="text-slate-500 text-sm sm:text-base leading-relaxed font-medium">
+                {content.description}
+              </p>
+            )}
           </div>
 
           {/* Stats Grid */}

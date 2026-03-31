@@ -14,14 +14,33 @@ export default async function Officers() {
     const supabase = await createClient();
 
     // Fetch published officers with department info
-    const { data } = await supabase
-        .from('officers')
-        .select('*, department:departments(*)')
-        .eq('status', 'published')
-        .order('sort_order', { referencedTable: 'departments', ascending: true })
-        .order('hierarchy_tier', { ascending: true });
+    // Fetch published officers and page data
+    const [officersRes, pageRes] = await Promise.all([
+        supabase
+            .from('officers')
+            .select('*, department:departments(*)')
+            .eq('status', 'published')
+            .order('sort_order', { referencedTable: 'departments', ascending: true })
+            .order('hierarchy_tier', { ascending: true }),
+        supabase
+            .from('pages')
+            .select('sections')
+            .eq('slug', 'about/officers')
+            .eq('status', 'published')
+            .single()
+    ]);
 
-    const officers = (data as unknown as Officer[]) || [];
+    const officers = (officersRes.data as unknown as Officer[]) || [];
+
+    const getSection = (key: string, fallback: any) => {
+        const section = pageRes.data?.sections?.find((s: any) => s.key === key);
+        return section?.data || fallback;
+    };
+
+    const headerContent = getSection('header', {
+        heading: "Meet The Sakses Collective",
+        subheading: "Meet the dedicated individuals leading i-SUMAKSES towards our vision of empowered Filipino youth in the digital age."
+    });
 
     // Group officers by department
     const groupedOfficers: Record<string, { department: Department; members: Officer[] }> = {};
@@ -54,11 +73,11 @@ export default async function Officers() {
                 </div>
                 
                 <h1 className="text-slate-900 text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight">
-                    Meet The <span className="text-color2">Sakses</span> Collective
+                    {headerContent.heading}
                 </h1>
                 
-                <p className="text-slate-500 font-medium text-lg sm:text-xl max-w-2xl leading-relaxed">
-                    Meet the dedicated individuals leading i-SUMAKSES towards our vision of empowered Filipino youth in the digital age.
+                <p className="text-slate-500 font-medium text-lg sm:text-xl max-w-2xl leading-relaxed whitespace-pre-line">
+                    {headerContent.subheading}
                 </p>
             </div>
 

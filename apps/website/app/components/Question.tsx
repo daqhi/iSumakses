@@ -1,20 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { usePostHog } from 'posthog-js/react';
+import Image from "next/image";
 import LogoLoop from "./other-animations/LogoLoop.jsx";
 
-const partnerLogosLayer1 = [
-  { src: "/logos/huawei.png", alt: "Huawei", href: "https://huawei.com" },
-  { src: "/logos/itu.png", alt: "International Telecommunication Union", href: "https://www.itu.int" },
-];
-
-const partnerLogosLayer2 = [
-  { src: "/logos/gogolook.png", alt: "Gogolook", href: "https://gogolook.com" },
-  { src: "/logos/msu-iit.png", alt: "MSU-IIT", href: "https://msuiit.edu.ph" },
-  { src: "/logos/dict.png", alt: "DICT", href: "https://dict.gov.ph" },
-];
+interface PartnerLogo {
+  src: string;
+  alt: string;
+  href: string;
+}
 
 interface QuestionProps {
   partnersHeader?: {
@@ -25,22 +20,13 @@ interface QuestionProps {
     text: string;
     img?: string;
   };
+  tier1Logos?: PartnerLogo[];
+  tier2Logos?: PartnerLogo[];
 }
 
-export default function Question({ partnersHeader, footerCta }: QuestionProps) {
+export default function Question({ partnersHeader, footerCta, tier1Logos = [], tier2Logos = [] }: QuestionProps) {
   const router = useRouter();
   const posthog = usePostHog();
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const updateSize = () => {
-      setIsMobile(window.innerWidth < 1024);
-    };
-
-    updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, []);
 
   return (
     <div className="relative py-10 md:py-12 lg:py-15 overflow-hidden">
@@ -59,48 +45,88 @@ export default function Question({ partnersHeader, footerCta }: QuestionProps) {
 
         <div className="mb-16 md:mb-20">
           {/* Layer 1: Strategic Partners (Bigger) */}
-          <div className="relative overflow-hidden opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-            <LogoLoop
-              logos={partnerLogosLayer1}
-              speed={40}
-              direction="left"
-              logoHeight={isMobile ? 80 : 130}
-              gap={isMobile ? 40 : 60}
-              hoverSpeed={0}
-              scaleOnHover
-              fadeOut={true}
-              fadeOutColor="#ffffff"
-              ariaLabel="Strategic Partners"
-              onItemClick={(item) => posthog.capture('partner_logo_clicked', { partner_name: item.alt, target_url: item.href })}
-            />
-          </div>
+          {tier1Logos.length > 0 && (
+            <div className="relative overflow-hidden opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500 mb-8 md:mb-12">
+              <div className="hidden lg:block">
+                <LogoLoop
+                  logos={tier1Logos}
+                  speed={40}
+                  direction="left"
+                  logoHeight={130}
+                  gap={60}
+                  hoverSpeed={0}
+                  scaleOnHover
+                  fadeOut={true}
+                  fadeOutColor="#ffffff"
+                  ariaLabel="Strategic Partners"
+                  onItemClick={(item) => posthog.capture('partner_logo_clicked', { partner_name: item.alt, target_url: item.href })}
+                />
+              </div>
+              <div className="block lg:hidden">
+                <LogoLoop
+                  logos={tier1Logos}
+                  speed={40}
+                  direction="left"
+                  logoHeight={80}
+                  gap={40}
+                  hoverSpeed={0}
+                  scaleOnHover
+                  fadeOut={true}
+                  fadeOutColor="#ffffff"
+                  ariaLabel="Strategic Partners"
+                  onItemClick={(item) => posthog.capture('partner_logo_clicked', { partner_name: item.alt, target_url: item.href })}
+                />
+              </div>
+            </div>
+          )}
 
           {/* Layer 2: Ecosystem Partners */}
-          <div className="relative h-16 md:h-20 overflow-hidden opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-            <LogoLoop
-              logos={partnerLogosLayer2}
-              speed={60}
-              direction="right"
-              logoHeight={isMobile ? 40 : 60}
-              gap={isMobile ? 50 : 80}
-              hoverSpeed={0}
-              scaleOnHover
-              fadeOut={true}
-              fadeOutColor="#ffffff"
-              ariaLabel="Ecosystem Partners"
-              onItemClick={(item) => posthog.capture('partner_logo_clicked', { partner_name: item.alt, target_url: item.href })}
-            />
-          </div>
+          {tier2Logos.length > 0 && (
+            <div className="relative h-16 md:h-20 overflow-hidden opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+              <div className="hidden lg:block">
+                <LogoLoop
+                  logos={tier2Logos}
+                  speed={60}
+                  direction="right"
+                  logoHeight={60}
+                  gap={80}
+                  hoverSpeed={0}
+                  scaleOnHover
+                  fadeOut={true}
+                  fadeOutColor="#ffffff"
+                  ariaLabel="Ecosystem Partners"
+                  onItemClick={(item) => posthog.capture('partner_logo_clicked', { partner_name: item.alt, target_url: item.href })}
+                />
+              </div>
+              <div className="block lg:hidden">
+                <LogoLoop
+                  logos={tier2Logos}
+                  speed={60}
+                  direction="right"
+                  logoHeight={40}
+                  gap={50}
+                  hoverSpeed={0}
+                  scaleOnHover
+                  fadeOut={true}
+                  fadeOutColor="#ffffff"
+                  ariaLabel="Ecosystem Partners"
+                  onItemClick={(item) => posthog.capture('partner_logo_clicked', { partner_name: item.alt, target_url: item.href })}
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative group overflow-hidden rounded-[1.5rem] md:rounded-[2rem] p-8 sm:p-12 md:p-16 lg:p-24 shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col items-center text-center min-h-[400px] md:min-h-[500px] justify-center">
           {/* Background Image Similar to Hero */}
           <div className="absolute inset-0 z-0">
             <div className="absolute inset-0 bg-color3/40 sm:bg-color3/30 z-10" />
-            <img
+            <Image
+              fill
+              priority
               src={footerCta?.img || '/images/partners-cta-bg.jpg'}
               alt="Section Background"
-              className="h-full w-full object-cover pointer-events-none opacity-80 sm:opacity-90 group-hover:scale-110 transition-transform duration-[2000ms]"
+              className="object-cover pointer-events-none opacity-80 sm:opacity-90 group-hover:scale-110 transition-transform duration-[2000ms]"
             />
           </div>
 

@@ -21,28 +21,17 @@ export async function generateMetadata(): Promise<Metadata> {
 async function getContent(slug: string) {
     const supabase = await createClient()
     const { data } = await supabase.from('pages').select('sections').eq('slug', slug).eq('status', 'published').single()
-    const sections: Record<string, { text?: string; items?: string[] }> = {}
+    const sections: Record<string, { text?: string; items?: string[]; image?: string }> = {}
     if (data?.sections) {
         const pageSections = data.sections as unknown as PageSection[]
         for (const s of pageSections) {
-            sections[s.key] = s.data as { text?: string; items?: string[] }
+            sections[s.key] = s.data as { text?: string; items?: string[]; image?: string }
         }
     }
     return sections
 }
 
-async function getMissionVisionContent() {
-    const supabase = await createClient()
-    const { data } = await supabase.from('pages').select('sections').eq('slug', 'about/mission-vision').eq('status', 'published').single()
-    const sections: Record<string, { text?: string; items?: string[] }> = {}
-    if (data?.sections) {
-        const pageSections = data.sections as unknown as PageSection[]
-        for (const s of pageSections) {
-            sections[s.key] = s.data as { text?: string; items?: string[] }
-        }
-    }
-    return sections
-}
+
 
 async function getStatsContent() {
     const supabase = await createClient()
@@ -55,9 +44,8 @@ async function getStatsContent() {
 }
 
 export default async function Overview() {
-    const [content, mvContent, statsContent] = await Promise.all([
+    const [content, statsContent] = await Promise.all([
         getContent('about/overview'),
-        getMissionVisionContent(),
         getStatsContent()
     ])
 
@@ -66,9 +54,9 @@ export default async function Overview() {
     const bodyText = content.body_a?.text ?? 'Nothing to see here...yet!'
 
     // Mission & Vision Content
-    const visionText = mvContent.vision?.text ?? 'A generation of digitally smart and financially empowered youth who are resilient, responsible, and ready to build a sustainable and secure digital future.'
-    const missionText = mvContent.mission?.text ?? 'To empower youth with the digital and financial literacy skills needed for safe, responsible, and informed participation in today\'s connected world.'
-    const missionAchieveItems: string[] = mvContent.mission_achieve?.items ?? [
+    const visionText = content.vision?.text ?? 'A generation of digitally smart and financially empowered youth who are resilient, responsible, and ready to build a sustainable and secure digital future.'
+    const missionText = content.mission?.text ?? 'To empower youth with the digital and financial literacy skills needed for safe, responsible, and informed participation in today\'s connected world.'
+    const missionAchieveItems: string[] = content.mission_achieve?.items ?? [
         'Promoting safe and responsible digital behavior',
         'Combating scams and misinformation',
         'Strengthening youth financial literacy',
@@ -108,7 +96,7 @@ export default async function Overview() {
                         <div className="lg:col-span-7 relative overflow-hidden flex flex-col h-full border-b lg:border-b-0 lg:border-r border-dashed border-slate-200">
                             <div className="relative flex-1 min-h-[300px] sm:min-h-[400px] overflow-hidden">
                                 <img
-                                    src="/images/about-us.jpg"
+                                    src={content.hero_visuals?.image || "/images/about-us.jpg"}
                                     alt="About Us Image"
                                     className="h-full w-full object-cover transition-transform duration-1000 group-hover/container:scale-105"
                                 />

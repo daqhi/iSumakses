@@ -16,7 +16,7 @@ type Props = {
 }
 
 export default function AddModal({ open, onClose, supabase, onAdd }: Props) {
-    const [form, setForm] = useState({ name: '', url: '', description: '', sort_order: 1, status: 'published' as 'draft' | 'published' | 'archived' })
+    const [form, setForm] = useState({ name: '', url: '', description: '', tier: 2, sort_order: 1, status: 'published' as 'draft' | 'published' | 'archived' })
     const [logoPreview, setLogoPreview] = useState('')
     const [logoFile, setLogoFile] = useState<File | null>(null)
     const [uploading, setUploading] = useState(false)
@@ -64,7 +64,7 @@ export default function AddModal({ open, onClose, supabase, onAdd }: Props) {
         }
 
         onAdd({ ...form, logo: logoUrl })
-        setForm({ name: '', url: '', description: '', sort_order: 1, status: 'published' })
+        setForm({ name: '', url: '', description: '', tier: 2, sort_order: 1, status: 'published' })
         setLogoPreview('')
         setLogoFile(null)
         onClose()
@@ -179,9 +179,9 @@ export default function AddModal({ open, onClose, supabase, onAdd }: Props) {
                             />
                         </div>
 
-                        {/* Status + Sort Order */}
+                        {/* Status + Tier + Sort Order */}
                         <div className="flex gap-3">
-                            <div className="flex-1">
+                            <div className="w-1/3">
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
                                 <select
                                     value={form.status}
@@ -193,7 +193,18 @@ export default function AddModal({ open, onClose, supabase, onAdd }: Props) {
                                     <option value="archived">Archived</option>
                                 </select>
                             </div>
-                            <div className="w-28">
+                            <div className="w-1/3">
+                                <label className="block text-sm font-medium text-gray-700 mb-1">Tier Level</label>
+                                <select
+                                    value={form.tier}
+                                    onChange={e => setForm(f => ({ ...f, tier: Number(e.target.value) }))}
+                                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                >
+                                    <option value={1}>Tier 1 (Strategic)</option>
+                                    <option value={2}>Tier 2 (Industry)</option>
+                                </select>
+                            </div>
+                            <div className="w-1/3">
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Sort Order</label>
                                 <input
                                     type="number"

@@ -60,7 +60,7 @@ export default async function Footer() {
                             <ul className="space-y-2">
                                 <li><Link href="/about/overview" className="hover:underline">About Us</Link></li>
                                 <li><Link href="/our-impact" className="hover:underline">Our Impact</Link></li>
-                                <li><Link href="/get-involved/join-us" className="hover:underline">Get Involved</Link></li>
+                                <li><Link href="/get-involved/volunteer" className="hover:underline">Get Involved</Link></li>
                                 <li><Link href="/contact" className="hover:underline">Contact</Link></li>
                             </ul>
                         </nav>

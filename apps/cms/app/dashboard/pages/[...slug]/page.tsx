@@ -34,7 +34,7 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
                 { key: 'heading', label: 'Heading', type: 'text', placeholder: 'Step by Step to Digital and Financial Sakses' },
                 { key: 'subheading', label: 'Subheading', type: 'textarea', placeholder: 'i-SUMAKSES empowers youth...' },
                 { key: 'cta_text', label: 'CTA Button Text', type: 'text', placeholder: 'Join the Movement' },
-                { key: 'cta_link', label: 'CTA Button Link', type: 'text', placeholder: '/get-involved/join-us' },
+                { key: 'cta_link', label: 'CTA Button Link', type: 'text', placeholder: '/get-involved/volunteer' },
                 { key: 'image1', label: 'Carousel Image 1', type: 'image' },
                 { key: 'image2', label: 'Carousel Image 2', type: 'image' },
                 { key: 'image3', label: 'Carousel Image 3', type: 'image' },
@@ -43,9 +43,11 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
         {
             key: 'stats', label: 'Impact Statistics', fields: [
                 { key: 'online_reach', label: 'Online Reach', type: 'text', placeholder: '2400000' },
-                { key: 'followers', label: 'Social Media Followers', type: 'text', placeholder: '15000' },
-                { key: 'workshop_participants', label: 'Workshop Participants', type: 'text', placeholder: '3500' },
-                { key: 'communities', label: 'Communities Reached', type: 'text', placeholder: '45' },
+                { key: 'socmed_followers', label: 'Social Media Followers', type: 'text', placeholder: '15000' },
+                { key: 'youth_empowered', label: 'Youth Empowered', type: 'text', placeholder: '3500' },
+                { key: 'programs_conducted', label: 'Programs Conducted', type: 'text', placeholder: '45' },
+                { key: 'schools_reached', label: 'Schools Reached', type: 'text', placeholder: '25' },
+                { key: 'description', label: 'Impact Summary (SEO)', type: 'textarea', placeholder: 'Provide a brief overview of the scale and reach of your impact...' },
             ]
         },
         {
@@ -56,6 +58,7 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
                 { key: 'p1_image1', label: 'Image 1', type: 'image' },
                 { key: 'p1_image2', label: 'Image 2', type: 'image' },
                 { key: 'p1_image3', label: 'Image 3', type: 'image' },
+                { key: 'p1_long_desc', label: 'SEO Long Description', type: 'textarea', placeholder: 'Provide detailed, keyword-rich content about your social media impact...' },
             ]
         },
         {
@@ -66,6 +69,7 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
                 { key: 'p2_image1', label: 'Image 1', type: 'image' },
                 { key: 'p2_image2', label: 'Image 2', type: 'image' },
                 { key: 'p2_image3', label: 'Image 3', type: 'image' },
+                { key: 'p2_long_desc', label: 'SEO Long Description', type: 'textarea', placeholder: 'Describe how your workshops empower the community with specific digital skills...' },
             ]
         },
         {
@@ -76,6 +80,13 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
                 { key: 'p3_image1', label: 'Image 1', type: 'image' },
                 { key: 'p3_image2', label: 'Image 2', type: 'image' },
                 { key: 'p3_image3', label: 'Image 3', type: 'image' },
+                { key: 'p3_long_desc', label: 'SEO Long Description', type: 'textarea', placeholder: 'Detail your institutional partnerships and their role in long-term digital growth...' },
+            ]
+        },
+        {
+            key: 'events_header', label: 'Recent Events Header', fields: [
+                { key: 'heading', label: 'Heading', type: 'text', placeholder: 'Recent Events' },
+                { key: 'description', label: 'Section Description (SEO)', type: 'textarea', placeholder: 'Highlight the impact of your recent activities and community engagements...' },
             ]
         },
         {
@@ -93,12 +104,6 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
     ],
     'our-impact': [
         {
-            key: 'header', label: 'Page Header', fields: [
-                { key: 'title', label: 'Title', type: 'text' },
-                { key: 'subtitle', label: 'Subtitle', type: 'textarea' },
-            ]
-        },
-        {
             key: 'hero', label: 'Impact Hero', fields: [
                 { key: 'hero_bg', label: 'Background Image', type: 'image' },
                 { key: 'hero_label', label: 'Hero Small Label', type: 'text' },
@@ -109,17 +114,24 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
             ]
         },
         {
+            key: 'header', label: 'Page Header', fields: [
+                { key: 'title', label: 'Title', type: 'text' },
+                { key: 'subtitle', label: 'Subtitle', type: 'textarea' },
+            ]
+        },
+
+        {
             key: 'approach', label: 'Our Approach (3 Pillars)', fields: [
                 { key: 'approach_label', label: 'Section Label', type: 'text' },
                 { key: 'approach_heading', label: 'Section Heading', type: 'text' },
                 { key: 'approach_heading_accent', label: 'Heading Accent', type: 'text' },
-                
+
                 { key: 'p1_title', label: 'Pillar 1 Title', type: 'text' },
                 { key: 'p1_body', label: 'Pillar 1 Body', type: 'textarea' },
-                
+
                 { key: 'p2_title', label: 'Pillar 2 Title', type: 'text' },
                 { key: 'p2_body', label: 'Pillar 2 Body', type: 'textarea' },
-                
+
                 { key: 'p3_title', label: 'Pillar 3 Title', type: 'text' },
                 { key: 'p3_body', label: 'Pillar 3 Body', type: 'textarea' },
             ]
@@ -156,6 +168,11 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
     ],
     'about/overview': [
         {
+            key: 'hero_visuals', label: 'Hero Image', fields: [
+                { key: 'image', label: 'Main Background Image', type: 'image' }
+            ]
+        },
+        {
             key: 'heading', label: 'Page Heading', fields: [
                 { key: 'text', label: 'Heading', type: 'text', placeholder: 'About i-SUMAKSES' },
             ]
@@ -185,8 +202,6 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
                 { key: 'items', label: 'Items', type: 'list', placeholder: 'Digital Literacy Education\nOnline Safety & Security\n...' },
             ]
         },
-    ],
-    'about/mission-vision': [
         {
             key: 'vision', label: 'Our Vision', fields: [
                 { key: 'text', label: 'Vision text', type: 'textarea', placeholder: 'A generation of...' },
@@ -203,6 +218,29 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
             ]
         },
     ],
+    'about/partners': [
+        {
+            key: 'header', label: 'Page Header', fields: [
+                { key: 'heading', label: 'Heading', type: 'text', placeholder: 'Our Partners & Affiliations' },
+                { key: 'subheading', label: 'Subheading', type: 'textarea', placeholder: 'We collaborate with global leaders...' },
+            ]
+        },
+        {
+            key: 'cta', label: 'Call to Action Block', fields: [
+                { key: 'title', label: 'CTA Title', type: 'text', placeholder: 'Join the Ecosystem.' },
+                { key: 'description', label: 'CTA Description', type: 'textarea', placeholder: 'Join our growing network...' },
+            ]
+        }
+    ],
+    'about/officers': [
+        {
+            key: 'header', label: 'Page Header', fields: [
+                { key: 'heading', label: 'Heading', type: 'text', placeholder: 'Meet The Sakses Collective' },
+                { key: 'subheading', label: 'Subheading', type: 'textarea', placeholder: 'Meet the dedicated individuals...' },
+            ]
+        }
+    ],
+
     'get-involved/volunteer': [
         {
             key: 'header', label: 'Header Section', fields: [
@@ -415,11 +453,13 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
             if (slugParams === 'home' && sectionData.stats) {
                 const statsValue = {
                     online_reach: Number(sectionData.stats.online_reach) || 0,
-                    socmed_followers: Number(sectionData.stats.followers) || 0, // sync with global key naming
-                    youth_empowered: Number(sectionData.stats.workshop_participants) || 0,
-                    programs_conducted: Number(sectionData.stats.communities) || 0,
+                    socmed_followers: Number(sectionData.stats.socmed_followers) || 0,
+                    youth_empowered: Number(sectionData.stats.youth_empowered) || 0,
+                    programs_conducted: Number(sectionData.stats.programs_conducted) || 0,
+                    schools_reached: Number(sectionData.stats.schools_reached) || 0,
                 }
-                await supabase.from('site_settings').upsert({ key: 'stats', value: statsValue })
+                const { error: settingsError } = await supabase.from('site_settings').upsert({ key: 'stats', value: statsValue })
+                if (settingsError) console.error('Error syncing global stats:', settingsError)
             }
 
             if (isNew) {

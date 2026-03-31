@@ -27,6 +27,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/get-involved/join-us",
+        destination: "/get-involved/volunteer",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

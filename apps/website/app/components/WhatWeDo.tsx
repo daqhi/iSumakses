@@ -24,9 +24,7 @@ interface WhatWeDoProps {
 export default function WhatWeDo({ content }: WhatWeDoProps) {
   const router = useRouter();
   const posthog = usePostHog();
-  const [cardSize, setCardSize] = useState({ height: "420px", width: "320px" });
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [direction, setDirection] = useState(0); // -1 for left, 1 for right
   const [isAnimating, setIsAnimating] = useState(false);
@@ -66,34 +64,11 @@ export default function WhatWeDo({ content }: WhatWeDoProps) {
       alt: item[`p${pIdx}_title`] || item.title,
       title: item[`p${pIdx}_title`] || item.title,
       desc: item[`p${pIdx}_desc`] || item.desc,
+      long_desc: item[`p${pIdx}_long_desc`] || item.long_desc,
       link: item[`p${pIdx}_link`] || item.link || "#"
     };
   }) || [];
 
-  useEffect(() => {
-    const updateCardSize = () => {
-      const isMobileView = window.innerWidth < 1024;
-      setIsMobile(isMobileView);
-
-      if (window.innerWidth >= 1280) {
-        setCardSize({ height: "200px", width: "320px" });
-        return;
-      }
-      if (window.innerWidth >= 1024) {
-        setCardSize({ height: "200px", width: "280px" });
-        return;
-      }
-      if (window.innerWidth >= 640) {
-        setCardSize({ height: "200px", width: "300px" });
-        return;
-      }
-      setCardSize({ height: "200px", width: "260px" });
-    };
-
-    updateCardSize();
-    window.addEventListener("resize", updateCardSize);
-    return () => window.removeEventListener("resize", updateCardSize);
-  }, []);
 
   const goToPrevious = () => {
     if (isAnimating) return;
@@ -163,8 +138,9 @@ export default function WhatWeDo({ content }: WhatWeDoProps) {
         </div>
       </div>
 
-      {isMobile ? (
-        <div className={`relative z-10 mt-6 px-4 transition-all duration-1000 delay-300 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
+      <>
+        {/* Mobile View */}
+        <div className={`block lg:hidden relative z-10 mt-6 px-4 transition-all duration-1000 delay-300 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
           <div className="relative overflow-hidden min-h-[500px] flex items-center justify-center" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
             {cmsCards.map((card, index) => (
               <div 
@@ -182,13 +158,16 @@ export default function WhatWeDo({ content }: WhatWeDoProps) {
                   <div className="relative overflow-hidden rounded-xl mb-6 z-10">
                     <div className="relative grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out">
                       <div className="absolute top-2 left-2 z-20"><span className="bg-color3 text-white text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest shadow-lg">Pillar 0{index + 1}</span></div>
-                      <CardImageCarousel images={card.images} alt={card.alt} height={cardSize.height} width="100%" />
+                      <CardImageCarousel images={card.images} alt={card.alt} height="200px" width="100%" />
                       <div className="absolute inset-0 bg-gradient-to-t from-color3/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                     </div>
                   </div>
                   <div className="px-1 z-10">
                     <h3 className="text-xl font-black text-slate-900 mb-2">{card.title}</h3>
-                    <p className="text-slate-600 text-base leading-relaxed">{card.desc}</p>
+                    <p className="text-slate-600 text-sm font-bold leading-relaxed mb-3">{card.desc}</p>
+                    {card.long_desc && (
+                      <p className="text-slate-500 text-xs leading-relaxed border-l-2 border-color3/20 pl-3 py-1 opacity-80">{card.long_desc}</p>
+                    )}
                     <div className="mt-1 flex items-center text-color3 font-bold">
                       <button onClick={() => card.link.startsWith('http') ? window.open(card.link, '_blank') : router.push(card.link)} className="flex flex-row mt-4 text-color3 font-bold group/btn cursor-pointer">
                         Learn More <ArrowRight className="ml-2 h-5 w-5 transform group-hover/btn:translate-x-1 transition-transform" />
@@ -205,21 +184,25 @@ export default function WhatWeDo({ content }: WhatWeDoProps) {
             <button onClick={goToNext} className="h-12 w-12 sm:h-14 sm:w-14 flex items-center justify-center bg-color3 text-white rounded-full hover:bg-green-700 shadow-md transition-all"><svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg></button>
           </div>
         </div>
-      ) : (
-        <div className={`relative z-10 mx-auto max-w-7xl px-6 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 transition-all duration-1000 delay-500 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'}`}>
+
+        {/* Desktop View */}
+        <div className={`hidden lg:grid relative z-10 mx-auto max-w-7xl px-6 grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 transition-all duration-1000 delay-500 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'}`}>
           {cmsCards.map((card, index) => (
             <div key={index} className="group relative bg-white rounded-xl lg:rounded-4xl p-5 lg:p-6 shadow-xl shadow-slate-100/50 border-4 border-maingray hover:border-color3 border-dashed hover:shadow-2xl hover:scale-[1.03] transition-all duration-500 overflow-hidden">
               <div className="absolute -top-6 -right-6 text-9xl font-black text-slate-100/50 group-hover:text-color3/10 transition-colors duration-500 select-none pointer-events-none">0{index + 1}</div>
               <div className="relative overflow-hidden rounded-xl lg:rounded-2xl mb-6 lg:mb-8">
                 <div className="relative group-hover:grayscale-0 transition-all duration-700 ease-in-out">
                   <div className="absolute top-3 left-3 z-20"><span className="bg-color3 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">Pillar 0{index + 1}</span></div>
-                  <CardImageCarousel images={card.images} alt={card.alt} height={cardSize.height} width="100%" tiltRotate={8} />
+                  <CardImageCarousel images={card.images} alt={card.alt} height="200px" width="100%" tiltRotate={8} />
                   <div className="absolute inset-0 bg-gradient-to-t from-color3/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                 </div>
               </div>
               <div className="px-1 lg:px-2 z-10">
                 <h3 className="text-xl lg:text-2xl font-black text-slate-900 mb-2 lg:mb-3 group-hover:text-color3 transition-colors">{card.title}</h3>
-                <p className="text-slate-600 text-base lg:text-lg leading-relaxed">{card.desc}</p>
+                <p className="text-slate-600 text-base lg:text-lg font-bold leading-relaxed mb-4">{card.desc}</p>
+                {card.long_desc && (
+                  <p className="text-slate-500 text-xs lg:text-sm leading-relaxed border-l-2 border-color3/20 pl-4 py-1 mb-6 opacity-80">{card.long_desc}</p>
+                )}
                 <div className="mt-1 lg:mt-2 flex items-center text-color3 font-bold group/btn cursor-pointer">
                   <button onClick={() => card.link.startsWith('http') ? window.open(card.link, '_blank') : router.push(card.link)} className="flex flex-row mt-4 text-color3 font-bold group/btn cursor-pointer">
                     Learn More <ArrowRight className="ml-2 h-5 w-5 transform group-hover/btn:translate-x-1 transition-transform" />
@@ -229,24 +212,37 @@ export default function WhatWeDo({ content }: WhatWeDoProps) {
             </div>
           ))}
         </div>
-      )}
+      </>
     </div>
   );
 }
 
 function CardImageCarousel({ images, alt, height, width, tiltRotate = 6 }: { images: string[], alt: string, height: string, width: string, tiltRotate?: number }) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isInView, setIsInView] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (images.length <= 1) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsInView(entry.isIntersecting);
+    }, { threshold: 0.1 });
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (images.length <= 1 || !isInView) return;
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % images.length);
     }, 4000);
     return () => clearInterval(timer);
-  }, [images.length]);
+  }, [images.length, isInView]);
 
   return (
-    <div className="relative h-full w-full">
+    <div ref={containerRef} className="relative h-full w-full">
       <TiltedCard
         imageSrc={images[currentIndex] || "images/1.jpg"}
         altText={`${alt} - Image ${currentIndex + 1}`}

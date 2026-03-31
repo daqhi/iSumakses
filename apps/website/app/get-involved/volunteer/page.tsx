@@ -63,7 +63,7 @@ export default async function VolunteerPage() {
     return (
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000">
             <div className="flex flex-col items-center py-16 px-4">
-                <h2 className="text-4xl md:text-5xl font-bold text-color2 text-center max-w-3xl leading-tight">{heading}</h2>
+                <h1 className="text-4xl md:text-5xl font-bold text-color2 text-center max-w-3xl leading-tight">{heading}</h1>
                 <p className="text-lg md:text-xl text-maingray w-full md:w-3/4 lg:w-3/5 text-center whitespace-pre-wrap leading-relaxed">
                     {subheading}
                 </p>

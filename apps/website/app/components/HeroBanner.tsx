@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { usePostHog } from 'posthog-js/react';
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import CardSwap, { Card } from "./other-animations/CardSwap.jsx";
 
 interface HeroBannerProps {
@@ -51,10 +52,12 @@ export default function HeroBanner({ content }: HeroBannerProps) {
   return (
     <div id="hero-banner" className="relative flex min-h-[800px] flex-col overflow-hidden px-4 pt-20 lg:py-20 sm:px-8 lg:flex-row lg:px-16 xl:px-20">
       <div className="absolute inset-0 z-0">
-        <img
+        <Image
           src='/images/herobanner.jpg'
           alt="Hero Background"
-          className="h-full w-full object-cover pointer-events-none"
+          fill
+          priority
+          className="object-cover pointer-events-none"
         />
         <div className="absolute inset-0 bg-white/10"></div>
       </div>
@@ -104,18 +107,18 @@ export default function HeroBanner({ content }: HeroBannerProps) {
               easing="elastic"
             >
             {/* @ts-ignore */}
-            <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden">
-              <img src={content?.image1} alt="Hero Image" className="h-full w-full object-cover object-center" />
+            <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden relative">
+              {content?.image1 && <Image src={content.image1} alt="Hero Image" fill priority className="object-cover object-center" sizes="(max-width: 1024px) 500px, 700px" />}
             </Card>
 
             {/* @ts-ignore */}
-            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
-              <img src={content?.image2} alt="Hero Image" className="h-full w-full object-cover object-center" />
+            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden relative">
+              {content?.image2 && <Image src={content.image2} alt="Hero Image" fill priority className="object-cover object-center" sizes="(max-width: 1024px) 500px, 700px" />}
             </Card>
 
             {/* @ts-ignore */}
-            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
-              <img src={content?.image3} alt="Hero Image" className="h-full w-full object-cover object-center" />
+            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden relative">
+              {content?.image3 && <Image src={content.image3} alt="Hero Image" fill priority className="object-cover object-center" sizes="(max-width: 1024px) 500px, 700px" />}
             </Card>
           </CardSwap>
           </div>

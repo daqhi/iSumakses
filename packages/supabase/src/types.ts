@@ -46,6 +46,7 @@ export interface Partner {
     logo: string
     url: string
     description: string
+    tier: number
     sort_order: number
     status: 'draft' | 'published' | 'archived'
     created_at: string

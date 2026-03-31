@@ -38,7 +38,7 @@ export default async function OurImpactPage() {
     // Helper to extract section data with a default fallback
     const getSection = (key: string, fallback: any) => {
         const section = pageData?.sections?.find((s: any) => s.key === key);
-        return section?.data || fallback;
+        return section?.data ? { ...fallback, ...section.data } : fallback;
     };
 
     const headerContent = getSection('header', DEFAULT_OUR_IMPACT_CONTENT.header);
