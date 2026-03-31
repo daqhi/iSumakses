@@ -6,49 +6,33 @@ import Question from "./components/Question";
 import RecentEvents from "./components/RecentEvents";
 import FaqSection from "./components/FaqSection";
 import { DEFAULT_HOME_CONTENT } from "../lib/constants/default-content";
+import { Suspense } from "react";
 
 export const revalidate = 300; // 5 minutes
 
-export default async function Home() {
+export default function Home() {
+  return (
+    <div>
+      <HeroBanner content={DEFAULT_HOME_CONTENT.hero} />
+      <Suspense fallback={<div className="h-screen bg-slate-50 animate-pulse" />}>
+        <HomeDynamicContent />
+      </Suspense>
+    </div>
+  );
+}
+
+async function HomeDynamicContent() {
   const supabase = createStaticClient();
 
-  // Parallel fetch for homepage content, site settings, recent events, faqs, and partners
-  const [pageResult, siteResult, eventsResult, faqsResult, partnersResult] = await Promise.all([
-    supabase
-      .from('pages')
-      .select('sections')
-      .eq('slug', 'home')
-      .eq('status', 'published')
-      .single(),
-    supabase
-      .from('site_settings')
-      .select('value')
-      .eq('key', 'stats')
-      .single(),
-    supabase
-      .from('programs')
-      .select('*')
-      .eq('status', 'published')
-      .eq('status_override', 'past')
-      .order('start_date', { ascending: false })
-      .limit(3),
-    supabase
-      .from('faqs')
-      .select('*')
-      .eq('status', 'published')
-      .order('sort_order', { ascending: true }),
-    supabase
-      .from('partners')
-      .select('*')
-      .eq('status', 'published')
-      .order('sort_order', { ascending: true })
-  ]);
+  // Consol data in a single RPC for extreme performance (1 RTT)
+  const { data: rawData } = await supabase.rpc('get_homepage_data');
+  const homeData = (rawData as any) || {};
 
-  const pageData = pageResult.data;
-  const statsData = siteResult.data;
-  const recentEvents = eventsResult.data || [];
-  const faqs = faqsResult.data || [];
-  const activePartners = partnersResult.data || [];
+  const pageData = { sections: homeData.page };
+  const statsData = { value: homeData.stats };
+  const recentEvents = homeData.recent_events || [];
+  const faqs = homeData.faqs || [];
+  const activePartners = homeData.partners || [];
 
   const tier1Logos = activePartners
     .filter((p: any) => p.tier === 1)
@@ -81,7 +65,7 @@ export default async function Home() {
   const combinedStats = statsData?.value || DEFAULT_HOME_CONTENT.stats;
 
   return (
-    <div>
+    <>
       <HeroBanner content={heroContent} />
       <Stats initialStats={combinedStats} content={statsContent} />
       <WhatWeDo content={whatWeDoContent} />
@@ -93,6 +77,6 @@ export default async function Home() {
         tier1Logos={tier1Logos} 
         tier2Logos={tier2Logos} 
       />
-    </div>
+    </>
   );
 }

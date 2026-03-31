@@ -87,10 +87,10 @@ export function Navbar() {
         if (isCallToAction) {
             return `flex items-center justify-center px-4 py-1.5 rounded-full font-bold text-white 
                 bg-blue-500 hover:bg-blue-600 shadow-md shadow-blue-500/20 active:scale-95
-                transition-all duration-200 ${mobile ? 'w-full text-sm' : ''}`;
+                transition-[background-color,transform,box-shadow] duration-200 ${mobile ? 'w-full text-sm' : ''}`;
         }
 
-        return `px-4 py-2 text-sm font-medium rounded-full transition-all duration-200
+        return `px-4 py-2 text-sm font-medium rounded-full transition-[color,background-color] duration-200
             ${isActive
                 ? 'text-blue-600 bg-white font-semibold'
                 : 'text-gray-600 hover:bg-gray-50'
@@ -111,7 +111,7 @@ export function Navbar() {
                         }`}
                 >
                     <nav
-                        className={`px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between will-change-[border-radius,box-shadow,background-color,backdrop-filter] transition-all duration-200 ${transitionEase} ${isDocked
+                        className={`px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between will-change-[border-radius,box-shadow,background-color,backdrop-filter] transition-[border-radius,box-shadow,background-color,backdrop-filter] duration-200 ${transitionEase} ${isDocked
                                 ? 'bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-md rounded-none'
                                 : 'bg-white/80 backdrop-blur-sm border border-gray-200 rounded-full shadow-lg'
                             }`}
@@ -161,7 +161,7 @@ export function Navbar() {
                     {/* Mobile Navigation Menu */}
                     <div
                         id="mobile-nav-menu"
-                        className={`md:hidden overflow-hidden will-change-[max-height,opacity,transform] transition-all duration-200 ${transitionEase} ${isMenuOpen
+                        className={`md:hidden overflow-hidden will-change-[max-height,opacity,transform] transition-[max-height,opacity,transform] duration-200 ${transitionEase} ${isMenuOpen
                                 ? 'max-h-96 opacity-100 translate-y-0'
                                 : 'max-h-0 opacity-0 -translate-y-1 pointer-events-none'
                             } ${isDocked
