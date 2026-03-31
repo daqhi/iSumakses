@@ -1,10 +1,10 @@
 import { Check, Handshake, Globe, Award, ArrowRight } from "lucide-react"
-import { createClient } from "@repo/supabase/client"
+import { createStaticClient } from "@repo/supabase/static"
 import { PageSection } from "@repo/supabase/types"
 import { Metadata } from 'next'
 
 export async function generateMetadata(): Promise<Metadata> {
-    const supabase = createClient();
+    const supabase = createStaticClient();
     const { data: page } = await supabase.from('pages').select('*').eq('slug', 'get-involved/partner-with-us').single();
     const sections = (page?.sections as unknown as PageSection[]) || [];
     const header = (sections.find(s => s.key === 'header')?.data as { subheading?: string }) || {};
@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     }
 }
 
-export const revalidate = 60;
+export const revalidate = 300; // 5 minutes
 
 const defaultOpportunities = [
     { title: "Corporate Partnerships", description: "CSR programs, employee engagement, and sponsorships", icon: Handshake },
@@ -42,7 +42,7 @@ function parseList(items: string[], defaults: { title: string, description: stri
 }
 
 export default async function PartnerWithUsPage() {
-    const supabase = createClient();
+    const supabase = createStaticClient();
     const { data: page } = await supabase.from('pages').select('*').eq('slug', 'get-involved/partner-with-us').single();
 
     const sections = (page?.sections as unknown as PageSection[]) || [];

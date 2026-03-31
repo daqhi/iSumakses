@@ -1,4 +1,4 @@
-import { createClient } from '@repo/supabase/server'
+import { createStaticClient } from '@repo/supabase/static'
 import { WhatIsSumaksesSection } from '../../components/WhatIsSumaksesSection'
 import Stats from '../../components/Stats'
 import { PageSection } from '@repo/supabase/types'
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 
 async function getContent(slug: string) {
-    const supabase = await createClient()
+    const supabase = createStaticClient()
     const { data } = await supabase.from('pages').select('sections').eq('slug', slug).eq('status', 'published').single()
     const sections: Record<string, { text?: string; items?: string[]; image?: string }> = {}
     if (data?.sections) {
@@ -34,7 +34,7 @@ async function getContent(slug: string) {
 
 
 async function getStatsContent() {
-    const supabase = await createClient()
+    const supabase = createStaticClient()
     const { data } = await supabase
         .from('site_settings')
         .select('value')
@@ -42,6 +42,8 @@ async function getStatsContent() {
         .single()
     return data?.value || null
 }
+
+export const revalidate = 300; // 5 minutes
 
 export default async function Overview() {
     const [content, statsContent] = await Promise.all([

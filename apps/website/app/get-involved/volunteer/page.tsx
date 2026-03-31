@@ -1,10 +1,10 @@
-import { createClient } from "@repo/supabase/client"
+import { createStaticClient } from "@repo/supabase/static"
 import { PageSection } from "@repo/supabase/types"
 import { Metadata } from 'next'
 import { Calendar, Users, PenTool, Share2, ClipboardList, ArrowRight } from "lucide-react"
 
 export async function generateMetadata(): Promise<Metadata> {
-    const supabase = createClient();
+    const supabase = createStaticClient();
     const { data: page } = await supabase.from('pages').select('*').eq('slug', 'get-involved/volunteer').single();
     const sections = (page?.sections as unknown as PageSection[]) || [];
     const header = (sections.find(s => s.key === 'header')?.data as { subheading?: string }) || {};
@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     }
 }
 
-export const revalidate = 60;
+export const revalidate = 300; // 5 minutes
 
 const defaultOpportunities = [
     { title: "Volunteer for events and programs", description: "Assist in organizing and facilitating workshops, webinars, and other events for our members.", icon: Calendar },
@@ -26,7 +26,7 @@ const defaultOpportunities = [
 ]
 
 export default async function VolunteerPage() {
-    const supabase = createClient();
+    const supabase = createStaticClient();
     const { data: page } = await supabase.from('pages').select('*').eq('slug', 'get-involved/volunteer').single();
 
     const sections = (page?.sections as unknown as PageSection[]) || [];

@@ -1,4 +1,4 @@
-import { createClient } from "@repo/supabase/server";
+import { createStaticClient } from "@repo/supabase/static";
 import HeroBanner from "./components/HeroBanner";
 import Stats from "./components/Stats";
 import WhatWeDo from "./components/WhatWeDo";
@@ -7,8 +7,10 @@ import RecentEvents from "./components/RecentEvents";
 import FaqSection from "./components/FaqSection";
 import { DEFAULT_HOME_CONTENT } from "../lib/constants/default-content";
 
+export const revalidate = 300; // 5 minutes
+
 export default async function Home() {
-  const supabase = await createClient();
+  const supabase = createStaticClient();
 
   // Parallel fetch for homepage content, site settings, recent events, faqs, and partners
   const [pageResult, siteResult, eventsResult, faqsResult, partnersResult] = await Promise.all([

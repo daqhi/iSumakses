@@ -1,10 +1,12 @@
-import { createClient } from "@repo/supabase/server";
+import { createStaticClient } from "@repo/supabase/static";
 import { Program } from "@repo/supabase/types";
 import MilestoneTimeline from "./MilestoneTimeline";
 import { DEFAULT_OUR_IMPACT_CONTENT } from "../../lib/constants/default-content";
 
+export const revalidate = 300; // 5 minutes
+
 export default async function OurImpactPage() {
-    const supabase = await createClient();
+    const supabase = createStaticClient();
     const now = new Date().toISOString();
     
     // Parallel fetch for page content and programs

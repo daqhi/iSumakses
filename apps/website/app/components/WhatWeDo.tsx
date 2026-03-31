@@ -165,7 +165,7 @@ export default function WhatWeDo({ content }: WhatWeDoProps) {
                   <div className="px-1 z-10">
                     <h3 className="text-xl font-black text-slate-900 mb-2">{card.title}</h3>
                     <p className="text-slate-600 text-sm font-bold leading-relaxed mb-3">{card.desc}</p>
-                    {card.long_desc && (
+                    {card.long_desc && card.long_desc !== card.desc && (
                       <p className="text-slate-500 text-xs leading-relaxed border-l-2 border-color3/20 pl-3 py-1 opacity-80">{card.long_desc}</p>
                     )}
                     <div className="mt-1 flex items-center text-color3 font-bold">
@@ -200,7 +200,7 @@ export default function WhatWeDo({ content }: WhatWeDoProps) {
               <div className="px-1 lg:px-2 z-10">
                 <h3 className="text-xl lg:text-2xl font-black text-slate-900 mb-2 lg:mb-3 group-hover:text-color3 transition-colors">{card.title}</h3>
                 <p className="text-slate-600 text-base lg:text-lg font-bold leading-relaxed mb-4">{card.desc}</p>
-                {card.long_desc && (
+                {card.long_desc && card.long_desc !== card.desc && (
                   <p className="text-slate-500 text-xs lg:text-sm leading-relaxed border-l-2 border-color3/20 pl-4 py-1 mb-6 opacity-80">{card.long_desc}</p>
                 )}
                 <div className="mt-1 lg:mt-2 flex items-center text-color3 font-bold group/btn cursor-pointer">

@@ -1,10 +1,10 @@
-import { createClient } from "@repo/supabase/client"
+import { createStaticClient } from "@repo/supabase/static"
 import { PageSection } from "@repo/supabase/types"
 import { Metadata } from 'next'
 import { Heart, Gift, MessageCircle, ArrowRight } from "lucide-react"
 
 export async function generateMetadata(): Promise<Metadata> {
-    const supabase = createClient();
+    const supabase = createStaticClient();
     const { data: page } = await supabase.from('pages').select('*').eq('slug', 'get-involved/support-us').single();
     const sections = (page?.sections as unknown as PageSection[]) || [];
     const header = (sections.find(s => s.key === 'header')?.data as { subheading?: string }) || {};
@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     }
 }
 
-export const revalidate = 60;
+export const revalidate = 300; // 5 minutes
 
 const defaultSupportWays = [
     { title: "Financial Contributions", description: "Direct donations to fund our programs and reach more communities.", icon: Gift },
@@ -24,7 +24,7 @@ const defaultSupportWays = [
 ]
 
 export default async function SupportUsPage() {
-    const supabase = createClient();
+    const supabase = createStaticClient();
     const { data: page } = await supabase.from('pages').select('*').eq('slug', 'get-involved/support-us').single();
 
     const sections = (page?.sections as unknown as PageSection[]) || [];
