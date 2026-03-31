@@ -42,7 +42,7 @@ export default function Question({ partnersHeader, footerCta }: QuestionProps) {
   }, []);
 
   return (
-    <div className="relative py-16 md:py-20 lg:py-24 border-t border-gray-100 overflow-hidden">
+    <div className="relative py-10 md:py-12 lg:py-15 overflow-hidden">
 
       <div className="relative z-10">
         <div className="flex flex-col items-center text-center mb-2 md:mb-5">

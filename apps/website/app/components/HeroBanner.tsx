@@ -66,9 +66,9 @@ export default function HeroBanner({ content }: HeroBannerProps) {
           {content?.subheading}
         </p>
 
-        <div className="flex flex-wrap text-sm lg:text-base pt-5 gap-3 sm:gap-4 delay-300 animate-in fade-in slide-in-from-bottom-4 duration-1000 fill-mode-forwards">
+        <div className="flex flex-wrap justify-center sm:justify-start lg:justify-start text-sm lg:text-base pt-5 gap-3 sm:gap-4 delay-300 animate-in fade-in slide-in-from-bottom-4 duration-1000 fill-mode-forwards">
           <button
-            className="bg-white text-color3 font-bold py-3 px-6 rounded-xl hover:shadow-lg hover:bg-gray-100 transition duration-300"
+            className="bg-white text-color3 font-bold py-3 px-6 rounded-xl w-full md:w-auto hover:shadow-lg hover:bg-gray-100 transition duration-300"
             onClick={() => {
               posthog.capture('hero_join_movement_clicked')
               router.push(content?.cta_link || '/#')
@@ -78,7 +78,7 @@ export default function HeroBanner({ content }: HeroBannerProps) {
             <ArrowRight className="ml-2 inline h-5" strokeWidth={"2.5px"} />
           </button>
           <button
-            className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl backdrop-blur-md hover:bg-[#ffffff33] hover:shadow-md transition duration-300"
+            className="bg-[#ffffff00] border-2 text-white border-white font-bold py-3 px-6 rounded-xl w-full md:w-auto backdrop-blur-md hover:bg-[#ffffff33] hover:shadow-md transition duration-300"
             onClick={() => {
               posthog.capture('hero_explore_programs_clicked')
               router.push('/our-impact')
@@ -90,37 +90,35 @@ export default function HeroBanner({ content }: HeroBannerProps) {
       </div>
 
       <div className="z-10 mt-10 flex w-full flex-1 items-center justify-center lg:mt-0 lg:w-1/2 lg:justify-end lg:pr-8 xl:w-[56%] xl:pr-20 animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-500 ease-out fill-mode-forwards">
-        <div className="relative flex h-0 w-full max-w-[520px] items-center justify-center md:min-h-[280px] md:max-w-[560px] lg:min-h-[360px] lg:max-w-[620px] xl:min-h-[420px] xl:max-w-[700px]">
-          {!isDesktop ? (
-            <></>
-          ) : (
+        <div className="relative flex h-[220px] w-full max-w-[520px] items-center justify-center md:min-h-[280px] md:max-w-[560px] lg:min-h-[360px] lg:max-w-[620px] xl:min-h-[420px] xl:max-w-[700px]">
+          <div className="scale-[0.8] ml-25 sm:ml-100 sm:mt-70 lg:ml-180 lg:mt-100 sm:scale-100 origin-center">
             <CardSwap
-              cardDistance={60}
-              verticalDistance={70}
+              cardDistance={isDesktop ? 60 : 30}
+              verticalDistance={isDesktop ? 70 : 30}
               delay={5000}
               pauseOnHover={false}
-              width={cardSize.width}
-              height={cardSize.height}
+              width={isDesktop ? cardSize.width : 500}
+              height={isDesktop ? cardSize.height : 300}
               onCardClick
-              skewAmount={6}
+              skewAmount={isDesktop ? 6 : 4}
               easing="elastic"
             >
-              {/* @ts-ignore */}
-              <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden">
-                <img src={content?.image1} alt="Hero Image" className="h-full w-full object-cover object-center" />
-              </Card>
+            {/* @ts-ignore */}
+            <Card style={{ backgroundColor: "#FEE28E", color: "black" }} className="overflow-hidden">
+              <img src={content?.image1} alt="Hero Image" className="h-full w-full object-cover object-center" />
+            </Card>
 
-              {/* @ts-ignore */}
-              <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
-                <img src={content?.image2} alt="Hero Image" className="h-full w-full object-cover object-center" />
-              </Card>
+            {/* @ts-ignore */}
+            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
+              <img src={content?.image2} alt="Hero Image" className="h-full w-full object-cover object-center" />
+            </Card>
 
-              {/* @ts-ignore */}
-              <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
-                <img src={content?.image3} alt="Hero Image" className="h-full w-full object-cover object-center" />
-              </Card>
-            </CardSwap>
-          )}
+            {/* @ts-ignore */}
+            <Card style={{ backgroundColor: "black", color: "white" }} className="overflow-hidden">
+              <img src={content?.image3} alt="Hero Image" className="h-full w-full object-cover object-center" />
+            </Card>
+          </CardSwap>
+          </div>
         </div>
       </div>
     </div>

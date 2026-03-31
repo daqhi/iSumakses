@@ -24,14 +24,6 @@ export default function AboutLayout({
                         Overview
                     </Link>
                     <Link
-                        key="/about/mission-vision"
-                        href="/about/mission-vision"
-                        className={`flex-1 basis-0 text-center text-xs sm:text-sm md:text-base lg:text-lg font-regular rounded-full px-2 sm:px-3 md:px-4 lg:px-5 py-2 sm:py-1 transition-colors hover:bg-white/80 hover:text-color2 ${pathname === '/about/mission-vision' ? 'bg-white text-color2' : 'text-white'
-                            }`}
-                    >
-                        Mission &amp; Vision
-                    </Link>
-                    <Link
                         key="/about/officers"
                         href="/about/officers"
                         className={`flex-1 basis-0 text-center text-xs sm:text-sm md:text-base lg:text-lg font-regular rounded-full px-2 sm:px-3 md:px-4 lg:px-5 py-2 sm:py-1 transition-colors hover:bg-white/80 hover:text-color2 ${pathname === '/about/officers' ? 'bg-white text-color2' : 'text-white'

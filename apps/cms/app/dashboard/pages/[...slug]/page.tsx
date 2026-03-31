@@ -126,8 +126,29 @@ const PAGE_SCHEMA: Record<string, SectionSchema[]> = {
     'contact': [
         {
             key: 'header', label: 'Header Section', fields: [
-                { key: 'title', label: 'Title', type: 'text', placeholder: 'Get in Touch' },
-                { key: 'subtitle', label: 'Subtitle', type: 'textarea' }
+                { key: 'title', label: 'Main Title', type: 'text', placeholder: 'Connect' },
+                { key: 'subtitle', label: 'Subtitle', type: 'textarea', placeholder: 'Digital safety and financial empowerment...' }
+            ]
+        },
+        {
+            key: 'hero', label: 'Hero Visuals', fields: [
+                { key: 'image', label: 'Hero Image', type: 'image' },
+                { key: 'status_label', label: 'Status Badge Text', type: 'text', placeholder: 'Active Support' }
+            ]
+        },
+        {
+            key: 'social_card', label: 'Social Profile Card', fields: [
+                { key: 'heading', label: 'Card Heading', type: 'text', placeholder: 'i-SUMAKSES' },
+                { key: 'subheading', label: 'Card Username', type: 'text', placeholder: '@isumakses' },
+                { key: 'description', label: 'Description', type: 'textarea' },
+            ]
+        },
+        {
+            key: 'cta_box', label: 'Partnership CTA Box', fields: [
+                { key: 'label', label: 'Small Label', type: 'text', placeholder: 'PARTNERSHIP' },
+                { key: 'title', label: 'CTA Title', type: 'text', placeholder: 'Build the future with us.' },
+                { key: 'button_text', label: 'Button Text', type: 'text', placeholder: 'SEND PROPOSAL' },
+                { key: 'image', label: 'Background Image', type: 'image' },
             ]
         }
     ],
@@ -439,7 +460,7 @@ export default function EditPage({ params }: { params: Promise<{ slug: string | 
         )
     }
 
-    const previewUrl = isNew ? null : `${WEBSITE_BASE_URL}/${slugParams === 'home' ? '' : slugParams}${slugParams === 'home' ? '?' : '&'}preview=true`
+    const previewUrl = isNew ? null : `${WEBSITE_BASE_URL}/${slugParams === 'home' ? '' : slugParams}?preview=true`
 
     return (
         <div className="flex flex-col h-[calc(100vh-64px)] overflow-hidden">
