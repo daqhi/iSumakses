@@ -23,6 +23,7 @@ interface QuestionProps {
   footerCta?: {
     title: string;
     text: string;
+    img?: string;
   };
 }
 
@@ -42,7 +43,7 @@ export default function Question({ partnersHeader, footerCta }: QuestionProps) {
   }, []);
 
   return (
-    <div className="relative py-16 md:py-20 lg:py-24 border-t border-gray-100 overflow-hidden">
+    <div className="relative py-10 md:py-12 lg:py-15 overflow-hidden">
 
       <div className="relative z-10">
         <div className="flex flex-col items-center text-center mb-2 md:mb-5">
@@ -97,7 +98,7 @@ export default function Question({ partnersHeader, footerCta }: QuestionProps) {
           <div className="absolute inset-0 z-0">
             <div className="absolute inset-0 bg-color3/40 sm:bg-color3/30 z-10" />
             <img
-              src='/images/herobanner.jpg'
+              src={footerCta?.img || '/images/partners-cta-bg.jpg'}
               alt="Section Background"
               className="h-full w-full object-cover pointer-events-none opacity-80 sm:opacity-90 group-hover:scale-110 transition-transform duration-[2000ms]"
             />

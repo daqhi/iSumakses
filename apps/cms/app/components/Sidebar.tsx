@@ -59,6 +59,7 @@ export default function Sidebar() {
                     label="Core Pages"
                     items={[
                         { label: 'Homepage', href: '/dashboard/pages/home', icon: <Home size={ICON_SIZE} /> },
+                        { label: 'About Overview', href: '/dashboard/pages/about/overview', icon: <FileText size={ICON_SIZE} /> },
                         { label: 'Our Impact', href: '/dashboard/pages/our-impact', icon: <Calendar size={ICON_SIZE} /> },
                         { label: 'Contact Us', href: '/dashboard/pages/contact', icon: <Phone size={ICON_SIZE} /> },
                     ]}

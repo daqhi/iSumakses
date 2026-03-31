@@ -45,7 +45,7 @@ export default function Stats({ initialStats }: StatsProps) {
   ];
 
   return (
-    <div ref={sectionRef} className="bg-gray-50/50 py-12 md:py-20 lg:py-24 overflow-hidden relative border-y border-slate-100">
+    <div ref={sectionRef} className="bg-gray-50/50 py-12 md:py-20 lg:py-24 overflow-hidden relative ">
       <div className={`max-w-7xl mx-auto space-x-10 px-4 sm:px-6 lg:px-8 transition-all duration-1000 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Header Section */}
@@ -64,7 +64,7 @@ export default function Stats({ initialStats }: StatsProps) {
 
           {/* Stats Grid */}
           <div className="lg:col-span-8">
-            <div className="bg-gradient-to-tr from-white via-white to-[#00A5FF]/5 rounded-[1.5rem] md:rounded-[2.5rem] p-6 sm:p-8 md:p-12 border border-slate-100">
+            <div className="bg-gradient-to-tr from-white via-white to-[#00A5FF]/5 rounded-[1.5rem] md:rounded-[2.5rem] p-6 border-4 border-dashed sm:p-8 md:p-12 border-slate-400">
               {/* Primary Stats */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-12 mb-8 md:mb-12 relative">
                 {stats.slice(0, 2).map((stat, index) => (
