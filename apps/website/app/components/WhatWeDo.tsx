@@ -165,28 +165,39 @@ export default function WhatWeDo({ content }: WhatWeDoProps) {
 
       {isMobile ? (
         <div className={`relative z-10 mt-6 px-4 transition-all duration-1000 delay-300 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
-          <div className={`flex justify-center items-center transition-all duration-300 ease-out transform ${isAnimating ? (direction === 1 ? '-translate-x-8 opacity-0' : 'translate-x-8 opacity-0') : 'translate-x-0 opacity-100'}`} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-            {cmsCards[activeSlide] && (
-              <div className="group bg-white rounded-xl p-5 shadow-xl shadow-slate-100/50 border border-slate-50 relative overflow-hidden">
-                <div className="absolute -top-4 -right-4 text-7xl font-black text-slate-100/50 group-hover:text-color3/10 transition-colors duration-500 select-none pointer-events-none">0{activeSlide + 1}</div>
-                <div className="relative overflow-hidden rounded-xl mb-6 z-10">
-                  <div className="relative grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out">
-                    <div className="absolute top-2 left-2 z-20"><span className="bg-color3 text-white text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest shadow-lg">Pillar 0{activeSlide + 1}</span></div>
-                    <CardImageCarousel images={cmsCards[activeSlide].images} alt={cmsCards[activeSlide].alt} height={cardSize.height} width={cardSize.width} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-color3/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+          <div className="relative overflow-hidden min-h-[500px] flex items-center justify-center" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+            {cmsCards.map((card, index) => (
+              <div 
+                key={index} 
+                className={`absolute w-full max-w-[400px] transition-all duration-500 ease-in-out transform ${
+                  index === activeSlide 
+                    ? 'translate-x-0 opacity-100 z-20' 
+                    : index < activeSlide 
+                      ? '-translate-x-full opacity-0 z-10' 
+                      : 'translate-x-full opacity-0 z-10'
+                }`}
+              >
+                <div className="group bg-white rounded-xl p-5 shadow-xl shadow-slate-100/50 border border-slate-50 relative overflow-hidden">
+                  <div className="absolute -top-4 -right-4 text-7xl font-black text-slate-100/50 group-hover:text-color3/10 transition-colors duration-500 select-none pointer-events-none">0{index + 1}</div>
+                  <div className="relative overflow-hidden rounded-xl mb-6 z-10">
+                    <div className="relative grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out">
+                      <div className="absolute top-2 left-2 z-20"><span className="bg-color3 text-white text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest shadow-lg">Pillar 0{index + 1}</span></div>
+                      <CardImageCarousel images={card.images} alt={card.alt} height={cardSize.height} width="100%" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-color3/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                    </div>
                   </div>
-                </div>
-                <div className="px-1 z-10">
-                  <h3 className="text-xl font-black text-slate-900 mb-2">{cmsCards[activeSlide].title}</h3>
-                  <p className="text-slate-600 text-base leading-relaxed">{cmsCards[activeSlide].desc}</p>
-                  <div className="mt-1 flex items-center text-color3 font-bold">
-                    <button onClick={() => cmsCards[activeSlide].link.startsWith('http') ? window.open(cmsCards[activeSlide].link, '_blank') : router.push(cmsCards[activeSlide].link)} className="flex flex-row mt-4 text-color3 font-bold group/btn cursor-pointer">
-                      Learn More <ArrowRight className="ml-2 h-5 w-5 transform group-hover/btn:translate-x-1 transition-transform" />
-                    </button>
+                  <div className="px-1 z-10">
+                    <h3 className="text-xl font-black text-slate-900 mb-2">{card.title}</h3>
+                    <p className="text-slate-600 text-base leading-relaxed">{card.desc}</p>
+                    <div className="mt-1 flex items-center text-color3 font-bold">
+                      <button onClick={() => card.link.startsWith('http') ? window.open(card.link, '_blank') : router.push(card.link)} className="flex flex-row mt-4 text-color3 font-bold group/btn cursor-pointer">
+                        Learn More <ArrowRight className="ml-2 h-5 w-5 transform group-hover/btn:translate-x-1 transition-transform" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            )}
+            ))}
           </div>
           <div className="flex justify-center items-center gap-4 sm:gap-6 mt-10">
             <button onClick={goToPrevious} className="h-12 w-12 sm:h-14 sm:w-14 flex items-center justify-center bg-white border border-slate-200 text-slate-900 rounded-full hover:border-color3 hover:text-color3 shadow-sm transition-all"><svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" /></svg></button>
