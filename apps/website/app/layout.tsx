@@ -146,7 +146,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${axiforma.variable} ${geistMono.variable} antialiased min-h-screen relative`}>
+      <body className={`${axiforma.className} ${axiforma.variable} ${geistMono.variable} antialiased min-h-screen relative`}>
         <LogoBackground />
 
         <Suspense fallback={null}>

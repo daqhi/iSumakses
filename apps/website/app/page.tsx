@@ -13,7 +13,6 @@ export const revalidate = 300; // 5 minutes
 export default function Home() {
   return (
     <div>
-      <HeroBanner content={DEFAULT_HOME_CONTENT.hero} />
       <Suspense fallback={<div className="h-screen bg-slate-50 animate-pulse" />}>
         <HomeDynamicContent />
       </Suspense>
